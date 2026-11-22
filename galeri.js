@@ -592,7 +592,8 @@ function init() {
   return {
     open(onClose, focus) {
       cb = onClose; mode = 'free'; anim = null; tw = null; idle = 3; hold = 0; sfx.set(musicOn); introT = 0; faded = false; fade.style.transition = 'none'; fade.style.opacity = 1; vel = 0; yaw = 0; pitch = 0; last = performance.now();
-      const fi = focus ? ITEMS.findIndex(it => it.t === focus || it.c === focus) : -1;
+      const fk = focus ? String(focus).toLowerCase() : '';
+      const fi = !focus ? -1 : (() => { let k = ITEMS.findIndex(it => it.t === focus || it.c === focus); if (k < 0) k = ITEMS.findIndex(it => (it.t || '').toLowerCase().includes(fk)); return k; })();
       if (fi >= 0) {
         // taruh kamera sedikit di belakang frame, lalu hadap ke frame
         phi = ths[fi] - .2;
