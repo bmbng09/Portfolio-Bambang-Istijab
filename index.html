@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bambang Istijab — Web &  Graphic Designer</title>
+<meta name="description" content="Portofolio Bambang Istijab: galeri karya desain, web, dan riset — dari ide sampai rilis." />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(12px,min(calc(100vw/83),calc(100dvh/43.4)),40px);-webkit-font-smoothing:antialiased;height:100%;overflow:hidden}
+body{background:#0a0a0a;color:#111111;font-family:'Onest',sans-serif;height:100%;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+ul{list-style:none}
+img{display:block}
+:focus-visible{outline:2px solid #b15f2c;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:699px){html{font-size:clamp(12px,min(4.2vw,calc(100dvh/50)),17px)}}
+@media(min-width:700px) and (max-width:1023px) and (orientation:portrait){html{font-size:clamp(14px,2.1vw,18px)}}
+.shell{max-width:88rem;margin-inline:auto}
+
+/* Loader */
+.loader{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;background:#0a0a0a;color:#fff;border-radius:0 0 2rem 2rem}
+.loader__brand{display:flex;align-items:center;gap:.5rem;font-weight:600;font-size:1.5rem}
+.loader__tagline{max-width:24ch;font-size:.875rem;color:rgba(255,255,255,.55);text-align:center}
+.loader__progress{width:min(22rem,72vw);display:flex;flex-direction:column;gap:.75rem}
+.loader__track{height:1px;background:rgba(255,255,255,.15);border-radius:9999px;overflow:hidden}
+.loader__fill{height:100%;background:#cf8047;width:0%;transition:width .1s ease-out}
+.loader__meta{display:flex;justify-content:space-between;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.45)}
+.loader__counter{color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
+.loader__center{display:flex;flex-direction:column;align-items:center;gap:1.25rem;transition:opacity .4s,transform .4s}
+@media(min-width:640px){.loader__brand{font-size:1.875rem}}
+
+/* Header */
+.header{position:absolute;inset-inline:0;top:0;z-index:50;opacity:0;transform:translateY(-14px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.header.revealed{opacity:1;transform:translateY(0)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.25rem}
+@media(min-width:640px){.header__inner{padding:2rem}}
+.header__brand{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.header__brand:hover{transform:scale(1.04)}
+.header__nav{display:none;gap:2rem;font-size:.875rem;font-weight:500}
+@media(min-width:1024px){.header__nav{display:flex}}
+.header__nav button{opacity:.8;transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1)}
+.header__nav button:hover{opacity:1;transform:translateY(-2px)}
+.header__right{display:flex;align-items:center;gap:.75rem}
+.header__clock{display:none;align-items:center;gap:.75rem;border:1px solid rgba(230,229,226,.8);background:rgba(255,255,255,.4);backdrop-filter:blur(4px);border-radius:.875rem;padding:.5rem .75rem;font-size:.75rem;color:rgba(17,17,17,.7)}
+@media(min-width:768px){.header__clock{display:flex}}
+.header__clock-label{color:rgba(17,17,17,.45)}
+.header__clock-time{min-width:3.5rem;font-variant-numeric:tabular-nums;font-weight:500;color:#111}
+.header__clock-sep{color:rgba(17,17,17,.3)}
+.header__clock-date{font-weight:500}
+.header__menu-btn{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(230,229,226,.8);background:rgba(255,255,255,.4);backdrop-filter:blur(4px);border-radius:.875rem;padding:.5rem 1rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;transition:background .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.header__menu-btn:hover{background:rgba(255,255,255,.7);transform:scale(1.05)}
+.header__menu-label{display:none}
+@media(min-width:640px){.header__menu-label{display:inline}}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:0 0 2rem 2rem;background:#c9c9c9;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.hero__reveal{position:absolute;inset:0;z-index:0}
+.hero__reveal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__reveal canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero__vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent,rgba(255,255,255,.35))}
+.hero__watermark{pointer-events:none;position:absolute;inset-inline:0;bottom:2rem;z-index:1;text-align:center;user-select:none;font-weight:700;line-height:1;font-size:min(13rem,36vw);color:rgba(255,255,255,.4);opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.hero__watermark.revealed{opacity:1;transform:translateY(0)}
+.hero__content{position:relative;z-index:20;width:100%;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:1.75rem;padding:6rem 1.25rem 1.25rem}
+@media(min-width:640px){.hero__content{padding-inline:2rem}}
+.hero__left{display:flex;flex-direction:column;gap:1.5rem}
+.hero__right{display:flex;flex-direction:column;align-items:flex-start;gap:1.5rem}
+@media(min-width:1024px),(min-width:700px) and (orientation:landscape){
+.hero__content{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;gap:2.5rem;padding:6rem 2rem 1.5rem}
+.hero__left{grid-column:span 7}
+.hero__right{grid-column:span 5;align-items:flex-end}
+.hero-card,.hero__partners{width:19rem}
+.hero__partners-label{text-align:right}
+}
+.hero__eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:500;color:rgba(17,17,17,.7);opacity:0;transform:translateY(10px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.hero__eyebrow.revealed{opacity:1;transform:translateY(0)}
+.hero__eyebrow .dot{width:.375rem;height:.375rem;background:rgba(17,17,17,.5);border-radius:9999px;flex-shrink:0}
+.hero__h1{max-width:18ch;font-size:2.25rem;font-weight:600;line-height:.98;letter-spacing:-.02em}
+@media(min-width:640px){.hero__h1{font-size:3rem}}
+@media(min-width:768px){.hero__h1{font-size:3.75rem}}
+.line-wrap{overflow:hidden;display:block}
+.line-inner{display:block;transform:translateY(100%);opacity:0;transition:transform .9s cubic-bezier(.215,.61,.355,1),opacity .9s cubic-bezier(.215,.61,.355,1)}
+.line-inner.revealed{transform:translateY(0);opacity:1}
+.hero__rating{display:flex;align-items:center;gap:.75rem;opacity:0;transform:translateY(10px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.hero__rating.revealed{opacity:1;transform:translateY(0)}
+.hero__stars{display:flex;color:#f7f7f6;font-size:1rem}
+.hero__rating-text{font-size:.875rem;font-weight:500;color:rgba(17,17,17,.7)}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:.75rem;opacity:0;transform:translateY(10px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.hero__ctas.revealed{opacity:1;transform:translateY(0)}
+
+/* Pill */
+.pill{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pill:hover{transform:scale(1.04)}
+.pill__inner{display:inline-flex;align-items:center;gap:.75rem;border-radius:9999px;font-size:.875rem;font-weight:500;white-space:nowrap}
+.pill--dark .pill__inner{background:#0a0a0a;color:#fff}
+.pill--outline .pill__inner{border:1px solid #e6e5e2;background:transparent;color:#111}
+.pill--arrow .pill__inner{padding:.375rem .375rem .375rem 1.5rem}
+.pill--no-arrow .pill__inner{padding:.875rem 1.75rem}
+.pill__badge{width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:9999px;font-size:1rem;flex-shrink:0}
+.pill--dark .pill__badge{background:#fff;color:#0a0a0a}
+.pill--outline .pill__badge{background:#0a0a0a;color:#fff}
+.pill__badge svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pill:hover .pill__badge .arrow-right{transform:translateX(3px)}
+.pill:hover .pill__badge .arrow-up-right{transform:translate(2px,-2px)}
+
+/* Hero card */
+.hero-card{width:100%;max-width:24rem;border-radius:1.25rem;background:rgba(255,255,255,.7);padding:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.1);border:1px solid rgba(230,229,226,.7);backdrop-filter:blur(12px);opacity:0;transform:translateY(16px) scale(.96);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.hero-card.revealed{opacity:1;transform:translateY(0) scale(1)}
+.hero-card__body{display:flex;gap:.5rem;cursor:pointer;border-radius:.875rem}
+.hero-card__tile{aspect-ratio:1;width:6rem;display:grid;place-items:center;border-radius:.875rem;background:#0a0a0a;font-size:1.875rem;color:#fff;flex-shrink:0}
+.hero-card__panel{flex:1;border-radius:.875rem;background:rgba(241,240,238,.7);padding:.75rem;display:flex;flex-direction:column;justify-content:space-between}
+.hero-card__slot{position:relative;min-height:3.25rem;overflow:hidden}
+.hero-card__item{transition:opacity .35s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1)}
+.hero-card__caption{font-size:.65rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:rgba(17,17,17,.45)}
+.hero-card__title{max-width:8rem;font-size:.875rem;font-weight:500;line-height:1.35;margin-top:.125rem}
+.hero-card__footer{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem}
+.hero-card__dots{display:flex;gap:.25rem;align-items:center}
+.hero-card__dot{height:.25rem;border-radius:9999px;transition:all .3s}
+.hero-card__dot--active{width:1rem;background:rgba(17,17,17,.7)}
+.hero-card__dot--inactive{width:.375rem;background:rgba(17,17,17,.2)}
+.hero-card__btns{display:flex;gap:.25rem}
+.hero-card__btn{width:1.75rem;height:1.75rem;display:grid;place-items:center;border-radius:9999px;background:#fff;color:rgba(17,17,17,.7);border:1px solid #e6e5e2;transition:color .2s}
+.hero-card__btn:hover{color:#111}
+.hero-card__btn--prev svg{transform:rotate(180deg)}
+
+/* Partners */
+.hero__partners{width:100%;max-width:24rem;opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.hero__partners.revealed{opacity:1;transform:translateY(0)}
+.hero__partners-label{margin-bottom:.75rem;font-size:.75rem;font-weight:500;color:rgba(17,17,17,.45);text-align:left}
+.hero__partners-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:1rem;row-gap:.75rem}
+.partner-item{display:flex;align-items:center;gap:.375rem;font-size:.75rem;color:rgba(17,17,17,.7);transition:opacity .35s,transform .35s}
+@media(hover:hover){.partner-item:hover{transform:translateY(-2px);opacity:1}}
+
+/* Hero status */
+.hero__status{position:relative;z-index:20;width:100%;display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-top:1px solid rgba(17,17,17,.1);padding:1.25rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:rgba(17,17,17,.6);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+.hero__status.revealed{opacity:1}
+@media(min-width:640px){.hero__status{padding-inline:2rem}}
+.hero__status-center{display:none}
+@media(min-width:640px){.hero__status-center{display:block}}
+.hero__status-right{display:inline-flex;align-items:center;gap:.5rem}
+
+/* Responsif tinggi layar pendek / HP kecil */
+@media(max-width:699px){.hero__status span:first-child{display:none}.hero__status{justify-content:center}}
+@media(max-height:600px){.hero__partners,.hero__rating{display:none}}
+@media(max-height:480px){.hero-card,.hero__watermark{display:none}.hero__h1{font-size:1.75rem}.hero__content{padding-top:4.5rem;gap:1rem}.hero__left{gap:1rem}.header__inner{padding:1rem 2rem}}
+
+/* Nav menu */
+.nav-menu{position:fixed;inset:0;z-index:115;display:flex;flex-direction:column;background:#0a0a0a;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
+.nav-menu.open{opacity:1;pointer-events:auto}
+.nav-menu__top{display:flex;align-items:center;justify-content:space-between;padding:1.25rem}
+@media(min-width:640px){.nav-menu__top{padding:1.5rem 2rem}}
+.nav-menu__brand{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600}
+.nav-menu__close{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.15);border-radius:.875rem;padding:.5rem 1rem;font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,.7);transition:border-color .2s,color .2s}
+.nav-menu__close:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.nav-menu__nav{flex:1;display:flex;flex-direction:column;justify-content:center;padding-inline:1.25rem}
+@media(min-width:640px){.nav-menu__nav{padding-inline:2rem}}
+.nav-menu__list{display:flex;flex-direction:column;gap:.25rem}
+.nav-menu__item{display:flex;gap:1rem;padding-block:.5rem;text-align:left;font-size:2.25rem;font-weight:600;letter-spacing:-.02em;width:100%;transform:translateY(1rem);opacity:0;transition:all .5s ease-out}
+@media(min-width:640px){.nav-menu__item{font-size:3.75rem}}
+@media(max-height:520px){.nav-menu__item{font-size:1.75rem;padding-block:.15rem}}
+.nav-menu.open .nav-menu__item{transform:translateY(0);opacity:1}
+.nav-menu__idx{font-size:1rem;font-weight:400;color:rgba(255,255,255,.3);transition:color .3s}
+.nav-menu__label{color:rgba(255,255,255,.7);transition:color .3s}
+@media(hover:hover){.nav-menu__item:hover .nav-menu__idx{color:#cf8047}.nav-menu__item:hover .nav-menu__label{color:#fff}}
+.nav-menu__bottom{display:flex;flex-direction:column;gap:.75rem;border-top:1px solid rgba(255,255,255,.1);padding:1.5rem 1.25rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.025em;color:rgba(255,255,255,.45)}
+@media(min-width:640px){.nav-menu__bottom{flex-direction:row;justify-content:space-between;padding-inline:2rem}}
+.nav-menu__project-btn{color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.025em;font-size:.75rem;font-weight:500;transition:color .2s}
+@media(hover:hover){.nav-menu__project-btn:hover{text-decoration:underline;color:#fff}}
+
+/* Modal kontak */
+.modal-backdrop{position:fixed;inset:0;z-index:110;display:flex;align-items:flex-end;justify-content:center;padding:1rem;background:rgba(17,17,17,.3);backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .35s}
+@media(min-width:640px){.modal-backdrop{align-items:center}}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal-panel{position:relative;width:100%;max-width:32rem;max-height:92dvh;overflow:auto;border-radius:2rem;background:#fff;padding:1.5rem;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);border:1px solid #e6e5e2;transform:translateY(28px);opacity:0;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .35s}
+@media(min-width:640px){.modal-panel{padding:2rem}}
+.modal-backdrop.open .modal-panel{transform:translateY(0);opacity:1}
+.modal__close{position:absolute;right:1rem;top:1rem;width:2.25rem;height:2.25rem;display:grid;place-items:center;border-radius:9999px;background:#f1f0ee;color:rgba(17,17,17,.6);transition:background .2s,color .2s}
+.modal__close:hover{background:#e3e2df;color:#111}
+.modal__header{margin-bottom:1.5rem;display:flex;flex-direction:column;gap:.375rem}
+.modal__eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:500;color:rgba(17,17,17,.6)}
+.modal__eyebrow .dot{width:.375rem;height:.375rem;background:#b15f2c;border-radius:9999px}
+.modal__title{font-size:1.5rem;font-weight:600;letter-spacing:-.01em;color:#111}
+@media(min-width:640px){.modal__title{font-size:1.875rem}}
+.modal__form{display:flex;flex-direction:column;gap:1rem}
+.modal__label{font-size:.75rem;font-weight:500;text-transform:uppercase;letter-spacing:.025em;color:rgba(17,17,17,.5);display:flex;flex-direction:column;gap:.375rem}
+.modal__input,.modal__textarea{width:100%;border:1px solid #e6e5e2;background:rgba(241,240,238,.5);border-radius:.875rem;padding:.75rem 1rem;font-size:.875rem;font-family:inherit;outline:none;transition:border-color .2s,background .2s;color:#111}
+.modal__input:focus,.modal__textarea:focus{border-color:rgba(17,17,17,.3);background:#fff}
+.modal__textarea{resize:none}
+.modal__footer{margin-top:.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.modal__note{font-size:.75rem;color:rgba(17,17,17,.45)}
+.modal__success{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:2rem;gap:1rem}
+.modal__success-badge{width:3.5rem;height:3.5rem;display:grid;place-items:center;border-radius:9999px;background:#0a0a0a;color:#cf8047;font-size:1.5rem}
+.modal__success h2{font-size:1.5rem;font-weight:600;color:#111}
+.modal__success p{max-width:32ch;font-size:.875rem;color:rgba(17,17,17,.6)}
+.skip-link{position:fixed;left:1rem;top:1rem;z-index:200;border-radius:.875rem;background:#0a0a0a;padding:.5rem 1rem;font-size:.875rem;color:#fff;transform:translateY(-100%);opacity:0;transition:transform .2s,opacity .2s}
+.skip-link:focus{transform:translateY(0);opacity:1}
+
+
+/* ===== SOCIAL MEDIA MODAL ===== */
+
+.social__intro {
+  color: #777;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 1rem 0 1.8rem;
+  max-width: 620px;
+}
+
+.social__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.social__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  text-decoration: none;
+  color: inherit;
+  background: #fafafa;
+  transition: transform 0.25s ease,
+              background 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.social__item:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.social__icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #eeeeee;
+  color: #111;
+}
+
+.social__icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.social__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.social__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.social__desc {
+  font-size: 0.83rem;
+  color: #888;
+  overflow-wrap: anywhere;
+}
+
+.social__arrow {
+  font-size: 1.35rem;
+  color: #777;
+  transition: transform 0.25s ease;
+}
+
+.social__item:hover .social__arrow {
+  transform: translate(3px, -3px);
+  color: #111;
+}
+
+.social__footer {
+  margin-top: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+/* Scrollbar */
+.social__list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.social__list::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 10px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .social__intro {
+    font-size: 0.9rem;
+  }
+
+  .social__item {
+    padding: 0.85rem;
+    gap: 0.8rem;
+    border-radius: 15px;
+  }
+
+  .social__icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .social__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .social__name {
+    font-size: 0.92rem;
+  }
+
+  .social__desc {
+    font-size: 0.75rem;
+  }
+
+  .social__arrow {
+    font-size: 1.1rem;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Lompat ke konten</a>
+
+<!-- Loader -->
+<div class="loader" id="pageLoader" aria-live="polite">
+  <div class="loader__center">
+    <div class="loader__brand">
+      <svg width="1.875rem" height="1.875rem" viewBox="0 0 48 48" fill="#cf8047" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+      Bambang Istijab
+    </div>
+    <p class="loader__tagline">Ide matang, dieksekusi dengan tenang.</p>
+  </div>
+  <div class="loader__progress">
+    <div class="loader__track"><div class="loader__fill" id="loaderFill"></div></div>
+    <div class="loader__meta"><span>Memuat</span><span class="loader__counter" id="loaderCounter">000</span></div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header" id="siteHeader">
+  <div class="shell header__inner">
+    <button class="header__brand" onclick="scrollToSection('home')" aria-label="Beranda Bams">
+      <svg width="1.25rem" height="1.25rem" viewBox="0 0 48 48" fill="#b15f2c" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+      Bambang Istijab
+    </button>
+    <nav class="header__nav" aria-label="Navigasi utama">
+      <button onclick="scrollToSection('home')" aria-current="page">Beranda</button>
+      <button onclick="openGalleri()">Galeri</button>
+      <button onclick="openModal()">Kontak</button>
+    </nav>
+    <div class="header__right">
+      <div class="header__clock">
+        <span class="header__clock-label">Waktu lokal</span>
+        <span class="header__clock-time" id="clockTime">09.41</span>
+        <span class="header__clock-sep">&bull;</span>
+        <span class="header__clock-date" id="clockDate">21 November 2026</span>
+      </div>
+      <button class="header__menu-btn" onclick="openNav()" aria-label="Buka menu navigasi">
+        <svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span class="header__menu-label">Menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero__reveal" id="liquidReveal">
+    <img src="foto1.png" alt="Ruang kerja developer" id="heroBaseImg" />
+    <canvas aria-hidden="true" id="heroCanvas"></canvas>
+  </div>
+  <div class="hero__vignette"></div>
+  <div class="hero__watermark" id="heroWatermark">BAM</div>
+  <div class="shell hero__content">
+    <div class="hero__left">
+      <div class="hero__eyebrow" id="heroEyebrow"><span class="dot"></span>Pengembang Web & Desain Grafis</div>
+      <h1 class="hero__h1" id="heroH1">
+        <span class="line-wrap"><span class="line-inner">Ide matang,</span></span>
+        <span class="line-wrap"><span class="line-inner">dieksekusi</span></span>
+        <span class="line-wrap"><span class="line-inner">dengan tenang</span></span>
+      </h1>
+      <div class="hero__rating" id="heroRating">
+        <span class="hero__stars" id="heroStars"></span>
+        <span class="hero__rating-text"></span>
+      </div>
+      <div class="hero__ctas" id="heroCtas">
+        <button class="pill pill--dark pill--arrow" onclick="openModal()">
+          <span class="pill__inner">Hubungi Saya
+            <span class="pill__badge"><svg class="arrow-right" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </button>
+        <button class="pill pill--outline pill--arrow" onclick="openGalleri()">
+          <span class="pill__inner">Mari Menjelajah
+            <span class="pill__badge"><svg class="arrow-right" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="hero__right">
+      <div class="hero-card" id="heroCard">
+        <div class="hero-card__body" id="heroCardBody">
+          <div class="hero-card__tile">
+            <svg width="1.875rem" height="1.875rem" viewBox="0 0 48 48" fill="#cf8047" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+          </div>
+          <div class="hero-card__panel">
+            <div class="hero-card__slot" id="heroCardSlot"></div>
+            <div class="hero-card__footer">
+              <div class="hero-card__dots" id="heroCardDots"></div>
+              <div class="hero-card__btns">
+                <button class="hero-card__btn hero-card__btn--prev" id="heroCardPrev" aria-label="Previous"><svg width=".75rem" height=".75rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <button class="hero-card__btn" id="heroCardNext" aria-label="Next"><svg width=".75rem" height=".75rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero__partners" id="heroPartners">
+        <div class="hero__partners-label">Sering dipakai</div>
+        <div class="hero__partners-grid" id="partnersGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Nav Menu -->
+<div class="nav-menu" id="navMenu" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+  <div class="shell nav-menu__top">
+    <div class="nav-menu__brand">
+      <svg width="1.25rem" height="1.25rem" viewBox="0 0 48 48" fill="#cf8047" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>
+      Bams
+    </div>
+    <button class="nav-menu__close" onclick="closeNav()" aria-label="Tutup menu navigasi">
+      <svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg>
+      Tutup
+    </button>
+  </div>
+  <nav class="nav-menu__nav" aria-label="Navigasi utama"><ul class="nav-menu__list" id="navMenuList"></ul></nav>
+  <div class="nav-menu__bottom">
+    <span>Waktu lokal — <span id="navMenuTime">09.41</span></span>
+    <button class="nav-menu__project-btn" onclick="closeNav();setTimeout(openModal,300)">Mulai Proyek &rarr;</button>
+  </div>
+</div>
+
+<!-- Request Modal -->
+<!-- <div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true" aria-label="Mulai proyek">
+  <div class="modal-panel" onclick="event.stopPropagation()">
+    <button class="modal__close" onclick="closeModal()" aria-label="Tutup modal">
+      <svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg>
+    </button>
+    <div id="modalFormState">
+      <div class="modal__header">
+        <div class="modal__eyebrow"><span class="dot"></span> Mulai Proyek</div>
+        <h2 class="modal__title">Ceritain proyek yang lagi kamu pikirin.</h2>
+      </div>
+      <form class="modal__form" id="requestForm" onsubmit="handleSubmit(event)">
+        <label class="modal__label">Nama<input class="modal__input" type="text" required placeholder="Nama kamu" /></label>
+        <label class="modal__label">Email<input class="modal__input" type="email" required placeholder="kamu@email.com" /></label>
+        <label class="modal__label">Proyek<textarea class="modal__textarea" rows="4" required placeholder="Ceritain sedikit soal proyeknya, timeline, dan budget."></textarea></label>
+        <div class="modal__footer">
+          <span class="modal__note">Saya balas paling lambat 1 hari kerja.</span>
+          <button class="pill pill--dark pill--arrow" type="submit" id="submitBtn">
+            <span class="pill__inner"><span id="submitLabel">Kirim</span>
+              <span class="pill__badge"><svg class="arrow-up-right" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+    <div id="modalSuccessState" style="display:none">
+      <div class="modal__success">
+        <div class="modal__success-badge"><svg width="1.5rem" height="1.5rem" viewBox="0 0 48 48" fill="currentColor"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg></div>
+        <h2>Pesan diterima</h2>
+        <p>Makasih udah menghubungi — saya balas secepatnya, paling lambat 1 hari kerja.</p>
+        <button class="pill pill--dark pill--no-arrow" onclick="closeModal()"><span class="pill__inner">Tutup</span></button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<!-- Social Modal -->
+<div class="modal-backdrop" id="requestModal" role="dialog" aria-modal="true" aria-label="Media sosial dan kontak">
+  <div class="modal-panel" onclick="event.stopPropagation()">
+
+    <button class="modal__close" onclick="closeModal()" aria-label="Tutup modal">
+      <svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4l16 16M20 4 4 20"/>
+      </svg>
+    </button>
+
+    <div id="modalFormState">
+      <div class="modal__header">
+        <div class="modal__eyebrow">
+          <span class="dot"></span> Find Me Elsewhere
+        </div>
+
+        <h2 class="modal__title">
+          Let's connect and stay in touch.
+        </h2>
+
+        <p class="social__intro">
+          Temukan saya di berbagai platform, lihat karya, ikuti perjalanan,
+          atau hubungi saya melalui media sosial berikut.
+        </p>
+      </div>
+
+      <div class="social__list">
+
+        <!-- Instagram -->
+        <a class="social__item" href="https://www.instagram.com/bmbng.i_/" target="_blank" rel="noopener noreferrer">
+          <div class="social__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="social__content">
+            <span class="social__name">Instagram</span>
+            <span class="social__desc">@bmbng.i_</span>
+          </div>
+          <span class="social__arrow">↗</span>
+        </a>
+
+        <!-- LinkedIn -->
+        <a class="social__item" href="https://linkedin.com/in/bambang-istijab/" target="_blank" rel="noopener noreferrer">
+          <div class="social__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5.2 3.5a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM3.7 8.4h3v12h-3zM9.3 8.4h2.9v1.6h.1a3.2 3.2 0 0 1 2.9-1.9c3.1 0 3.8 2 3.8 4.6v7.7h-3v-6.8c0-1.6-.3-2.7-1.9-2.7s-2.1 1.3-2.1 2.7v6.8h-3z"/>
+            </svg>
+          </div>
+          <div class="social__content">
+            <span class="social__name">LinkedIn</span>
+            <span class="social__desc">Professional profile & career</span>
+          </div>
+          <span class="social__arrow">↗</span>
+        </a>
+
+        <!-- WhatsApp -->
+        <a class="social__item" href="https://wa.me/6288289532896" target="_blank" rel="noopener noreferrer">
+          <div class="social__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20l.9-4.7a8.5 8.5 0 1 1 16.6-3.5Z"/>
+              <path d="M8.2 8.1c.2-.5.5-.5.8-.5h.5c.2 0 .4.2.5.5l.7 1.7c.1.2.1.4 0 .6l-.5.6c-.2.2-.2.4 0 .6.5.8 1.2 1.5 2 2 .3.2.5.3.7.1l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.6 0 .5-.2 1-.5 1.3-.5.5-1.1.8-1.8.8-1 0-2.1-.5-3.5-1.3a10 10 0 0 1-3.2-3.5c-.4-.8-.6-1.5-.6-2.1 0-.6.3-1.2.7-1.7Z"/>
+            </svg>
+          </div>
+          <div class="social__content">
+            <span class="social__name">WhatsApp</span>
+            <span class="social__desc">Let's talk directly</span>
+          </div>
+          <span class="social__arrow">↗</span>
+        </a>
+
+        <!-- GitHub -->
+        <a class="social__item" href="https://github.com/bmbng09/" target="_blank" rel="noopener noreferrer">
+          <div class="social__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .7 2.5.5 3.1.3.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.4 1.2-3.3-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a9.8 9.8 0 0 1 6.2 0C17.8 2.9 18.8 3.2 18.8 3.2c.6 1.7.2 3 .1 3.3.8.9 1.2 2 1.2 3.3 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.2 11.2 0 0 0 12 .8Z"/>
+            </svg>
+          </div>
+          <div class="social__content">
+            <span class="social__name">GitHub</span>
+            <span class="social__desc">Projects, code & experiments</span>
+          </div>
+          <span class="social__arrow">↗</span>
+        </a>
+
+        <!-- Medium -->
+        <a class="social__item" href="https://medium.com/@bmbngist" target="_blank" rel="noopener noreferrer">
+          <div class="social__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.5 5.5a.8.8 0 0 0-.3-.7L.5 3.7V3h6.1l4.7 10.3L15.5 3h5.9v.7l-1.5 1.1a.5.5 0 0 0-.2.5v13.4a.5.5 0 0 0 .2.5l1.5 1.1v.7h-7.5v-.7l1.5-1.1a.5.5 0 0 0 .2-.5V7.1l-4.2 12.5h-.6L5.8 7.1v8.8a1.2 1.2 0 0 0 .4 1l2 2.4v.7H2.5v-.7l2-2.4a1.2 1.2 0 0 0 .4-1V5.5Z"/>
+            </svg>
+          </div>
+          <div class="social__content">
+            <span class="social__name">Medium</span>
+            <span class="social__desc">Writing, ideas & stories</span>
+          </div>
+          <span class="social__arrow">↗</span>
+        </a>
+
+        <!-- Facebook -->
+        <a class="social__item" href="https://web.facebook.com/istijab.bambang.0906/" target="_blank" rel="noopener noreferrer">
+          <div class="social__icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.6-.2-2.5-.2-2.5 0-4.1 1.5-4.1 4.2V10H7.5v3h2.7v8H13.5Z"/>
+            </svg>
+          </div>
+          <div class="social__content">
+            <span class="social__name">Facebook</span>
+            <span class="social__desc">Personal profile</span>
+          </div>
+          <span class="social__arrow">↗</span>
+        </a>
+
+        <!-- Email -->
+        <a class="social__item" href="mailto:bambangistijab30@gmail.com">
+          <div class="social__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m3 7 9 6 9-6"/>
+            </svg>
+          </div>
+          <div class="social__content">
+            <span class="social__name">Email</span>
+            <span class="social__desc">bambangistijab30@gmail.com</span>
+          </div>
+          <span class="social__arrow">↗</span>
+        </a>
+
+      </div>
+
+      <div class="social__footer">
+        <span class="modal__note">Feel free to reach out anytime.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import { openGallery } from './galeri.js';
+
+window.scrollTo(0, 0);
+
+function stopScroll() { document.documentElement.style.overflow = 'hidden'; }
+function startScroll() { document.documentElement.style.removeProperty('overflow'); }
+
+window.scrollToSection = function(id) {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' });
+};
+
+// Masuk galeri lorong 3D. Tanpa argumen = mulai dari awal; 'Tentang Bams' = langsung ke frame personal.
+window.openGalleri = function(focus) {
+  closeNav();
+  stopScroll();
+  openGallery({ onClose: startScroll, focus });
+};
+
+// Clock
+function updateClock() {
+  const d = new Date();
+  const timeStr = String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0');
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  document.getElementById('clockTime').textContent = timeStr;
+  document.getElementById('clockDate').textContent = d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  const navTime = document.getElementById('navMenuTime');
+  if (navTime) navTime.textContent = timeStr;
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// Bintang rating
+document.getElementById('heroStars').innerHTML = Array(5).fill('<svg width="1rem" height="1rem" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>').join('');
+
+// Loader
+stopScroll();
+const FILL_MS = 1300;
+const loaderStart = performance.now();
+const easeInOutCubic = t => t < .5 ? 4*t*t*t : 1-((-2*t+2)**3)/2;
+function tickLoader(now) {
+  const raw = Math.min((now - loaderStart) / FILL_MS, 1);
+  const progress = Math.round(easeInOutCubic(raw) * 100);
+  document.getElementById('loaderFill').style.width = progress + '%';
+  document.getElementById('loaderCounter').textContent = String(progress).padStart(3, '0');
+  if (progress < 100) requestAnimationFrame(tickLoader);
+  else setTimeout(exitLoader, 200);
+}
+requestAnimationFrame(tickLoader);
+function exitLoader() {
+  const loader = document.getElementById('pageLoader');
+  const center = loader.querySelector('.loader__center');
+  center.style.opacity = '0';
+  center.style.transform = 'translateY(-12px)';
+  loader.style.transition = 'transform .7s cubic-bezier(.22,1,.36,1)';
+  loader.style.transform = 'translateY(-100%)';
+  setTimeout(() => { loader.remove(); startScroll(); revealHero(); }, 700);
+}
+
+// Hero reveals
+function revealHero() {
+  const add = (id, ms) => setTimeout(() => document.getElementById(id).classList.add('revealed'), ms);
+  add('siteHeader', 150); add('heroEyebrow', 200);
+  setTimeout(() => {
+    document.querySelectorAll('#heroH1 .line-inner').forEach((el, i) => setTimeout(() => el.classList.add('revealed'), i * 120));
+  }, 250);
+  add('heroWatermark', 300); add('heroCard', 400); add('heroPartners', 550);
+  add('heroRating', 650); add('heroCtas', 750);
+}
+
+// Hero card carousel
+const cardItems = [
+  { caption: 'Pengembangan Web', title: 'Dibangun agar digunakan.' },
+  { caption: 'Desain Grafis', title: 'Dirancang agar informasi tersampaikan.' },
+  { caption: 'Riset Data & LLM', title: 'Dianalisis agar akurat.' }
+];
+let cardIdx = 0;
+function renderCard(dir) {
+  const slot = document.getElementById('heroCardSlot');
+  const old = slot.querySelector('.hero-card__item');
+  if (old) {
+    old.style.opacity = '0';
+    old.style.transform = `translateY(${dir > 0 ? -14 : 14}px)`;
+    setTimeout(() => old.remove(), 300);
+  }
+  const item = document.createElement('div');
+  item.className = 'hero-card__item';
+  item.style.opacity = '0';
+  item.style.transform = `translateY(${dir > 0 ? 14 : -14}px)`;
+  item.innerHTML = `<div class="hero-card__caption">${cardItems[cardIdx].caption}</div><div class="hero-card__title">${cardItems[cardIdx].title}</div>`;
+  slot.appendChild(item);
+  requestAnimationFrame(() => { item.style.opacity = '1'; item.style.transform = 'translateY(0)'; });
+  const dots = document.getElementById('heroCardDots');
+  dots.innerHTML = '';
+  cardItems.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'hero-card__dot ' + (i === cardIdx ? 'hero-card__dot--active' : 'hero-card__dot--inactive');
+    dots.appendChild(d);
+  });
+}
+const nextCard = () => { cardIdx = (cardIdx + 1) % cardItems.length; renderCard(1); };
+const prevCard = () => { cardIdx = (cardIdx - 1 + cardItems.length) % cardItems.length; renderCard(-1); };
+document.getElementById('heroCardNext').addEventListener('click', e => { e.stopPropagation(); nextCard(); });
+document.getElementById('heroCardPrev').addEventListener('click', e => { e.stopPropagation(); prevCard(); });
+document.getElementById('heroCardBody').addEventListener('click', nextCard);
+renderCard(1);
+
+// Partners
+['HTML','CSS','JavaScript','Python','Apps Script','Canva'].forEach(name => {
+  const span = document.createElement('span');
+  span.className = 'partner-item';
+  span.innerHTML = `<svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="rgba(17,17,17,.4)" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="rgba(17,17,17,.4)"/></svg>${name}`;
+  document.getElementById('partnersGrid').appendChild(span);
+});
+
+// Nav menu
+const navItems = [
+  { label:'Beranda', target:'home' }, { label:'Galeri', target:'gallery' }, { label:'Kontak', target:'contact' }
+];
+navItems.forEach((item, i) => {
+  const li = document.createElement('li');
+  const btn = document.createElement('button');
+  btn.className = 'nav-menu__item';
+  btn.style.transitionDelay = (i * 45 + 80) + 'ms';
+  btn.innerHTML = `<span class="nav-menu__idx">0${i+1}</span><span class="nav-menu__label">${item.label}</span>`;
+  btn.addEventListener('click', () => {
+    closeNav();
+    setTimeout(() => item.target === 'contact' ? openModal()
+      : item.target === 'gallery' ? openGalleri()
+      : scrollToSection(item.target), 300);
+  });
+  li.appendChild(btn);
+  document.getElementById('navMenuList').appendChild(li);
+});
+const navEsc = e => { if (e.key === 'Escape') closeNav(); };
+window.openNav = function() {
+  document.getElementById('navMenu').classList.add('open');
+  stopScroll();
+  document.addEventListener('keydown', navEsc);
+};
+window.closeNav = function() {
+  document.getElementById('navMenu').classList.remove('open');
+  startScroll();
+  document.removeEventListener('keydown', navEsc);
+};
+
+// Request modal
+const modalEsc = e => { if (e.key === 'Escape') closeModal(); };
+window.openModal = function() {
+  document.getElementById('requestModal').classList.add('open');
+  stopScroll();
+  document.addEventListener('keydown', modalEsc);
+};
+window.closeModal = function() {
+  document.getElementById('requestModal').classList.remove('open');
+  // kalau modal dibuka dari dalam galeri, scroll halaman tetap terkunci
+  if (!document.querySelector('.gl.open')) startScroll();
+  document.removeEventListener('keydown', modalEsc);
+  setTimeout(() => {
+    document.getElementById('modalFormState').style.display = '';
+    document.getElementById('modalSuccessState').style.display = 'none';
+    document.getElementById('requestForm').reset();
+    document.getElementById('submitLabel').textContent = 'Kirim';
+  }, 300);
+};
+document.getElementById('requestModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+window.handleSubmit = function(e) {
+  e.preventDefault();
+  document.getElementById('submitLabel').textContent = 'Mengirim…';
+  setTimeout(() => {
+    document.getElementById('modalFormState').style.display = 'none';
+    document.getElementById('modalSuccessState').style.display = '';
+  }, 600);
+};
+
+// Liquid reveal (hero)
+function initLiquidReveal(opts) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const container = document.getElementById(opts.containerId);
+  const canvas = document.getElementById(opts.canvasId);
+  if (!container || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  const afterImg = new Image();
+  afterImg.crossOrigin = 'anonymous';
+  afterImg.src = opts.afterSrc;
+  const BRUSH_RADIUS = opts.brushRadius || 143;
+  const DECAY = 0.016;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let coverCanvas, brushCanvas, brushCtx, cw, ch, radius, diameter;
+  let points = [], last = null, idle = 0, drawing = false, ready = false;
+
+  function buildCover() {
+    coverCanvas = document.createElement('canvas');
+    coverCanvas.width = cw; coverCanvas.height = ch;
+    const cctx = coverCanvas.getContext('2d');
+    const iw = afterImg.naturalWidth, ih = afterImg.naturalHeight;
+    const scale = Math.max(cw / iw, ch / ih);
+    const sw = iw * scale, sh = ih * scale;
+    cctx.drawImage(afterImg, (cw - sw) / 2, (ch - sh) / 2, sw, sh);
+    ready = true;
+  }
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    cw = Math.round(rect.width * dpr); ch = Math.round(rect.height * dpr);
+    canvas.width = cw; canvas.height = ch;
+    canvas.style.width = rect.width + 'px'; canvas.style.height = rect.height + 'px';
+    radius = BRUSH_RADIUS * dpr;
+    diameter = Math.ceil(radius * 2);
+    brushCanvas = document.createElement('canvas');
+    brushCanvas.width = diameter; brushCanvas.height = diameter;
+    brushCtx = brushCanvas.getContext('2d');
+    if (afterImg.complete && afterImg.naturalWidth > 0) buildCover();
+  }
+  afterImg.onload = buildCover;
+  new ResizeObserver(resize).observe(container);
+  resize();
+
+  window.addEventListener('pointermove', e => {
+    const rect = container.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * dpr, y = (e.clientY - rect.top) * dpr;
+    if (x < -radius || y < -radius || x > cw + radius || y > ch + radius) { last = null; return; }
+    if (!last) { last = { x, y }; points.push({ x, y }); return; }
+    const dx = x - last.x, dy = y - last.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    const n = Math.min(Math.ceil(dist / Math.max(radius * 0.3, 1)), 60);
+    for (let i = 1; i <= n; i++) points.push({ x: last.x + dx * (i / n), y: last.y + dy * (i / n) });
+    last = { x, y };
+    drawing = true;
+  });
+  function stamp(x, y) {
+    const c = diameter / 2;
+    brushCtx.clearRect(0, 0, diameter, diameter);
+    brushCtx.globalCompositeOperation = 'source-over';
+    const grad = brushCtx.createRadialGradient(c, c, 0, c, c, c);
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+    grad.addColorStop(0.55, 'rgba(255,255,255,0.82)');
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+    brushCtx.fillStyle = grad;
+    brushCtx.fillRect(0, 0, diameter, diameter);
+    brushCtx.globalCompositeOperation = 'source-in';
+    if (coverCanvas) brushCtx.drawImage(coverCanvas, x - c, y - c, diameter, diameter, 0, 0, diameter, diameter);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(brushCanvas, x - c, y - c);
+  }
+  function tick() {
+    if (!ready) { requestAnimationFrame(tick); return; }
+    if (points.length > 0) idle = 0;
+    else {
+      idle++;
+      if (idle > 120) { ctx.clearRect(0, 0, cw, ch); requestAnimationFrame(tick); return; }
+    }
+    const fade = drawing && points.length > 0 ? DECAY : Math.min(DECAY + idle * 0.004, 0.5);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = `rgba(0,0,0,${fade})`;
+    ctx.fillRect(0, 0, cw, ch);
+    if (points.length > 0) { points.splice(0).forEach(p => stamp(p.x, p.y)); drawing = false; }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+initLiquidReveal({ containerId: 'liquidReveal', canvasId: 'heroCanvas', afterSrc: 'foto2.png', brushRadius: 143 });
+</script>
+</body>
+</html>
