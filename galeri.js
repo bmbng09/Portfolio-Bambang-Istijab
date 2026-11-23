@@ -52,7 +52,7 @@ const CSS = `
 .gl-ctrl .gl-chip{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:50%}
 .gl-md{position:absolute;z-index:8;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.3);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .gl-md.open{opacity:1;visibility:visible;transition:opacity .35s}
-.gl-pn{position:relative;width:min(100%,880px);max-height:92vh;max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1fr;gap:12px;background:#fff;border-radius:28px;padding:12px;box-shadow:0 25px 50px -12px rgba(0,0,0,.3);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.gl-pn{color:#111;position:relative;width:min(100%,880px);max-height:92vh;max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1fr;gap:12px;background:#fff;border-radius:28px;padding:12px;box-shadow:0 25px 50px -12px rgba(0,0,0,.3);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.22,1,.36,1)}
 @media(min-width:720px){.gl-pn{grid-template-columns:1fr 1fr}}
 .gl-md.open .gl-pn{transform:none}
 .gl-pv{border-radius:18px;overflow:hidden;background:#0a0a0a;display:grid;place-items:center;min-height:220px}
