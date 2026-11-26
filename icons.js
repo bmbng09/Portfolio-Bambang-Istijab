@@ -38,6 +38,13 @@ const svg = k => '<svg class="tool-ic" viewBox="0 0 24 24" aria-hidden="true"><p
 const st = document.createElement('style');
 st.textContent = '.tool-ic{width:1rem;height:1rem;flex-shrink:0;display:block}.partner-item .tool-ic{width:.95rem;height:.95rem}.panel--about .chips span{display:inline-flex;align-items:center;gap:.4rem}';
 document.head.appendChild(st);
+/* "Sering dipakai": tiap tool jadi kotak putih (logo + nama) supaya jelas di atas foto */
+const st2 = document.createElement('style');
+st2.textContent = '.hero__partners-grid{display:flex!important;flex-wrap:wrap;gap:.4rem!important}'
+  + '.partner-item{background:rgba(255,255,255,.9);border:1px solid rgba(230,229,226,.95);border-radius:.7rem;padding:.35rem .65rem;color:#1b1b1b!important;font-weight:500;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08)}'
+  + '.hero__partners-label{color:rgba(17,17,17,.75)!important;font-weight:600!important}'
+  + '@media(min-width:700px){.hero__partners-grid{justify-content:flex-end}}';
+document.head.appendChild(st2);
 
 function enhance() {
   document.querySelectorAll('.partner-item').forEach(el => {

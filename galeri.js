@@ -125,6 +125,8 @@ const CSS = `
 .gl-btns.open .gl-sec{display:flex}
 .gl-zones{top:66px;left:14px;max-width:calc(100vw - 28px);gap:5px}.gl-zones button{padding:5px 10px;font-size:10px;white-space:nowrap}
 .gl-list{padding:118px 14px 40px}.gl-tour{bottom:16px}}
+/* warna teks panel dikunci eksplisit supaya tidak ikut warna lorong (mode Malam) */
+.gl .gl-pn,.gl .gl-in h2,.gl .gl-tags span,.gl .gl-x,.gl .gl-sl{color:#111}
 .gl-x{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);border:0;cursor:pointer;font-size:14px;z-index:2}
 @media(max-width:640px){.gl-brand span{display:none}.gl-chip{padding:8px 11px}.gl-pv{min-height:0}.gl-pv img,.gl-pv video{max-height:34dvh}.gl-top{padding:14px}.gl-cap b{font-size:18px}.gl-cap{bottom:84px}.gl-ctrl{right:50%;transform:translateX(50%);bottom:20px}.gl-in h2{font-size:24px}}
 @media(max-height:500px){.gl-cap{display:none}.gl-ctrl{bottom:14px}.gl-pv img,.gl-pv video{max-height:80dvh}}
