@@ -46,14 +46,14 @@ export const ITEMS = [
   d: 'Poster ucapan Merry Christmas 2026 dengan konsep malam yang hangat, langit biru gelap, cahaya bintang, dan bulan purnama. Menampilkan siswa SMP YUPPENTEK 1 Legok mengenakan topi Santa Claus serta membawa hadiah, menghadirkan pesan damai, kebahagiaan, dan harapan di momen Natal. Mengusung pesan “May the spirit of Christmas bring peace, happiness, and hope to us all.”'
   },
   {
-  t: 'In House Training: Pengimbasan Optimalisasi Peralatan Digitalisasi untuk Media Pembelajaran',
+  t: 'Asesmen Sumatif Akhir Semester (ASAS) Ganjil Tahun Ajaran 2026/2027',
   c: 'Poster',
   y: 2026,
   s: 'p',
-  img: '15.png',
+  img: 'gambar15.png',
   link: '',
-  tools: ['Canva', 'Photoshop', 'AI Image Generation'],
-  d: 'Poster kegiatan In House Training (IHT) SMP YUPPENTEK 1 Legok bertema “Pengimbasan Optimalisasi Peralatan Digitalisasi untuk Media Pembelajaran”. Kegiatan menghadirkan Moch. Bahrudin, S.Sos., M.M. sebagai keynote speaker, Sumantri, S.Pd. sebagai moderator, serta Bambang Istijab, S.Kom. sebagai narasumber pengimbasan. Kegiatan dijadwalkan pada Rabu, 4 November 2026, pukul 10.50 WIB sampai selesai, bertempat di Aula SMP YUPPENTEK 1 Legok.'
+  tools: ['Canva', 'AI Image Generation'],
+  d: 'Poster informasi pelaksanaan Asesmen Sumatif Akhir Semester (ASAS) Ganjil Praktik dan Teori SMP YUPPENTEK 1 Legok Tahun Ajaran 2026/2027. Kegiatan asesmen dilaksanakan pada tanggal 27 November sampai dengan 11 Desember 2026. Melalui kegiatan ini, peserta didik diharapkan dapat menunjukkan hasil belajar terbaik dengan menjunjung tinggi nilai kejujuran, kedisiplinan, dan tanggung jawab.'
   },
   {
   t: 'World Chocolate Day',
@@ -150,14 +150,14 @@ export const ITEMS = [
   d: 'Memperingati Maulid Nabi Muhammad SAW sebagai momentum untuk meneladani akhlak, perjuangan, dan ajaran Rasulullah. Semoga Maulid Nabi membawa kedamaian, kebahagiaan, serta keberkahan bagi kita semua.'
 },
 {
-  t: 'Stop Bullying: Jaga Etika di Media Sosial',
-  c: 'Edukasi',
+  t: 'Selamat Hari Guru Nasional 2026: Pengabdian Tanpa Batas',
+  c: 'Peringatan',
   y: 2026,
   s: 'p',
   img: '26.png',
   link: '',
-  tools: ['Canva', 'AI Image Generation'],
-  d: 'Bullying, termasuk perundungan di media sosial, dapat memberikan dampak serius bagi korban, mulai dari trauma hingga gangguan kesehatan mental. Mari bijak dalam berkomentar, menjaga etika digital, dan tidak menjadikan media sosial sebagai tempat untuk menyakiti orang lain. Stop bullying, ciptakan lingkungan yang aman dan saling menghargai.'
+  tools: ['Canva', 'Photoshop', 'AI Image Generation'],
+  d: 'Dalam rangka memperingati Hari Guru Nasional Tahun 2026, SMP YUPPENTEK 1 Legok menyampaikan apresiasi dan penghargaan setinggi-tingginya kepada seluruh guru atas dedikasi, pengabdian, dan perjuangannya dalam mendidik generasi penerus bangsa. Mengusung tema “Pengabdian Tanpa Batas”, momentum ini menjadi pengingat bahwa guru memiliki peran penting dalam membentuk karakter, menumbuhkan semangat belajar, serta mengantarkan peserta didik menuju masa depan yang lebih baik. Selamat Hari Guru Nasional, 25 November 2026. Guru Hebat, Indonesia Kuat!'
 },
 {
   t: 'Pengumuman Pergantian Akun Instagram SMP YUPPENTEK 1 Legok',
