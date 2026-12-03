@@ -250,6 +250,17 @@ img{display:block}
 .social__footer{margin-top:1.5rem;padding-top:.5rem}
 .social__list::-webkit-scrollbar{width:4px}.social__list::-webkit-scrollbar-thumb{background:#d0d0d0;border-radius:10px}
 @media(max-width:600px){.social__intro{font-size:.9rem}.social__item{padding:.85rem;gap:.8rem;border-radius:15px}.social__icon{width:40px;height:40px;border-radius:12px}.social__icon svg{width:20px;height:20px}.social__name{font-size:.92rem}.social__desc{font-size:.75rem}.social__arrow{font-size:1.1rem}}
+
+/* Transisi halus: satu kurva easing, hanya opacity/transform */
+#main{transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s cubic-bezier(.22,1,.36,1)}
+body.gl-on #main{transform:scale(.99);opacity:.6}
+.nav-menu{transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.modal-backdrop{transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+.modal-panel{transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s cubic-bezier(.22,1,.36,1)}
+@media(hover:none){.modal-backdrop{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(17,17,17,.45)}}
+.pill:hover .pill__badge .arrow-down{transform:translateY(3px)}
+.header__cv{white-space:nowrap}
+@media(max-width:639px){.header__cv{padding:.5rem .6rem}}
 </style>
 </head>
 <body>
@@ -292,6 +303,7 @@ img{display:block}
         <span class="header__clock-sep">&bull;</span>
         <span class="header__clock-date" id="clockDate">21 November 2026</span>
       </div>
+      <a class="header__menu-btn header__cv" href="CV-Bambang-Istijab.pdf" download="CV-Bambang-Istijab.pdf" aria-label="Unduh CV (PDF)"><svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 10l5 5 5-5M5 20h14"/></svg><span class="header__menu-label">Unduh CV</span></a>
       <button class="header__menu-btn" onclick="openNav()" aria-label="Buka menu navigasi">
         <svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         <span class="header__menu-label">Menu</span>
@@ -369,6 +381,7 @@ img{display:block}
         <h2 class="panel__h2">Halo, saya Bambang.</h2>
         <p class="panel__p">Lulusan Informatika Universitas Pertamina yang sehari-hari mengurus IT dan media di SMP YUPPENTEK 1 Legok. Saya suka membuat hal yang kelihatan dan kepakai: website, sistem presensi, sampai poster dan konten visual.</p>
         <button class="hero__more" onclick="goPanel(2)">Lihat karya pilihan <span>→</span></button>
+        <div class="hero__ctas"><a class="pill pill--dark pill--arrow" href="CV-Bambang-Istijab.pdf" download="CV-Bambang-Istijab.pdf"><span class="pill__inner">Unduh CV<span class="pill__badge"><svg class="arrow-down" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></span></a></div>
       </div>
       <div class="hero__right">
         <div class="stats">
@@ -445,6 +458,7 @@ img{display:block}
   <nav class="nav-menu__nav" aria-label="Navigasi utama"><ul class="nav-menu__list" id="navMenuList"></ul></nav>
   <div class="nav-menu__bottom">
     <span>Waktu lokal — <span id="navMenuTime">09.41</span></span>
+    <a class="nav-menu__project-btn" href="CV-Bambang-Istijab.pdf" download="CV-Bambang-Istijab.pdf">Unduh CV &darr;</a>
     <button class="nav-menu__project-btn" onclick="closeNav();setTimeout(openModal,300)">Hubungi Saya &rarr;</button>
   </div>
 </div>
@@ -544,7 +558,13 @@ addEventListener('keydown', e => {
 addEventListener('resize', () => track.scrollTo({ left: idx * track.clientWidth }));
 
 /* ---------- Masuk galeri ---------- */
-window.openGalleri = function(focus) { closeNav(); stopScroll(); openGallery({ onClose: startScroll, focus }); };
+let glBusy = false;
+window.openGalleri = function(focus) {
+  if (glBusy) return; glBusy = true;
+  closeNav(); stopScroll(); document.body.classList.add('gl-on');   // hero meredup dulu, baru galeri masuk
+  const reset = () => { document.body.classList.remove('gl-on'); startScroll(); glBusy = false; };
+  requestAnimationFrame(() => setTimeout(() => { try { openGallery({ onClose: reset, focus }); } catch (e) { console.error(e); reset(); } }, 140));
+};
 
 /* ---------- Karya pilihan (otomatis ambil dari frames.js) ---------- */
 const imgOf = it => it ? (it.img || ((it.imgs || []).map(x => typeof x === 'string' ? x : x.src).find(s => s && !/\.(mp4|webm|mov|m4v)(\?|$)/i.test(s))) || '') : '';

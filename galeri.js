@@ -33,8 +33,8 @@ const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 const sizeOf = it => { const [w, h] = SZ[it.s] || SZ.q, k = it.fav ? 1.3 : 1; return [w * k, h * k]; };   // karya unggulan (fav: true) lebih besar
 
 const CSS = `
-.gl{position:fixed;inset:0;z-index:100;background:#f1f1ef;clip-path:circle(0% at 50% 50%);visibility:hidden;transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s .9s;font-family:'Onest',sans-serif;color:#111}
-.gl.open{clip-path:circle(150% at 50% 50%);visibility:visible;transition:clip-path .9s cubic-bezier(.22,1,.36,1)}
+.gl{position:fixed;inset:0;z-index:100;background:#f1f1ef;opacity:0;transform:scale(1.025);visibility:hidden;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),visibility 0s .7s;font-family:'Onest',sans-serif;color:#111}
+.gl.open{opacity:1;transform:none;visibility:visible;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
 .gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .gl canvas.drag{cursor:grabbing}.gl canvas.hov{cursor:pointer}
 .gl-top{position:absolute;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;pointer-events:none}
@@ -50,11 +50,12 @@ const CSS = `
 .gl-cap b{display:block;margin:6px 0;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
 .gl-ctrl{position:absolute;right:24px;bottom:24px;display:flex;gap:8px}
 .gl-ctrl .gl-chip{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:50%}
-.gl-md{position:absolute;z-index:8;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.3);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
-.gl-md.open{opacity:1;visibility:visible;transition:opacity .35s}
-.gl-pn{color:#111;position:relative;width:min(100%,880px);max-height:92vh;max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1fr;gap:12px;background:#fff;border-radius:28px;padding:12px;box-shadow:0 25px 50px -12px rgba(0,0,0,.3);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.gl-md{position:absolute;z-index:8;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(17,17,17,.3);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+@media(hover:none){.gl-md{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(17,17,17,.42)}}
+.gl-md.open{opacity:1;visibility:visible;transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+.gl-pn{color:#111;position:relative;width:min(100%,880px);max-height:92vh;max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1fr;gap:12px;background:#fff;border-radius:28px;padding:12px;box-shadow:0 25px 50px -12px rgba(0,0,0,.3);transform:translateY(18px) scale(.985);opacity:0;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s cubic-bezier(.22,1,.36,1)}
 @media(min-width:720px){.gl-pn{grid-template-columns:1fr 1fr}}
-.gl-md.open .gl-pn{transform:none}
+.gl-md.open .gl-pn{transform:none;opacity:1;transition-delay:.06s}
 .gl-pv{border-radius:18px;overflow:hidden;background:#0a0a0a;display:grid;place-items:center;min-height:220px}
 .gl-pv img,.gl-pv video{width:100%;height:100%;max-height:70dvh;object-fit:contain;display:block}
 .gl-in{padding:14px 12px 12px;display:flex;flex-direction:column;gap:10px}
@@ -76,7 +77,8 @@ const CSS = `
 .gl-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
 .gl-dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.5);cursor:pointer;transition:width .25s,background .25s}.gl-dots i.on{background:#fff;width:18px}
 .gl-scap{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:5px 10px;border-radius:9999px;text-transform:uppercase;letter-spacing:.05em;z-index:2}
-.gl-fade{position:absolute;inset:0;background:#000;opacity:1;pointer-events:none}
+.gl-fade{position:absolute;inset:0;background:#f1f1ef;opacity:1;pointer-events:none}
+.gl.night .gl-fade{background:#0b0d12}
 .gl-load{position:absolute;inset:0;background:#f1f1ef;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .7s;z-index:10}
 .gl-load.off{opacity:0;pointer-events:none}.gl-load b{font-size:18px;font-weight:600}
 .gl-load span{font-size:12px;letter-spacing:.08em;color:rgba(17,17,17,.5);text-transform:uppercase}
@@ -401,7 +403,7 @@ function init() {
     const it = ITEMS[i], gy = it.fav ? 2.65 : 2.85, rf = slotR[i], th = ths[i], h = sizeOf(it)[1], d = clamp(h * 1.2 + .9, 3.2, 4.8), rcam = rf + (rf > RM ? -1 : 1) * (d + .1);
     p.set(rcam * Math.sin(th), gy - .15, rcam * Math.cos(th)); l.set(rf * Math.sin(th), gy, rf * Math.cos(th));
   };
-  const go = (p1, l1, done, dur = .9) => { anim = { p0: P.clone(), l0: Lk.clone(), p1, l1, t: 0, dur, done }; };
+  const go = (p1, l1, done, dur = 1.05) => { anim = { p0: P.clone(), l0: Lk.clone(), p1, l1, t: 0, dur, done }; };
 
   function fill(i) {
     const it = ITEMS[i], sl = slidesOf(it); if (!sl.length) sl.push({ src: it._thumb });
@@ -428,7 +430,7 @@ function init() {
   function step(n) {    // sebelumnya / berikutnya (3D maupun daftar)
     if (!md.classList.contains('open')) return;
     fi = (fi + n + ITEMS.length) % ITEMS.length; fill(fi); sfx.tick();
-    pn.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
+    pn.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
     if (mode === 'zoom' && !listOn) { const p1 = new THREE.Vector3(), l1 = new THREE.Vector3(); targetPose(fi, p1, l1); go(p1, l1); }
   }
   function closeD() {   // panel tutup; di 3D kamera mundur ke posisi semula
@@ -563,7 +565,7 @@ function init() {
     if (listOn) return;
     const tt = t / 1000;
     if (ready && introT < 1) {   // intro sinematik: fade dari gelap + kamera turun
-      if (!faded) { faded = true; fade.style.transition = 'opacity 2s'; fade.style.opacity = 0; sfx.swell(); }
+      if (!faded) { faded = true; fade.style.transition = 'opacity 1.6s cubic-bezier(.22,1,.36,1)'; fade.style.opacity = 0; sfx.swell(); }
       introT = Math.min(1, introT + dt / 3.2); cam.fov = baseFov + (1 - ease(introT)) * 14; cam.updateProjectionMatrix();
     }
     strip.rotation.y = tt * .35;
@@ -607,7 +609,7 @@ function init() {
       $('[data-a=music]').classList.toggle('off', !musicOn); if (musicOn) music.start();
       if (noGL) { markReady(); introT = 1; fade.style.opacity = 0; setList(true); } else { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
       document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
-      requestAnimationFrame(() => el.classList.add('open'));
+      void el.offsetWidth; requestAnimationFrame(() => el.classList.add('open'));   // reflow dulu supaya transisi masuk benar-benar jalan
     }
   };
 }

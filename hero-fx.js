@@ -8,7 +8,7 @@
    • muncul bertahap: isi tiap panel masuk satu-satu (beda gaya per panel)
    Otomatis mati kalau perangkat memilih "kurangi gerakan".
    ============================================================ */
-const LINGKARAN = true;   // false = matikan efek lingkaran (mesin tik & muncul bertahap tetap jalan)
+const LINGKARAN = false;   // false (default) = fade + geser halus, ringan di HP; true = efek lingkaran lama (mask radial, lebih berat)
 const FEATHER = 0.07;     // kelembutan tepi lingkaran: 0 = tajam, 0.12 = sangat lembut
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +53,7 @@ if (track && !reduce) {
   const circle = LINGKARAN && !touch;
   const SEL = '.hero__eyebrow,.panel__p,.hero__more,.hero__ctas,.stat,.chips>*,.work';
   const S = [...track.children].map((pn, i) => {
-    const o = { pn, spans: [], els: [], on: false, typed: false, raf: 0, timer: 0 };
+    const o = { pn, kids: [...pn.children], spans: [], els: [], on: false, typed: false, raf: 0, timer: 0 };
     if (i === 0) return o;   // panel 01 sudah punya animasi sendiri
     const h = pn.querySelector('.panel__h2');
     if (h) {   // pecah judul jadi huruf-huruf (tersembunyi dulu, diketik saat panel aktif)
@@ -104,6 +104,11 @@ if (track && !reduce) {
           o.pn.style.visibility = '';
           setMask(o.pn, 'radial-gradient(circle at ' + (d > 0 ? '100%' : '0%') + ' 50%, #000 ' + Math.max(0, R - F).toFixed(1) + 'px, transparent ' + R.toFixed(1) + 'px)');
         }
+      }
+      if (!circle) {   // fade + geser pelan: panel yang pergi memudar & sedikit tertinggal, yang datang muncul bertahap (hanya opacity/transform = ringan)
+        if (a >= 1) { o.pn.style.visibility = 'hidden'; o.pn.style.opacity = '0'; o.kids.forEach(c => { c.style.transform = ''; }); }
+        else if (a < .004) { o.pn.style.visibility = ''; o.pn.style.opacity = ''; o.kids.forEach(c => { c.style.transform = ''; }); }
+        else { const k = 1 - a, op = k * k * (3 - 2 * k), tx = 'translate3d(' + (d * 12).toFixed(2) + '%,0,0)'; o.pn.style.visibility = ''; o.pn.style.opacity = op.toFixed(3); o.kids.forEach(c => { c.style.transform = tx; }); }
       }
       if (i === 0) return;
       if (a < .4 && !o.on) turnOn(o); else if (a > .8 && o.on) turnOff(o);
