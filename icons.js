@@ -10,7 +10,7 @@ import { ITEMS } from './frames.js';
    Pilih salah satu: 'pendidikan' | 'karya'  — atau isi sendiri di CUSTOM. */
 const STAT_PILIHAN = 'pendidikan';
 const STAT_PRESET = {
-  pendidikan: { b: 'S1', l: 'Informatika' },
+  pendidikan: { b: 'S1', l: 'Ilmu Komputer' },
   karya: { b: String(ITEMS.length), l: 'Karya di galeri' }
 };
 const STAT = STAT_PRESET[STAT_PILIHAN] || STAT_PRESET.pendidikan;

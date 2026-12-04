@@ -9,6 +9,7 @@ for (let i = ITEMS.length; i < TOTAL; i++) ITEMS.push({ t: 'Poster Placeholder '
 /* ---------- Zona: frame dikelompokkan otomatis, tiap zona dapat tulisan besar di tembok ----------
    Zona ditentukan dari kategori (c) / judul (t). Mau atur manual? tambah field  z: 'NAMA ZONA'  di frames.js */
 const ZN = ['POSTER', 'WEB & SISTEM', 'RISET & DATA', 'TENTANG BAMBANG'];
+const TITLE0 = document.title;
 const SLUGS = slugsOf(ITEMS);   // id link langsung per karya (#slug)
 function zoneOf(it) {
   if (it.z) return it.z;
@@ -152,6 +153,17 @@ const CSS = `
 .gl.night .gl-toast{background:rgba(241,241,239,.94);color:#0a0a0a}
 .gl button:focus-visible,.gl a:focus-visible{outline:2px solid #b15f2c;outline-offset:2px}
 @media(max-width:640px){.gl-toast{bottom:150px}}
+.gl-m img{cursor:zoom-in}
+.gl-zm{position:absolute;inset:0;z-index:12;display:none;place-items:center;background:rgba(8,9,12,.95);touch-action:none;overflow:hidden}
+.gl-zm.on{display:grid}
+.gl-zm img{max-width:94vw;max-height:88dvh;object-fit:contain;transform-origin:50% 50%;will-change:transform;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;touch-action:none}
+.gl-zmx{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer}
+.gl-zmh{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;color:rgba(255,255,255,.6);font:500 12px 'Onest',sans-serif;pointer-events:none;animation:zmh 4.5s forwards}
+@keyframes zmh{0%,70%{opacity:1}100%{opacity:0}}
+.gl-top{padding-top:calc(20px + env(safe-area-inset-top))}
+.gl-zones{top:calc(74px + env(safe-area-inset-top))}
+@media(min-width:641px){.gl-ctrl{bottom:calc(24px + env(safe-area-inset-bottom))}.gl-cap{bottom:calc(28px + env(safe-area-inset-bottom))}.gl-count{bottom:calc(26px + env(safe-area-inset-bottom))}}
+@media(max-width:640px){.gl-top{padding-top:calc(14px + env(safe-area-inset-top))}.gl-zones{top:calc(66px + env(safe-area-inset-top))}.gl-cap{bottom:calc(84px + env(safe-area-inset-bottom))}.gl-ctrl{bottom:calc(20px + env(safe-area-inset-bottom))}.gl-count{bottom:calc(76px + env(safe-area-inset-bottom))}.gl-toast{bottom:calc(150px + env(safe-area-inset-bottom))}.gl-tour{bottom:calc(16px + env(safe-area-inset-bottom))}}
 .gl-count{position:absolute;z-index:3;left:24px;bottom:26px;display:flex;align-items:center;gap:10px;font:600 13px 'Onest',sans-serif;letter-spacing:.04em;color:rgba(17,17,17,.75);pointer-events:none}
 .gl-count svg{flex-shrink:0}.gl-count b{font-weight:700}
 .gl-count small{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:rgba(17,17,17,.5)}
@@ -489,11 +501,11 @@ async function init() {
       catch (err) { if (err && err.name === 'AbortError') return; try { await copyText(url); toast('Link karya disalin'); } catch (e2) { toast(url, 5000); } }
       window.dispatchEvent(new CustomEvent('track', { detail: { name: 'bagikan/' + SLUGS[i], title: it.t } }));
     };
-    try { history.replaceState(null, '', '#' + SLUGS[i]); } catch (err) { /* abaikan */ }
+    try { history.replaceState(null, '', '#' + SLUGS[i]); } catch (err) { /* abaikan */ } document.title = it.t + ' — Bambang Istijab';
     window.dispatchEvent(new CustomEvent('track', { detail: { name: 'karya/' + SLUGS[i], title: it.t } }));
     if (!md.classList.contains('open')) setTimeout(() => { const x = pn.querySelector('.gl-x'); if (x) x.focus({ preventScroll: true }); }, 80);
   }
-  const clearHash = () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* abaikan */ } };
+  const clearHash = () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* abaikan */ } document.title = TITLE0; };
   async function copyText(s) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(s);
     const ta = document.createElement('textarea'); ta.value = s; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
@@ -501,6 +513,42 @@ async function init() {
   }
   let toastT = 0; const toastEl = document.createElement('div'); toastEl.className = 'gl-toast'; toastEl.setAttribute('role', 'status'); el.appendChild(toastEl);
   function toast(msg, ms = 2200) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), ms); }
+  /* ---- zoom gambar di detail karya: ketuk gambar -> layar penuh; cubit / roda mouse / ketuk dua kali untuk zoom, geser untuk menggeser ---- */
+  const zm = document.createElement('div'); zm.className = 'gl-zm'; zm.setAttribute('role', 'dialog'); zm.setAttribute('aria-label', 'Zoom gambar');
+  zm.innerHTML = '<button class="gl-zmx" type="button" aria-label="Tutup zoom">✕</button><img alt=""><p class="gl-zmh">Ketuk dua kali atau cubit untuk zoom</p>'; el.appendChild(zm);
+  const zmi = zm.querySelector('img'), lp = new Map(); let lz = { s: 1, x: 0, y: 0 }, zmOn = false, lpd = 0, lastTap = 0, zmMoved = false, lx0 = 0, ly0 = 0;
+  const zmApply = () => { zmi.style.transform = 'translate3d(' + lz.x.toFixed(1) + 'px,' + lz.y.toFixed(1) + 'px,0) scale(' + lz.s.toFixed(3) + ')'; };
+  const zmClamp = () => {
+    const mx = Math.max(0, (zmi.offsetWidth * lz.s - zm.clientWidth) / 2), my = Math.max(0, (zmi.offsetHeight * lz.s - zm.clientHeight) / 2);
+    lz.x = clamp(lz.x, -mx, mx); lz.y = clamp(lz.y, -my, my); if (lz.s <= 1.001) { lz.x = 0; lz.y = 0; }
+  };
+  const zmZoomAt = (cx, cy, ns) => {
+    ns = clamp(ns, 1, 5); const r = zm.getBoundingClientRect(), px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2, k = ns / lz.s;
+    lz.x = px - (px - lz.x) * k; lz.y = py - (py - lz.y) * k; lz.s = ns; zmClamp(); zmApply();
+  };
+  function openZoom(src, alt) { zmi.src = src; zmi.alt = alt || ''; lz = { s: 1, x: 0, y: 0 }; zmApply(); zm.classList.add('on'); zmOn = true; zm.querySelector('.gl-zmx').focus({ preventScroll: true }); }
+  function closeZoom() { zm.classList.remove('on'); zmOn = false; lp.clear(); }
+  zm.querySelector('.gl-zmx').addEventListener('click', closeZoom);
+  zm.addEventListener('pointerdown', e => {
+    if (e.target.closest('.gl-zmx')) return; lp.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (lp.size === 2) { const [a, b] = [...lp.values()]; lpd = Math.hypot(a.x - b.x, a.y - b.y); } else { lpd = 0; zmMoved = false; lx0 = e.clientX; ly0 = e.clientY; }
+  });
+  zm.addEventListener('pointermove', e => {
+    const p = lp.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (Math.hypot(e.clientX - lx0, e.clientY - ly0) > 8) zmMoved = true;
+    if (lp.size === 2) { const [a, b] = [...lp.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (lpd) zmZoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, lz.s * d / lpd); lpd = d; zmMoved = true; }
+    else if (lz.s > 1.001) { lz.x += dx; lz.y += dy; zmClamp(); zmApply(); }
+  });
+  const zmUp = e => {
+    if (!lp.has(e.pointerId)) return; lp.delete(e.pointerId); lpd = 0;
+    if (zmMoved || lp.size) return; const now = performance.now();
+    if (now - lastTap < 300) { zmZoomAt(e.clientX, e.clientY, lz.s > 1.2 ? 1 : 2.6); lastTap = 0; } else { lastTap = now; if (e.target === zm) closeZoom(); }   // ketuk latar = tutup
+  };
+  zm.addEventListener('pointerup', zmUp); zm.addEventListener('pointercancel', e => { lp.delete(e.pointerId); lpd = 0; });
+  zm.addEventListener('wheel', e => { e.preventDefault(); zmZoomAt(e.clientX, e.clientY, lz.s * Math.exp(-e.deltaY * .0015)); }, { passive: false });
+  document.addEventListener('keydown', e => { if (!zmOn) return; e.stopPropagation(); if (e.key === 'Escape') closeZoom(); }, true);   // tangkap tombol lebih dulu supaya Esc hanya menutup zoom
+  let pdx = 0, pdy = 0; pn.addEventListener('pointerdown', e => { pdx = e.clientX; pdy = e.clientY; }, true);
+  pn.addEventListener('click', e => { const im = e.target.closest && e.target.closest('.gl-m img'); if (!im || Math.hypot(e.clientX - pdx, e.clientY - pdy) > 8) return; openZoom(im.currentSrc || im.src, im.alt); });
   function openD(i) {   // kamera terbang mendekat ke frame, baru panel muncul
     if (mode === 'zoom') return;
     mode = 'zoom'; fi = i; idle = 0; sfx.click(); sfx.zoom(); vib(8); tipHide();
@@ -712,7 +760,12 @@ async function init() {
     if (anim) { anim.t += dt / anim.dur; const k = ease(Math.min(anim.t, 1)); P.lerpVectors(anim.p0, anim.p1, k); Lk.lerpVectors(anim.l0, anim.l1, k); if (anim.t >= 1) { const d = anim.done; anim = null; d && d(); } }
     else if (mode === 'free') normalPose(P, Lk);
     cam.position.copy(P); cam.lookAt(Lk);
-    pick.forEach(m => { const g = m.parent, s = g.scale.x + ((m.userData.i === hov ? 1.04 : 1) - g.scale.x) * Math.min(1, dt * 10); g.scale.setScalar(s); });
+    pick.forEach(m => {
+      const g = m.parent, i = m.userData.i, s = g.scale.x + ((i === hov ? 1.04 : 1) - g.scale.x) * Math.min(1, dt * 10); g.scale.setScalar(s);
+      // karya yang dekat kamera menyala pelan, yang jauh sedikit meredup -> mata terarah ke yang sedang dilihat
+      const k = mode === 'zoom' ? (i === fi ? 1 : 0) : clamp(1 - Math.abs(wrap(ths[i] - phi)) / .75, 0, 1), tg = .8 + .2 * k * k * (3 - 2 * k) + (i === hov ? .07 : 0);
+      const c = m.material.color, nv = c.r + (tg - c.r) * Math.min(1, dt * 4); if (Math.abs(nv - c.r) > .002) c.setScalar(nv);
+    });
     pumpT += dt; if (pumpT > .5) { pumpT = 0; pump(); }
     cntT += dt; if (cntT > .12) {   // penghitung posisi di lorong: nomor frame terdekat + cincin progres
       cntT = 0; let bi = 0, bd = 9; for (let i = 0; i < ths.length; i++) { const d = Math.abs(wrap(ths[i] - phi)); if (d < bd) { bd = d; bi = i; } }
@@ -723,7 +776,7 @@ async function init() {
   }
 
   function exit() {
-    md.classList.remove('open'); clearHash(); pn.querySelectorAll('video').forEach(v => v.pause()); if (tour) stopTour(true); setList(false); tw = null; gyroOff(); mode = 'free'; anim = null; el.classList.remove('open'); music.stop();
+    md.classList.remove('open'); clearHash(); closeZoom(); pn.querySelectorAll('video').forEach(v => v.pause()); if (tour) stopTour(true); setList(false); tw = null; gyroOff(); mode = 'free'; anim = null; el.classList.remove('open'); music.stop();
     document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku);
     setTimeout(() => { if (!el.classList.contains('open')) cancelAnimationFrame(raf); }, 950);
     cb && cb();

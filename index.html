@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Bambang Istijab — Web & Graphic Design</title>
 <meta name="description" content="Portofolio Bambang Istijab: galeri karya desain, web, dan riset — dari ide sampai rilis." />
 <script>try{if(localStorage.getItem('bi-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
@@ -23,6 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bambang Istijab","url":"https://portfolio-bambang-istijab.vercel.app/","image":"https://portfolio-bambang-istijab.vercel.app/og-image.jpg","jobTitle":"Pengembang Web & Desain Grafis","alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Pertamina"},"worksFor":{"@type":"Organization","name":"SMP YUPPENTEK 1 Legok"},"sameAs":["https://www.instagram.com/bmbng.i_/","https://linkedin.com/in/bambang-istijab/","https://github.com/bmbng09/","https://medium.com/@bmbngist"]}</script>
 <meta name="theme-color" content="#c9c9c9" />
 <link rel="icon" type="image/png" href="logo.png" />
+<link rel="icon" type="image/svg+xml" href="logo.png" sizes="any" />
 <link rel="apple-touch-icon" href="logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -342,6 +343,18 @@ html[data-theme=dark]{color-scheme:dark}
 [data-theme=dark] .social__icon{background:rgba(255,255,255,.08);color:#eee}
 [data-theme=dark] .quick__btn{background:rgba(255,255,255,.06);color:#f1f1ef;border-color:rgba(255,255,255,.14)}
 [data-theme=dark] .quick__btn--wa{background:#f1f1ef;color:#0a0a0a;border-color:#f1f1ef}
+
+/* ===== Safe-area (poni / indikator rumah iPhone) ===== */
+@supports(padding:max(0px)){
+.header__inner{padding-top:max(1.25rem,env(safe-area-inset-top));padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
+@media(min-width:640px){.header__inner{padding-top:max(2rem,env(safe-area-inset-top));padding-left:max(2rem,env(safe-area-inset-left));padding-right:max(2rem,env(safe-area-inset-right))}}
+@media(max-height:480px){.header__inner{padding-top:max(1rem,env(safe-area-inset-top))}}
+.hero__dots{bottom:max(1.25rem,calc(env(safe-area-inset-bottom) + .4rem))}
+.hero__hint{bottom:max(1.65rem,calc(env(safe-area-inset-bottom) + .8rem))}
+.nav-menu__top{padding-top:max(1.25rem,env(safe-area-inset-top))}
+.nav-menu__bottom{padding-bottom:max(1.5rem,calc(env(safe-area-inset-bottom) + .75rem))}
+.modal-backdrop{padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -351,7 +364,7 @@ html[data-theme=dark]{color-scheme:dark}
 <noscript><style>.loader,.curtain{display:none!important}</style>
 <div style="position:relative;z-index:200;max-width:42rem;margin:4rem auto;padding:2rem;background:#fff;color:#111;border-radius:1rem;font-family:system-ui,sans-serif;line-height:1.6">
 <h1 style="font-size:1.6rem;margin:0 0 .5rem">Bambang Istijab</h1>
-<p>Pengembang Web &amp; Desain Grafis. Lulusan Informatika Universitas Pertamina yang mengurus IT dan media di SMP YUPPENTEK 1 Legok.</p>
+<p>Pengembang Web &amp; Desain Grafis. Lulusan Ilmu Komputer Universitas Pertamina yang mengurus IT dan media di SMP YUPPENTEK 1 Legok.</p>
 <p>Situs ini butuh JavaScript untuk galeri 3D-nya. Sementara itu: <a href="CV-Bambang-Istijab.pdf">Unduh CV</a> ·
 <a href="https://www.instagram.com/bmbng.i_/">Instagram</a> · <a href="https://linkedin.com/in/bambang-istijab/">LinkedIn</a> · <a href="https://github.com/bmbng09/">GitHub</a> · <a href="mailto:bambangistijab30@gmail.com">Email</a></p></div></noscript>
 
@@ -392,7 +405,7 @@ html[data-theme=dark]{color-scheme:dark}
         <span class="header__clock-date" id="clockDate">21 November 2026</span>
       </div>
       <button class="header__menu-btn header__theme" id="themeBtn" type="button" aria-pressed="false" aria-label="Ganti tema siang/malam"><svg class="ico-moon" width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z"/></svg><svg class="ico-sun" width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="header__menu-label lbl-night"></span><span class="header__menu-label lbl-day"></span></button>
-      <a class="header__menu-btn header__cv" href="CV-Bambang-Istijab.pdf" download="CV-Bambang-Istijab.pdf" aria-label="Unduh CV (PDF)"><svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 10l5 5 5-5M5 20h14"/></svg><span class="header__menu-label">Unduh CV</span></a>
+      <a class="header__menu-btn header__cv" href="CV-Bambang-Istijab.pdf" download="CV-Bambang-Istijab.pdf" aria-label="Unduh CV (PDF)"><svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7 10l5 5 5-5M5 20h14"/></svg><span class="header__menu-label">CV</span></a>
       <button class="header__menu-btn" onclick="openNav()" aria-label="Buka menu navigasi">
         <svg width=".875rem" height=".875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         <span class="header__menu-label">Menu</span>
@@ -468,9 +481,9 @@ html[data-theme=dark]{color-scheme:dark}
       <div class="hero__left">
         <div class="hero__eyebrow"><span class="dot"></span>Tentang</div>
         <h2 class="panel__h2">Halo, saya Bambang.</h2>
-        <p class="panel__p">Lulusan Informatika Universitas Pertamina yang sehari-hari mengurus IT dan media di SMP YUPPENTEK 1 Legok. Saya suka membuat hal yang kelihatan dan kepakai: website, sistem presensi, sampai poster dan konten visual.</p>
+        <p class="panel__p">Lulusan Ilmu Komputer Universitas Pertamina yang sehari-hari mengurus IT dan media di SMP YUPPENTEK 1 Legok. Saya suka membuat hal yang kelihatan dan kepakai: website, sistem presensi, sampai poster dan konten visual.</p>
         <button class="hero__more" onclick="goPanel(2)">Lihat karya pilihan <span>→</span></button>
-        <div class="hero__ctas"><a class="pill pill--dark pill--arrow" href="CV-Bambang-Istijab.pdf" download="CV-Bambang-Istijab.pdf"><span class="pill__inner">Unduh CV<span class="pill__badge"><svg class="arrow-down" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></span></a></div>
+        <!-- <div class="hero__ctas"><a class="pill pill--dark pill--arrow" href="CV-Bambang-Istijab.pdf" download="CV-Bambang-Istijab.pdf"><span class="pill__inner">Unduh CV<span class="pill__badge"><svg class="arrow-down" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></span></a></div> -->
       </div>
       <div class="hero__right">
         <div class="stats">
@@ -478,10 +491,10 @@ html[data-theme=dark]{color-scheme:dark}
           <div class="glass stat"><b>Puluhan</b><span>Desain grafis</span></div>
           <div class="glass stat"><b>S1</b><span>Ilmu Komputer</span></div>
         </div>
-        <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Apps Script</span><span>Canva</span></div>
+        <!-- <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Apps Script</span><span>Canva</span></div> -->
         <!-- Mau menambah tahun? Tulis di <small>, mis. <small>2022 – 2026 · Pendidikan</small> -->
         <details class="glass timeline" id="timeline"><summary>Perjalanan</summary><ol>
-          <li><small>Pendidikan</small><b>S1 Informatika</b>Universitas Pertamina</li>
+          <li><small>Pendidikan</small><b>S1 Ilmu Komputer</b>Universitas Pertamina</li>
           <li><small>Pengalaman</small><b>IT &amp; Media</b>SMP YUPPENTEK 1 Legok — mengelola IT dan media sekolah</li>
           <li><small>Karya</small><b>2 website sekolah</b>Sistem presensi dan puluhan desain grafis</li>
           <li><small>Riset</small><b>Penelitian &amp; data</b>Lihat zona Riset &amp; Data di galeri</li>
@@ -834,5 +847,6 @@ initLiquidReveal({ containerId: 'liquidReveal', canvasId: 'heroCanvas', afterSrc
 <script type="module" src="./intro.js"></script>
 <script type="module" src="./hero-extra.js"></script>
 <script type="module" src="./analytics.js"></script>
+<script type="module" src="./polish.js"></script>
 </body>
 </html>

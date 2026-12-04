@@ -85,7 +85,7 @@ function initIntro() {
 <div class="lan-top"><svg width="12" height="12" viewBox="0 0 48 48" fill="#cf8047"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>Portofolio<em>2026</em></div>
 <div class="lan-photo" role="img" aria-label="Foto Bambang Istijab"></div>
 <div class="lan-name">Bambang Istijab</div><div class="lan-role">Pengembang Web &amp; Desain Grafis</div>
-<ul class="lan-meta"><li><b>S1</b> Informatika · Univ. Pertamina</li><li><b>IT &amp; Media</b> · SMP YUPPENTEK 1 Legok</li></ul>
+<ul class="lan-meta"><li><b>S1</b> Ilmu Komputer · Univ. Pertamina</li><li><b>IT &amp; Media</b> · SMP YUPPENTEK 1 Legok</li></ul>
 <div class="lan-bar"></div>
 <button class="lan-start" type="button"><span class="lan-fill"></span><span class="lan-label">Mulai sekarang</span><span class="lan-pct">0%</span></button>
 </div></div>`;
