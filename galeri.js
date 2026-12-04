@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { ITEMS } from './frames.js';
+import { slugsOf } from './slug.js';
 
 /* Data frame ada di frames.js (ubah di sana). Musik: lihat fungsi Music() di bawah. */
 const TOTAL = 36, SH = ['p', 'l', 'q', 'p', 'l', 'l', 'p', 'q'];
@@ -8,6 +9,7 @@ for (let i = ITEMS.length; i < TOTAL; i++) ITEMS.push({ t: 'Poster Placeholder '
 /* ---------- Zona: frame dikelompokkan otomatis, tiap zona dapat tulisan besar di tembok ----------
    Zona ditentukan dari kategori (c) / judul (t). Mau atur manual? tambah field  z: 'NAMA ZONA'  di frames.js */
 const ZN = ['POSTER', 'WEB & SISTEM', 'RISET & DATA', 'TENTANG BAMBANG'];
+const SLUGS = slugsOf(ITEMS);   // id link langsung per karya (#slug)
 function zoneOf(it) {
   if (it.z) return it.z;
   const c = (it.c || '').toLowerCase(), t = (it.t || '').toLowerCase();
@@ -26,15 +28,16 @@ const SZ = { p: [2.2, 3], l: [3.4, 2.3], q: [2.6, 2.6] };
 const PAL = [['#cf8047', '#7a3a12', '#fff'], ['#0a0a0a', '#2b2b2b', '#cf8047'], ['#8e5bd8', '#d65ccf', '#fff'], ['#1f8a8a', '#0b3d4a', '#fff'], ['#d9443b', '#7a1d2a', '#fff'], ['#2f5bd8', '#78c3ff', '#fff'], ['#f2c14e', '#e07a2f', '#111'], ['#e9e9e4', '#bdbdb4', '#111']];
 const Y = new THREE.Vector3(0, 1, 0);
 const AMB = 1.3, WASH = .55;
-const GLOSS = true;   // lantai mengkilap (pantulan). Kalau HP terasa berat, ubah jadi false
+const GLOSS = !matchMedia('(hover:none)').matches;   // lantai mengkilap (pantulan). Kalau HP terasa berat, ubah jadi false
 const LITE = matchMedia('(hover:none)').matches, DUST = LITE ? 90 : 220;   // jumlah partikel debu cahaya   // terang ruangan & kuat cahaya sorot (ubah kalau kurang/lebih terang)
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+const vib = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 const sizeOf = it => { const [w, h] = SZ[it.s] || SZ.q, k = it.fav ? 1.3 : 1; return [w * k, h * k]; };   // karya unggulan (fav: true) lebih besar
 
 const CSS = `
-.gl{position:fixed;inset:0;z-index:100;background:#f1f1ef;opacity:0;transform:scale(1.025);visibility:hidden;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),visibility 0s .7s;font-family:'Onest',sans-serif;color:#111}
-.gl.open{opacity:1;transform:none;visibility:visible;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.gl{position:fixed;inset:0;z-index:100;background:#f1f1ef;opacity:0;visibility:hidden;transition:opacity .4s ease-out,visibility 0s .4s;font-family:'Onest',sans-serif;color:#111}
+.gl.open{opacity:1;visibility:visible;transition:opacity .4s ease-out}
 .gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 .gl canvas.drag{cursor:grabbing}.gl canvas.hov{cursor:pointer}
 .gl-top{position:absolute;z-index:6;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;pointer-events:none}
@@ -132,6 +135,39 @@ const CSS = `
 .gl-x{position:absolute;right:16px;top:16px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);border:0;cursor:pointer;font-size:14px;z-index:2}
 @media(max-width:640px){.gl-brand span{display:none}.gl-chip{padding:8px 11px}.gl-pv{min-height:0}.gl-pv img,.gl-pv video{max-height:34dvh}.gl-top{padding:14px}.gl-cap b{font-size:18px}.gl-cap{bottom:84px}.gl-ctrl{right:50%;transform:translateX(50%);bottom:20px}.gl-in h2{font-size:24px}}
 @media(max-height:500px){.gl-cap{display:none}.gl-ctrl{bottom:14px}.gl-pv img,.gl-pv video{max-height:80dvh}}
+.gl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.gl .gl-in,.gl .gl-in *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.gl-ctrl .gl-chip,.gl-chip{touch-action:manipulation}
+.gl-list{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;outline:none}
+.gl-list:focus,.gl-list:focus-visible{outline:none}
+.gl-lfr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:-8px 0 18px}
+.gl-lfl{font:600 11px 'Onest',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(17,17,17,.45);margin-right:4px}
+.gl-lfr button{border:1px solid rgba(17,17,17,.12);background:rgba(255,255,255,.7);border-radius:9999px;padding:5px 12px;font:500 11px 'Onest',sans-serif;color:#111;cursor:pointer}
+.gl-lfr button.on{background:#b15f2c;border-color:#b15f2c;color:#fff}
+.gl-empty{padding:40px 0;text-align:center;color:rgba(17,17,17,.5);font:500 14px 'Onest',sans-serif}
+.gl.night .gl-lfr button{background:rgba(22,25,32,.65);color:#eee;border-color:rgba(255,255,255,.14)}.gl.night .gl-lfr button.on{background:#cf8047;border-color:#cf8047;color:#0a0a0a}
+.gl.night .gl-lfl,.gl.night .gl-empty{color:rgba(255,255,255,.5)}
+.gl-toast{position:absolute;z-index:9;left:50%;bottom:92px;transform:translate(-50%,10px);max-width:min(92vw,470px);padding:10px 18px;border-radius:9999px;background:rgba(10,10,10,.88);color:#fff;font:500 13px/1.35 'Onest',sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.gl-toast.on{opacity:1;transform:translate(-50%,0)}
+.gl.night .gl-toast{background:rgba(241,241,239,.94);color:#0a0a0a}
+.gl button:focus-visible,.gl a:focus-visible{outline:2px solid #b15f2c;outline-offset:2px}
+@media(max-width:640px){.gl-toast{bottom:150px}}
+.gl-count{position:absolute;z-index:3;left:24px;bottom:26px;display:flex;align-items:center;gap:10px;font:600 13px 'Onest',sans-serif;letter-spacing:.04em;color:rgba(17,17,17,.75);pointer-events:none}
+.gl-count svg{flex-shrink:0}.gl-count b{font-weight:700}
+.gl-count small{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:rgba(17,17,17,.5)}
+.gl.night .gl-count{color:#eee}.gl.night .gl-count small{color:rgba(255,255,255,.55)}
+.gl.listing .gl-count,.gl.touring .gl-count,.gl.nogl .gl-count{display:none}
+.gl-tip{position:absolute;left:0;top:0;z-index:7;max-width:260px;padding:6px 12px;border-radius:9999px;background:rgba(10,10,10,.84);color:#fff;font:500 12px 'Onest',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transition:opacity .18s}
+.gl.night .gl-tip{background:rgba(241,241,239,.92);color:#0a0a0a}
+.gl-grab{display:none}
+.gl-pn,.gl-md{overscroll-behavior:contain}
+@media(hover:none){.gl-tip{display:none}}
+@media(max-width:640px){
+.gl-count{left:auto;right:24px;bottom:76px}.gl-count small{display:none}
+.gl-md{align-items:flex-end;padding:0}
+.gl-pn{width:100%;max-height:90dvh;border-radius:26px 26px 0 0;transform:translateY(100%);opacity:1;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.gl-md.open .gl-pn{transform:none;transition-delay:0s}
+.gl-grab{display:block;position:absolute;top:6px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:rgba(17,17,17,.2);z-index:3;pointer-events:none}}
 `;
 
 function lines(g, text, maxW) {
@@ -155,7 +191,7 @@ function makeTex(it, i, w, h) {
   const L = lines(g, it.t, w - s * .16), lh = s * .12;
   L.forEach((l, k) => g.fillText(l, s * .08, h - s * .08 - (L.length - k) * lh));
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
-  it._thumb = c.toDataURL('image/jpeg', .85); return t;
+  let u; Object.defineProperty(it, '_thumb', { configurable: true, get() { return u || (u = c.toDataURL('image/jpeg', .85)); } }); return t;
 }
 
 function plaque(it) {
@@ -259,7 +295,10 @@ function Sfx() {
 }
 const sfx = Sfx();
 
-function init() {
+/* init dibagi jadi potongan kecil yang bergantian dengan browser (tidak membekukan layar); dijalankan saat idle selagi pengunjung masih di hero */
+let eager = false;
+const yieldTurn = () => new Promise(r => { if (eager || !window.requestIdleCallback) setTimeout(r, 0); else requestIdleCallback(() => r(), { timeout: 200 }); });
+async function init() {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const el = document.createElement('div'); el.className = 'gl';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Galeri karya');
@@ -268,10 +307,10 @@ function init() {
 <div class="gl-btns"><button class="gl-chip" data-a="list">Daftar</button><button class="gl-chip" data-a="tour">Tur</button><button class="gl-chip gl-more" data-a="more">Opsi ▾</button><div class="gl-sec"><button class="gl-chip" data-a="auto">Auto: On</button><button class="gl-chip" data-a="music">Musik</button><button class="gl-chip" data-a="night">Malam</button><button class="gl-chip off" data-a="gyro" hidden>Gyro</button><button class="gl-chip" data-a="kontak">Kontak</button></div><button class="gl-chip dark" data-a="exit">Keluar ✕</button></div></div>
 <div class="gl-zones"></div>
 <div class="gl-cap"><small>Galeri Bambang</small><b>Karya, cerita, dan sedikit tentang saya.</b><small>Geser untuk memutar · scroll untuk maju · klik frame untuk melihat detail</small></div>
-<div class="gl-ctrl"><button class="gl-chip" data-a="back" aria-label="Mundur">‹</button><button class="gl-chip" data-a="fwd" aria-label="Maju">›</button></div>
+<div class="gl-count" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="rgba(17,17,17,.14)" stroke-width="2.5"/><circle class="gl-ring" cx="15" cy="15" r="12" fill="none" stroke="#b15f2c" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="75.4" stroke-dashoffset="75.4" transform="rotate(-90 15 15)"/></svg><span><b>01</b> / ${ITEMS.length}</span><small></small></div><div class="gl-ctrl"><button class="gl-chip" data-a="back" aria-label="Mundur">‹</button><button class="gl-chip" data-a="fwd" aria-label="Maju">›</button></div>
 <div class="gl-tour"></div>
-<div class="gl-md"><div class="gl-pn"></div></div>
-<div class="gl-load"><svg width="30" height="30" viewBox="0 0 48 48" fill="#cf8047"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg><b>Menyiapkan galeri…</b><span class="gl-lt">0 / 0</span><div class="gl-lbar"><i></i></div></div>`;
+<div class="gl-md" role="dialog" aria-modal="true" aria-label="Detail karya"><div class="gl-pn"></div></div>
+<div class="gl-load" role="status"><svg width="30" height="30" viewBox="0 0 48 48" fill="#cf8047"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg><b>Menyiapkan galeri…</b><span class="gl-lt">0 / 0</span><div class="gl-lbar"><i></i></div></div>`;
   document.body.appendChild(el);
   const $ = s => el.querySelector(s), cv = $('canvas'), md = $('.gl-md'), pn = $('.gl-pn'), fade = $('.gl-fade'), loadEl = $('.gl-load'), lt = $('.gl-lt'), lb = $('.gl-lbar i'), listEl = $('.gl-list'), zonesEl = $('.gl-zones'), tourEl = $('.gl-tour');
 
@@ -301,8 +340,8 @@ function init() {
   for (let k = 0; k < N_OUT; k++) slots.push({ r: ROUT - .1, th: k / N_OUT * Math.PI * 2 + .1 });
   for (let k = 0; k < N_IN; k++) slots.push({ r: RIN + .1, th: k / N_IN * Math.PI * 2 + .45 });
   slots.sort((a, b) => a.th - b.th);
-  const slotR = [], ths = [], pick = [], loader = new THREE.TextureLoader(), boxMat = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: .6 });
-  slots.forEach((sl, i) => {
+  const pend = [], slotR = [], ths = [], pick = [], loader = new THREE.TextureLoader(), boxMat = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: .6 });
+  for (let i = 0; i < slots.length; i++) { const sl = slots[i];
     const it = ITEMS[i], [w, h] = sizeOf(it), gp = new THREE.Group(), fv = it.fav ? 1.6 : 1, gy = it.fav ? 2.65 : 2.85;
     const box = new THREE.Mesh(new THREE.BoxGeometry(w + .16, h + .16, .07), boxMat); box.position.z = .035; gp.add(box);
     const img = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: makeTex(it, i, Math.round(w * 220), Math.round(h * 220)) }));
@@ -322,13 +361,11 @@ function init() {
     const rr = sl.r + (sl.r > RM ? -1 : 1) * (it.fav ? .08 : 0), x = rr * Math.sin(sl.th), z = rr * Math.cos(sl.th);
     gp.position.set(x, gy, z); gp.lookAt(RM * Math.sin(sl.th), gy, RM * Math.cos(sl.th)); sc.add(gp);
     if (GLOSS) { const mg = new THREE.Group(); mg.add(box.clone(), img.clone()); mg.position.set(x, -gy, z); mg.lookAt(RM * Math.sin(sl.th), -gy, RM * Math.cos(sl.th)); mg.scale.y = -1; sc.add(mg); }   // pantulan di lantai
-    const src = mainSrc(it); if (src) { totalImg++; loader.load(src, t => {
-      t.colorSpace = THREE.SRGBColorSpace; const ia = t.image.width / t.image.height, fa = w / h;
-      if (ia > fa) { t.repeat.x = fa / ia; t.offset.x = (1 - t.repeat.x) / 2; } else { t.repeat.y = ia / fa; t.offset.y = (1 - t.repeat.y) / 2; }
-      img.material.map = t; img.material.needsUpdate = true; done();
-    }, undefined, done); }
-  });
+    const src = mainSrc(it); if (src) pend.push({ i, src, w, h, img, st: 0 });
+    if (i % 3 === 2) await yieldTurn();
+  }
 
+  await yieldTurn();
   /* ---- pantulan, lampu garis, dekorasi, partikel ---- */
   const ceil2 = GLOSS ? ring(0xdcdbd7, -H, RIN - .1, ROUT + .1) : null; if (GLOSS) ring(0xe8dcc4, -(H - .02), RM - .3, RM + .3, true);
   [[.9, .05], [.5, .06], [.2, .07]].forEach(([w, o]) => {   // cahaya lampu garis jatuh ke lantai
@@ -355,7 +392,7 @@ function init() {
   for (let i = 0; i < dcount; i++) { const a = Math.random() * 6.283, r = RIN + 1 + Math.random() * (ROUT - RIN - 2); dpos.set([r * Math.sin(a), .5 + Math.random() * 5, r * Math.cos(a)], i * 3); dph[i] = Math.random() * 6.283; }
   const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
   const dustMat = new THREE.PointsMaterial({ map: washTex, size: .12, color: 0xfff1d6, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending }); sc.add(new THREE.Points(dgeo, dustMat));
-  loadTxt(); if (!totalImg) markReady(); setTimeout(markReady, 9000);
+  loadTxt(); if (!pend.length) markReady();
 
   /* ---- tulisan zona (kecil, dibungkus per baris biar tidak menabrak zona lain) ---- */
   function sign(label, r, th0, span) {
@@ -385,14 +422,39 @@ function init() {
       });
     }); }
 
-  let rd = null; try { rd = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); } catch (err) { noGL = true; el.classList.add('nogl'); }
+  let rd = null; try { rd = new THREE.WebGLRenderer({ canvas: cv, antialias: !LITE, powerPreference: 'high-performance' }); } catch (err) { noGL = true; el.classList.add('nogl'); }
   const cam = new THREE.PerspectiveCamera(70, 1, .1, 80);
-  const size = () => { if (rd) { rd.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rd.setSize(innerWidth, innerHeight, false); } cam.aspect = innerWidth / innerHeight; const asp = cam.aspect; cam.fov = asp < 1.4 ? Math.max(70, Math.min(105, 2 * Math.atan(.767 / asp) * 180 / Math.PI)) : 70; baseFov = cam.fov; cam.updateProjectionMatrix(); };
+  const size = () => { if (rd) { rd.setPixelRatio(Math.min(devicePixelRatio || 1, LITE ? 1.5 : 2)); rd.setSize(innerWidth, innerHeight, false); } cam.aspect = innerWidth / innerHeight; const asp = cam.aspect; cam.fov = asp < 1.4 ? Math.max(70, Math.min(105, 2 * Math.atan(.767 / asp) * 180 / Math.PI)) : 70; baseFov = cam.fov; cam.updateProjectionMatrix(); };
   size(); addEventListener('resize', size);
 
   /* ---- state ---- */
   let musicOn = true, phi = 0, yaw = 0, pitch = 0, vel = 0, hold = 0, idle = 3, auto = true, hov = -1, raf = 0, last = 0, cb = null;
   let mode = 'free', anim = null, fi = -1, listOn = false, night = false, tour = null, tw = null, gyroOn = false;
+  /* ---- muat gambar bertahap: yang terdekat dengan kamera dulu, diperkecil sebelum dikirim ke GPU ---- */
+  const MAXTEX = LITE ? 1024 : 1600, MAXC = LITE ? 2 : 3; let active = 0, pumpT = 0, cntT = 0, cntKey = '', snap = null, snapArm = false, yv = 0;
+  function loadOne(p) {
+    p.st = 1; active++;
+    const fin = () => { active--; if (p.first) done(); pump(); };
+    loader.load(p.src, t => {
+      try {
+        const im = t.image, k = Math.min(1, MAXTEX / Math.max(im.width, im.height)); let map = t;
+        if (k < 1) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); map = new THREE.CanvasTexture(c); t.dispose(); }
+        map.colorSpace = THREE.SRGBColorSpace;
+        const ia = map.image.width / map.image.height, fa = p.w / p.h;
+        if (ia > fa) { map.repeat.x = fa / ia; map.offset.x = (1 - map.repeat.x) / 2; } else { map.repeat.y = ia / fa; map.offset.y = (1 - map.repeat.y) / 2; }
+        p.img.material.map = map; p.img.material.needsUpdate = true;
+      } catch (err) { /* tetap pakai placeholder */ }
+      fin();
+    }, undefined, fin);
+  }
+  function pump() {
+    if (!el.classList.contains('open')) return;
+    while (active < MAXC) {
+      let best = null, bd = 9; for (const p of pend) if (!p.st) { const d = Math.abs(wrap(ths[p.i] - phi)); if (d < bd) { bd = d; best = p; } }
+      if (!best) return; loadOne(best);
+    }
+  }
+  const cNum = $('.gl-count b'), cZone = $('.gl-count small'), cRing = $('.gl-ring');
   const rc = new THREE.Raycaster(), mv = new THREE.Vector2();
   const hit = (x, y) => { mv.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); rc.setFromCamera(mv, cam); const h = rc.intersectObjects(pick, false)[0]; return h ? h.object.userData.i : -1; };
 
@@ -408,7 +470,7 @@ function init() {
   function fill(i) {
     const it = ITEMS[i], sl = slidesOf(it); if (!sl.length) sl.push({ src: it._thumb });
     const pv = `<div class="gl-pv"><div class="gl-m">${mediaHtml(sl[0], it.t)}</div>${sl.length > 1 ? `<button class="gl-sl l" aria-label="Gambar sebelumnya">‹</button><button class="gl-sl r" aria-label="Gambar berikutnya">›</button><div class="gl-dots">${sl.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>` : ''}<span class="gl-scap"></span></div>`;
-    pn.innerHTML = `<button class="gl-x" aria-label="Tutup">✕</button>${pv}<div class="gl-in"><div class="gl-meta">${it.c} · ${it.y}</div><h2>${it.t}</h2><p>${it.d}</p><div class="gl-lb">Tools</div><div class="gl-tags">${it.tools.map(t => `<span>${t}</span>`).join('')}</div><div class="gl-act">${it.link ? `<a class="p" href="${it.link}" target="_blank" rel="noopener">Buka proyek</a>` : ''}<button class="o gl-close">Tutup</button></div><div class="gl-nav"><button data-n="-1">‹ Sebelumnya</button><span>${i + 1} / ${ITEMS.length}</span><button data-n="1">Berikutnya ›</button></div></div>`;
+    pn.innerHTML = `<div class="gl-grab"></div><button class="gl-x" aria-label="Tutup">✕</button>${pv}<div class="gl-in"><div class="gl-meta">${it.c} · ${it.y}</div><h2>${it.t}</h2><p>${it.d}</p><div class="gl-lb">Tools</div><div class="gl-tags">${it.tools.map(t => `<span>${t}</span>`).join('')}</div><div class="gl-act">${it.link ? `<a class="p" href="${it.link}" target="_blank" rel="noopener">Buka proyek</a>` : ''}<button class="o gl-share" type="button">Bagikan</button><button class="o gl-close">Tutup</button></div><div class="gl-nav"><button data-n="-1">‹ Sebelumnya</button><span>${i + 1} / ${ITEMS.length}</span><button data-n="1">Berikutnya ›</button></div></div>`;
     pn.querySelector('.gl-x').onclick = closeD; pn.querySelector('.gl-close').onclick = closeD;
     pn.querySelectorAll('[data-n]').forEach(b => b.onclick = () => step(+b.dataset.n));
     let si = 0; const mEl = pn.querySelector('.gl-m'), scap = pn.querySelector('.gl-scap'), dots = pn.querySelectorAll('.gl-dots i');
@@ -420,22 +482,40 @@ function init() {
     const pvEl = pn.querySelector('.gl-pv'); let sx = null; pvEl.onpointerdown = e => { sx = e.clientX; };
     pvEl.onpointerup = e => { if (sx !== null && sl.length > 1 && Math.abs(e.clientX - sx) > 40) { sfx.tick(); show(si + (e.clientX < sx ? 1 : -1)); } sx = null; };
     pn.scrollTop = 0;
+    const sh = pn.querySelector('.gl-share');
+    sh.onclick = async () => {
+      const url = location.href.split('#')[0] + '#' + SLUGS[i]; sfx.tick();
+      try { if (navigator.share && matchMedia('(hover:none)').matches) await navigator.share({ title: it.t + ' — Bambang Istijab', text: it.t, url }); else { await copyText(url); toast('Link karya disalin'); } }
+      catch (err) { if (err && err.name === 'AbortError') return; try { await copyText(url); toast('Link karya disalin'); } catch (e2) { toast(url, 5000); } }
+      window.dispatchEvent(new CustomEvent('track', { detail: { name: 'bagikan/' + SLUGS[i], title: it.t } }));
+    };
+    try { history.replaceState(null, '', '#' + SLUGS[i]); } catch (err) { /* abaikan */ }
+    window.dispatchEvent(new CustomEvent('track', { detail: { name: 'karya/' + SLUGS[i], title: it.t } }));
+    if (!md.classList.contains('open')) setTimeout(() => { const x = pn.querySelector('.gl-x'); if (x) x.focus({ preventScroll: true }); }, 80);
   }
+  const clearHash = () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* abaikan */ } };
+  async function copyText(s) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(s);
+    const ta = document.createElement('textarea'); ta.value = s; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove(); if (!ok) throw new Error('copy');
+  }
+  let toastT = 0; const toastEl = document.createElement('div'); toastEl.className = 'gl-toast'; toastEl.setAttribute('role', 'status'); el.appendChild(toastEl);
+  function toast(msg, ms = 2200) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), ms); }
   function openD(i) {   // kamera terbang mendekat ke frame, baru panel muncul
     if (mode === 'zoom') return;
-    mode = 'zoom'; fi = i; idle = 0; sfx.click(); sfx.zoom();
+    mode = 'zoom'; fi = i; idle = 0; sfx.click(); sfx.zoom(); vib(8); tipHide();
     const p1 = new THREE.Vector3(), l1 = new THREE.Vector3(); targetPose(i, p1, l1);
     go(p1, l1, () => { fill(i); md.classList.add('open'); sfx.open(); });
   }
   function step(n) {    // sebelumnya / berikutnya (3D maupun daftar)
     if (!md.classList.contains('open')) return;
-    fi = (fi + n + ITEMS.length) % ITEMS.length; fill(fi); sfx.tick();
+    fi = (fi + n + ITEMS.length) % ITEMS.length; fill(fi); sfx.tick(); vib(6);
     pn.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.22,1,.36,1)' });
     if (mode === 'zoom' && !listOn) { const p1 = new THREE.Vector3(), l1 = new THREE.Vector3(); targetPose(fi, p1, l1); go(p1, l1); }
   }
   function closeD() {   // panel tutup; di 3D kamera mundur ke posisi semula
     const wasOpen = md.classList.contains('open');
-    if (wasOpen) { md.classList.remove('open'); sfx.close(); pn.querySelectorAll('video').forEach(v => v.pause()); }
+    if (wasOpen) { md.classList.remove('open'); clearHash(); sfx.close(); vib(6); pn.querySelectorAll('video').forEach(v => v.pause()); }
     if (tour) { if (wasOpen) tourDwell(); return; }
     if (mode !== 'zoom') { idle = 0; return; }
     const p1 = new THREE.Vector3(), l1 = new THREE.Vector3(); normalPose(p1, l1);
@@ -446,16 +526,30 @@ function init() {
   const openList = i => { fi = i; sfx.click(); fill(i); md.classList.add('open'); sfx.open(); };
   function setList(on) {
     listOn = on; el.classList.toggle('listing', on); listEl.classList.toggle('open', on); $('[data-a=list]').textContent = on ? '3D' : 'Daftar';
-    if (on) { if (tour) stopTour(true); if (mode === 'zoom') { md.classList.remove('open'); mode = 'free'; anim = null; } listEl.scrollTop = 0; }
+    if (on) { if (tour) stopTour(true); if (mode === 'zoom') { md.classList.remove('open'); mode = 'free'; anim = null; } listEl.scrollTop = 0; listEl.tabIndex = 0; setTimeout(() => listEl.focus({ preventScroll: true }), 60); }
   }
   (function buildList() {
     const zl = []; ITEMS.forEach((it, i) => { const z = zoneOf(it); let g = zl.find(x => x.z === z); if (!g) zl.push(g = { z, ids: [] }); g.ids.push(i); });
-    listEl.innerHTML = `<div class="gl-lf"><button class="on" data-f="">Semua</button>${zl.map((g, k) => `<button data-f="${k}">${g.z}</button>`).join('')}</div>` + zl.map((g, k) => `<section class="gl-lz" data-z="${k}"><h3>${String(k + 1).padStart(2, '0')} ${g.z}<small>${g.ids.length} karya</small></h3><div class="gl-grid">${g.ids.map(i => { const it = ITEMS[i], bd = [it.fav ? '★ Unggulan' : '', slidesOf(it).some(isVid) ? '▶ Video' : ''].filter(Boolean).join(' · '); return `<button class="gl-card" data-i="${i}"><div class="ci"><img loading="lazy" decoding="async" src="${mainSrc(it) || it._thumb}" alt="${it.t}">${bd ? `<i>${bd}</i>` : ''}</div><b>${it.t}</b><span>${it.c} · ${it.y}</span></button>`; }).join('')}</div></section>`).join('');
+    const tc = {}; ITEMS.forEach(it => (it.tools || []).forEach(x => { tc[x] = (tc[x] || 0) + 1; }));
+    const tl = Object.keys(tc).filter(k => tc[k] >= 2).sort((a, b) => tc[b] - tc[a]).slice(0, 8);
+    const toolRow = tl.length ? `<div class="gl-lfr"><span class="gl-lfl">Tools</span>${tl.map(x => `<button data-tool="${x}">${x}</button>`).join('')}</div>` : '';
+    listEl.innerHTML = `<div class="gl-lf"><button class="on" data-f="">Semua</button>${zl.map((g, k) => `<button data-f="${k}">${g.z}</button>`).join('')}</div>${toolRow}<p class="gl-empty" hidden>Belum ada karya dengan filter ini.</p>` + zl.map((g, k) => `<section class="gl-lz" data-z="${k}"><h3>${String(k + 1).padStart(2, '0')} ${g.z}<small>${g.ids.length} karya</small></h3><div class="gl-grid">${g.ids.map(i => { const it = ITEMS[i], bd = [it.fav ? '★ Unggulan' : '', slidesOf(it).some(isVid) ? '▶ Video' : ''].filter(Boolean).join(' · '); return `<button class="gl-card" data-i="${i}" data-tools="${(it.tools || []).join('|')}"><div class="ci"><img loading="lazy" decoding="async" src="${mainSrc(it) || it._thumb}" alt="${it.t}">${bd ? `<i>${bd}</i>` : ''}</div><b>${it.t}</b><span>${it.c} · ${it.y}</span></button>`; }).join('')}</div></section>`).join('');
+    let fz = '', ft = '';
+    const applyFilter = () => {
+      let any = 0;
+      listEl.querySelectorAll('.gl-lz').forEach(sc2 => {
+        let vis = 0; sc2.querySelectorAll('.gl-card').forEach(c => { const ok = !ft || (c.dataset.tools || '').split('|').includes(ft); c.style.display = ok ? '' : 'none'; if (ok) vis++; });
+        const zoneOk = !fz || sc2.dataset.z === fz, show = zoneOk && vis > 0; sc2.style.display = show ? '' : 'none'; if (show) any++;
+        const sm = sc2.querySelector('h3 small'); if (sm) sm.textContent = vis + ' karya';
+      });
+      listEl.querySelector('.gl-empty').hidden = any > 0;
+    };
     listEl.onclick = e => {
       const c = e.target.closest('.gl-card'); if (c) { openList(+c.dataset.i); return; }
-      const b = e.target.closest('[data-f]'); if (!b) return; sfx.tick();
-      listEl.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b));
-      listEl.querySelectorAll('.gl-lz').forEach(sc2 => sc2.style.display = !b.dataset.f || sc2.dataset.z === b.dataset.f ? '' : 'none');
+      const z = e.target.closest('[data-f]'), tb = e.target.closest('[data-tool]'); if (!z && !tb) return; sfx.tick();
+      if (z) { fz = z.dataset.f; listEl.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === z)); }
+      else { ft = ft === tb.dataset.tool ? '' : tb.dataset.tool; listEl.querySelectorAll('[data-tool]').forEach(x => x.classList.toggle('on', x.dataset.tool === ft)); }
+      applyFilter(); listEl.scrollTop = 0;
     };
     const zs = []; ITEMS.forEach((it, i) => { const z = zoneOf(it); if (!zs.some(x => x.z === z)) zs.push({ z, i }); });
     zonesEl.innerHTML = zs.map(x => `<button data-i="${x.i}">${x.z}</button>`).join('');
@@ -495,7 +589,7 @@ function init() {
     if (a === 'stop') stopTour(); else if (a === 'next') { clearTimeout(tour.timer); tourNext(); } else if (a === 'detail') { clearTimeout(tour.timer); fill(fi); md.classList.add('open'); sfx.open(); }
   };
   function setNight(on) {
-    night = on; el.classList.toggle('night', on); $('[data-a=night]').textContent = on ? 'Siang' : 'Malam';
+    night = on; el.classList.toggle('night', on); document.documentElement.dataset.theme = on ? 'dark' : 'light'; try { localStorage.setItem('bi-theme', on ? 'dark' : 'light'); } catch (err) { /* abaikan */ } document.dispatchEvent(new Event('theme:change')); $('[data-a=night]').textContent = on ? 'Siang' : 'Malam';
     const bg = on ? 0x0b0d12 : 0xe4e3df; sc.background.set(bg); sc.fog.color.set(bg);
     hemi.intensity = on ? AMB * .3 : AMB; hemi.color.set(on ? 0x9fb0ff : 0xffffff); hemi.groundColor.set(on ? 0x151821 : 0xd0d0cc);
     floor.material.color.set(on ? 0x14161c : 0xc9c8c3); ceil.material.color.set(on ? 0x161a22 : 0xdcdbd7); if (ceil2) ceil2.material.color.copy(ceil.material.color);
@@ -511,24 +605,51 @@ function init() {
   const gyroOff = () => { gyroOn = false; removeEventListener('deviceorientation', onOri); $('[data-a=gyro]').classList.add('off'); };
   if (LITE && 'DeviceOrientationEvent' in window) $('[data-a=gyro]').hidden = false;
   md.addEventListener('click', e => { if (e.target === md) closeD(); });
+  /* geser di panel detail (HP): tarik ke bawah = tutup, geser kiri/kanan = karya sebelumnya/berikutnya */
+  { let sx = 0, sy = 0, lock = '', dy = 0, inPv = false, on = false;
+    pn.addEventListener('touchstart', e => { if (e.touches.length !== 1) { on = false; return; } const t = e.touches[0]; sx = t.clientX; sy = t.clientY; lock = ''; dy = 0; on = true; inPv = !!e.target.closest('.gl-pv'); }, { passive: true });
+    pn.addEventListener('touchmove', e => {
+      if (!on) return; const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+      if (!lock) { if (Math.abs(mx) < 10 && Math.abs(my) < 10) return; lock = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; if (lock === 'y' && (my < 0 || pn.scrollTop > 0 || innerWidth > 640)) lock = 'n'; if (lock === 'y') pn.style.transition = 'none'; }
+      if (lock === 'y') { e.preventDefault(); dy = Math.max(0, my); pn.style.transform = 'translateY(' + (dy * .92).toFixed(1) + 'px)'; }
+    }, { passive: false });
+    const end = e => {
+      if (!on) return; on = false; const t = e.changedTouches && e.changedTouches[0], mx = t ? t.clientX - sx : 0;
+      if (lock === 'y') { pn.style.transition = ''; pn.style.transform = ''; if (dy > 90) closeD(); }
+      else if (lock === 'x' && !inPv && Math.abs(mx) > 60) step(mx < 0 ? 1 : -1);
+      lock = '';
+    };
+    pn.addEventListener('touchend', end); pn.addEventListener('touchcancel', end);
+  }
+  const tip = document.createElement('div'); tip.className = 'gl-tip'; el.appendChild(tip);
+  const tipShow = (txt, x, y) => { if (!txt) { tip.style.opacity = 0; return; } if (tip.textContent !== txt) tip.textContent = txt; tip.style.transform = 'translate3d(' + Math.min(x + 16, innerWidth - 280) + 'px,' + (y + 18) + 'px,0)'; tip.style.opacity = 1; };
+  function tipHide() { tip.style.opacity = 0; }
 
   /* ---- input ---- */
-  let dn = false, mvd = 0, px = 0, py = 0;
-  cv.addEventListener('pointerdown', e => { if (mode === 'zoom' || introT < 1) return; tw = null; dn = true; mvd = 0; px = e.clientX; py = e.clientY; idle = 0; cv.setPointerCapture(e.pointerId); });
+  let dn = false, mvd = 0, px = 0, py = 0, lastMoveT = 0;
+  cv.addEventListener('pointerdown', e => { if (mode === 'zoom' || introT < 1) return; tw = null; snap = null; snapArm = false; yv = 0; dn = true; mvd = 0; px = e.clientX; py = e.clientY; idle = 0; lastMoveT = performance.now(); if (e.pointerType !== 'mouse') hov = hit(e.clientX, e.clientY); cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => {
     if (dn) {
       const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY; mvd += Math.abs(dx) + Math.abs(dy); idle = 0;
-      if (mvd > 6) { yaw += dx * .005; pitch = clamp(pitch + dy * .004, -.6, .6); cv.classList.add('drag'); }
-    } else if (e.pointerType === 'mouse') { hov = hit(e.clientX, e.clientY); cv.classList.toggle('hov', hov >= 0); }
+      if (mvd > 6) { yaw += dx * .005; pitch = clamp(pitch + dy * .004, -.6, .6); cv.classList.add('drag'); const n = performance.now(), dtm = Math.max(8, n - lastMoveT) / 1000; lastMoveT = n; yv = clamp(yv * .5 + dx * .005 / dtm * .5, -3.5, 3.5); if (hov >= 0) { hov = -1; tipHide(); } }
+    } else if (e.pointerType === 'mouse') { hov = hit(e.clientX, e.clientY); cv.classList.toggle('hov', hov >= 0); tipShow(hov >= 0 ? ITEMS[hov].t : '', e.clientX, e.clientY); }
   });
-  cv.addEventListener('pointerup', e => { const was = dn; dn = false; cv.classList.remove('drag'); if (was && mvd <= 6) { const i = hit(e.clientX, e.clientY); if (i >= 0) openD(i); } });
-  cv.addEventListener('pointercancel', () => { dn = false; cv.classList.remove('drag'); });
+  cv.addEventListener('pointerup', e => { const was = dn; dn = false; cv.classList.remove('drag'); if (performance.now() - lastMoveT > 90) yv = 0; if (e.pointerType !== 'mouse') hov = -1; if (was && mvd <= 6) { const i = hit(e.clientX, e.clientY); if (i >= 0) openD(i); } });
+  cv.addEventListener('pointercancel', () => { dn = false; hov = -1; cv.classList.remove('drag'); });
+  cv.addEventListener('pointerleave', () => { if (!dn) { hov = -1; tipHide(); cv.classList.remove('hov'); } });
   el.addEventListener('wheel', e => {
-    e.stopPropagation(); if (md.classList.contains('open') || mode === 'zoom') return;
-    e.preventDefault(); tw = null; vel = clamp(vel + e.deltaY * .004, -1.2, 1.2); idle = 0;
+    e.stopPropagation(); if (listOn || md.classList.contains('open') || mode === 'zoom') return;
+    e.preventDefault(); tw = null; snap = null; vel = clamp(vel + e.deltaY * .004, -1.2, 1.2); idle = 0;
   }, { passive: false });
 
-  const hb = (sel, v) => { const b = $(sel); const on = () => { hold = v; idle = 0; }, off = () => { hold = 0; }; b.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'pointercancel'].forEach(n => b.addEventListener(n, off)); };
+  const hb = (sel, v) => {
+    const b = $(sel), on = e => { e.preventDefault(); hold = v; idle = 0; try { b.setPointerCapture(e.pointerId); } catch (err) { /* abaikan */ } }, off = () => { hold = 0; };
+    b.addEventListener('pointerdown', on); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => b.addEventListener(n, off)); b.addEventListener('contextmenu', e => e.preventDefault());
+  };
+  addEventListener('blur', () => { hold = 0; });
+  const inText = n => { const x = n && n.nodeType === 3 ? n.parentNode : n; return !!(x && x.closest && x.closest('.gl-in')); };
+  el.addEventListener('selectstart', e => { if (!inText(e.target)) e.preventDefault(); });   // iOS/Android: tidak ada blok teks saat menekan tombol
+  el.addEventListener('contextmenu', e => { if (!inText(e.target)) e.preventDefault(); });
   hb('[data-a=fwd]', 1); hb('[data-a=back]', -1);
   $('[data-a=auto]').onclick = e => { sfx.tick(); auto = !auto; e.currentTarget.textContent = 'Auto: ' + (auto ? 'On' : 'Off'); };
   $('[data-a=music]').onclick = e => { musicOn = !musicOn; sfx.set(musicOn); sfx.tick(); e.currentTarget.classList.toggle('off', !musicOn); musicOn ? music.start() : music.stop(); };
@@ -565,8 +686,8 @@ function init() {
     if (listOn) return;
     const tt = t / 1000;
     if (ready && introT < 1) {   // intro sinematik: fade dari gelap + kamera turun
-      if (!faded) { faded = true; fade.style.transition = 'opacity 1.6s cubic-bezier(.22,1,.36,1)'; fade.style.opacity = 0; sfx.swell(); }
-      introT = Math.min(1, introT + dt / 3.2); cam.fov = baseFov + (1 - ease(introT)) * 14; cam.updateProjectionMatrix();
+      if (!faded) { faded = true; fade.style.transition = 'opacity .9s cubic-bezier(.22,1,.36,1)'; fade.style.opacity = 0; sfx.swell(); }
+      introT = Math.min(1, introT + dt / 2.1); cam.fov = baseFov + (1 - ease(introT)) * 14; cam.updateProjectionMatrix();
     }
     strip.rotation.y = tt * .35;
     const dp = dgeo.attributes.position.array;
@@ -574,9 +695,17 @@ function init() {
     dgeo.attributes.position.needsUpdate = true;
     if (mode === 'free') {
       if (hold) idle = 0;
-      if (tw) { tw.t += dt / tw.dur; const k = ease(Math.min(tw.t, 1)); phi = tw.p0 + tw.d * k; yaw = tw.y0 * (1 - k); pitch = tw.pt0 * (1 - k); idle = 0; if (tw.t >= 1) tw = null; }
+      if (tw) { snap = null; snapArm = false; tw.t += dt / tw.dur; const k = ease(Math.min(tw.t, 1)); phi = tw.p0 + tw.d * k; yaw = tw.y0 * (1 - k); pitch = tw.pt0 * (1 - k); idle = 0; if (tw.t >= 1) tw = null; }
       else {
-        phi += hold * .22 * dt + vel * dt; vel *= Math.exp(-dt * 4);
+        if (snap) { snap.t += dt / snap.dur; phi = snap.p0 + snap.d * ease(Math.min(snap.t, 1)); if (snap.t >= 1) snap = null; }
+        else phi += hold * .22 * dt + vel * dt;
+        vel *= Math.exp(-dt * 4);
+        if (!dn && yv) { yaw += yv * dt; yv *= Math.exp(-dt * 5); if (Math.abs(yv) < .02) yv = 0; }   // inersia geser pandangan
+        if (Math.abs(vel) > .15 || hold) { snapArm = true; snap = null; }
+        else if (snapArm && !dn && !snap && Math.abs(vel) < .06 && !yv) {   // setelah meluncur, menempel halus ke frame terdekat
+          snapArm = false; let bi = 0, bd = 9; for (let i = 0; i < ths.length; i++) { const d = Math.abs(wrap(ths[i] - .35 - phi)); if (d < bd) { bd = d; bi = i; } }
+          const d = wrap(ths[bi] - .35 - phi); if (Math.abs(d) > .012) snap = { t: 0, dur: clamp(Math.abs(d) * 3 + .3, .3, .7), p0: phi, d };
+        }
         if (auto && idle > 2.5 && !hold) { phi += .07 * dt; const k = Math.min(1, dt * .9); yaw -= yaw * k; pitch -= pitch * k; }
       }
     }
@@ -584,17 +713,29 @@ function init() {
     else if (mode === 'free') normalPose(P, Lk);
     cam.position.copy(P); cam.lookAt(Lk);
     pick.forEach(m => { const g = m.parent, s = g.scale.x + ((m.userData.i === hov ? 1.04 : 1) - g.scale.x) * Math.min(1, dt * 10); g.scale.setScalar(s); });
+    pumpT += dt; if (pumpT > .5) { pumpT = 0; pump(); }
+    cntT += dt; if (cntT > .12) {   // penghitung posisi di lorong: nomor frame terdekat + cincin progres
+      cntT = 0; let bi = 0, bd = 9; for (let i = 0; i < ths.length; i++) { const d = Math.abs(wrap(ths[i] - phi)); if (d < bd) { bd = d; bi = i; } }
+      const pr = (((phi % 6.2832) + 6.2832) % 6.2832) / 6.2832, key = bi + ':' + Math.round(pr * 100);
+      if (key !== cntKey) { cntKey = key; cNum.textContent = String(bi + 1).padStart(2, '0'); cZone.textContent = zoneOf(ITEMS[bi]); cRing.style.strokeDashoffset = (75.4 * (1 - pr)).toFixed(1); }
+    }
     if (rd) rd.render(sc, cam);
   }
 
   function exit() {
-    md.classList.remove('open'); pn.querySelectorAll('video').forEach(v => v.pause()); if (tour) stopTour(true); setList(false); tw = null; gyroOff(); mode = 'free'; anim = null; el.classList.remove('open'); music.stop();
+    md.classList.remove('open'); clearHash(); pn.querySelectorAll('video').forEach(v => v.pause()); if (tour) stopTour(true); setList(false); tw = null; gyroOff(); mode = 'free'; anim = null; el.classList.remove('open'); music.stop();
     document.removeEventListener('keydown', kd); document.removeEventListener('keyup', ku);
     setTimeout(() => { if (!el.classList.contains('open')) cancelAnimationFrame(raf); }, 950);
     cb && cb();
   }
+  /* ---- siapkan GPU lebih dulu (kompilasi shader + unggah tekstur placeholder) supaya frame pertama tidak tersendat ---- */
+  if (rd) {
+    try { sc.updateMatrixWorld(true); if (rd.compileAsync) await rd.compileAsync(sc, cam); else rd.compile(sc, cam); } catch (err) { /* abaikan */ }
+    const maps = new Set(); sc.traverse(o => { if (o.material && o.material.map) maps.add(o.material.map); });
+    let k = 0; for (const m of maps) { try { rd.initTexture(m); } catch (err) { /* abaikan */ } if (++k % 4 === 0) await yieldTurn(); }
+  }
   return {
-    open(onClose, focus) {
+    open(onClose, focus, detail) {
       cb = onClose; mode = 'free'; anim = null; tw = null; idle = 3; hold = 0; sfx.set(musicOn); introT = 0; faded = false; fade.style.transition = 'none'; fade.style.opacity = 1; vel = 0; yaw = 0; pitch = 0; last = performance.now();
       const fk = focus ? String(focus).toLowerCase() : '';
       const fi = !focus ? -1 : (() => { let k = ITEMS.findIndex(it => it.t === focus || it.c === focus); if (k < 0) k = ITEMS.findIndex(it => (it.t || '').toLowerCase().includes(fk)); return k; })();
@@ -606,13 +747,24 @@ function init() {
         const a = Math.atan2(-dz, dx) - Math.atan2(Math.sin(phi), Math.cos(phi));
         yaw = Math.atan2(Math.sin(a), Math.cos(a)); idle = -5;
       }
+      if (!ready) {   // layar muat hanya menunggu beberapa karya terdekat; sisanya menyusul di latar
+        const near = pend.filter(p => !p.st).sort((a, b) => Math.abs(wrap(ths[a.i] - phi)) - Math.abs(wrap(ths[b.i] - phi))).slice(0, LITE ? 3 : 4);
+        near.forEach(p => { p.first = true; }); totalImg = near.length; loadedImg = 0; loadTxt(); if (!totalImg) markReady(); else setTimeout(markReady, 1100);
+      }
+      { const dk = document.documentElement.dataset.theme === 'dark'; if (dk !== night) setNight(dk); }
+      window.dispatchEvent(new CustomEvent('track', { detail: { name: 'galeri-buka', title: 'Galeri' } }));
+      if (detail && fi >= 0) setTimeout(() => { if (listOn || noGL) openList(fi); else if (mode === 'free') openD(fi); }, noGL ? 400 : 1600);   // link langsung ke satu karya
+      else { let seen = false; try { seen = localStorage.getItem('bi-hint') === '1'; } catch (err) { /* abaikan */ }
+        if (!seen) { setTimeout(() => { if (!md.classList.contains('open')) { toast(matchMedia('(hover:none)').matches ? 'Geser untuk melihat sekeliling · tahan ‹ › untuk berjalan · ketuk karya untuk detail' : 'Geser untuk memutar · scroll atau tahan ↑ untuk maju · klik karya untuk detail', 6000); try { localStorage.setItem('bi-hint', '1'); } catch (err) { /* abaikan */ } } }, noGL ? 900 : 3400); } }
       $('[data-a=music]').classList.toggle('off', !musicOn); if (musicOn) music.start();
       if (noGL) { markReady(); introT = 1; fade.style.opacity = 0; setList(true); } else { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
       document.addEventListener('keydown', kd); document.addEventListener('keyup', ku);
-      void el.offsetWidth; requestAnimationFrame(() => el.classList.add('open'));   // reflow dulu supaya transisi masuk benar-benar jalan
+      void el.offsetWidth; requestAnimationFrame(() => { el.classList.add('open'); pump(); });   // reflow dulu supaya transisi masuk benar-benar jalan
     }
   };
 }
 
-let G = null;
-export function openGallery({ onClose, focus } = {}) { if (!G) G = init(); G.open(onClose, focus); }
+let G = null, P = null;
+export function prewarm() { return P || (P = init().then(g => (G = g)).catch(err => { P = null; throw err; })); }   // siapkan scene di latar (idle) sebelum dibuka
+export const isReady = () => !!G;
+export async function openGallery({ onClose, focus, detail } = {}) { eager = true; const g = G || await prewarm(); g.open(onClose, focus, detail); }
