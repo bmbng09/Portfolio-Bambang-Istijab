@@ -56,7 +56,7 @@ function initIntro() {
 .lan-in{position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#f8f5ef,#e9e4d9);box-shadow:0 20px 44px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.65);overflow:hidden;color:#111;padding:20px 16px 14px}
 .lan-top{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(17,17,17,.55)}
 .lan-top svg{flex-shrink:0}.lan-top em{margin-left:auto;font-style:normal}
-.lan-photo{height:126px;margin-top:10px;border-radius:14px;background:#171717 url(foto3.png) -112px 2px/420px auto no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.lan-photo{height:126px;margin-top:10px;border-radius:14px;background:#171717 url(foto4-4.png) -112px 2px/420px auto no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
 .lan-name{margin-top:10px;font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .lan-role{margin-top:4px;font-size:11.5px;color:rgba(17,17,17,.62);line-height:1.25}
 .lan-meta{margin:8px 0 0;padding:0;list-style:none;font-size:10.5px;line-height:1.5;color:rgba(17,17,17,.78)}
