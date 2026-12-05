@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Bambang Istijab — Web & Graphic Design</title>
+<title>Bambang Istijab - Web & Graphic Design</title>
 <meta name="description" content="Portofolio Bambang Istijab: galeri karya desain, web, dan riset — dari ide sampai rilis." />
 <script>try{if(localStorage.getItem('bi-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="canonical" href="https://portfolio-bambang-istijab.vercel.app/" />
@@ -344,6 +344,9 @@ html[data-theme=dark]{color-scheme:dark}
 [data-theme=dark] .quick__btn{background:rgba(255,255,255,.06);color:#f1f1ef;border-color:rgba(255,255,255,.14)}
 [data-theme=dark] .quick__btn--wa{background:#f1f1ef;color:#0a0a0a;border-color:#f1f1ef}
 
+[data-theme=dark] .hero__partners-label{color:rgba(241,241,239,.85)!important}
+[data-theme=dark] .partner-item{background:rgba(22,25,32,.78);border-color:rgba(255,255,255,.12);color:#f1f1ef!important;box-shadow:none}
+
 /* ===== Safe-area (poni / indikator rumah iPhone) ===== */
 @supports(padding:max(0px)){
 .header__inner{padding-top:max(1.25rem,env(safe-area-inset-top));padding-left:max(1.25rem,env(safe-area-inset-left));padding-right:max(1.25rem,env(safe-area-inset-right))}
@@ -355,6 +358,8 @@ html[data-theme=dark]{color-scheme:dark}
 .nav-menu__bottom{padding-bottom:max(1.5rem,calc(env(safe-area-inset-bottom) + .75rem))}
 .modal-backdrop{padding-bottom:max(1rem,env(safe-area-inset-bottom))}
 }
+
+
 </style>
 </head>
 <body>
@@ -430,13 +435,13 @@ html[data-theme=dark]{color-scheme:dark}
       <div class="hero__left">
         <div class="hero__eyebrow reveal" id="heroEyebrow"><span class="dot"></span>Pengembang Web & Desain Grafis</div>
         <h1 class="hero__h1" id="heroH1">
-          <span class="line-wrap"><span class="line-inner">Ide matang,</span></span>
-          <span class="line-wrap"><span class="line-inner">dieksekusi</span></span>
-          <span class="line-wrap"><span class="line-inner">dengan tenang</span></span>
+          <span class="line-wrap"><span class="line-inner">Terlihat,</span></span>
+          <span class="line-wrap"><span class="line-inner">Terpakai,</span></span>
+          <span class="line-wrap"><span class="line-inner">Tertata Rapi</span></span>
         </h1>
         <div class="hero__rating reveal" id="heroRating">
           <span class="hero__stars" id="heroStars"></span>
-          <span class="hero__rating-text">2 Website Sekolah, Puluhan Desain Grafis</span>
+          <span class="hero__rating-text">Vibe coder & desainer grafis</span>
         </div>
         <div class="hero__ctas reveal" id="heroCtas">
           <button class="pill pill--dark pill--arrow" onclick="openGalleri()">
@@ -487,9 +492,29 @@ html[data-theme=dark]{color-scheme:dark}
       </div>
       <div class="hero__right">
         <div class="stats">
-          <div class="glass stat"><b>2</b><span>Website sekolah</span></div>
-          <div class="glass stat"><b>Puluhan</b><span>Desain grafis</span></div>
-          <div class="glass stat"><b>S1</b><span>Ilmu Komputer</span></div>
+          <div class="glass stat">
+            <b>2+</b>
+            <span>
+              <strong>DIGITAL PRODUCTS</strong>
+              <small>Website & Sistem Digital</small>
+            </span>
+          </div>
+
+          <div class="glass stat">
+            <b>AI × Code</b>
+            <span>
+              <strong>VIBE CODING</strong>
+              <small>AI-Assisted Development</small>
+            </span>
+          </div>
+
+          <div class="glass stat">
+            <b>10+</b>
+            <span>
+              <strong>VISUAL PROJECTS</strong>
+              <small>Desain & Konten Visual</small>
+            </span>
+          </div>
         </div>
         <!-- <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Apps Script</span><span>Canva</span></div> -->
         <!-- Mau menambah tahun? Tulis di <small>, mis. <small>2022 – 2026 · Pendidikan</small> -->
@@ -626,6 +651,7 @@ html[data-theme=dark]{color-scheme:dark}
 <script type="module" src="./hero-fx.js"></script>
 <script type="module" src="./dandan.js"></script>
 <script type="module" src="./hero-lanyard.js"></script>
+<script data-goatcounter="https://bambang.goatcounter.com/count"async src="//gc.zgo.at/count.js"></script>
 
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
@@ -657,15 +683,36 @@ track.addEventListener('scroll', () => {
 dots.forEach(d => d.addEventListener('click', () => goPanel(+d.dataset.p)));
 $('arrL').addEventListener('click', () => goPanel(idx - 1));
 $('arrR').addEventListener('click', () => goPanel(idx + 1));
+
 let wheelLock = false, wheelLast = 0, wheelFresh = true;   // satu gestur scroll = satu panel; sisa momentum trackpad diabaikan
+const canScrollInside = (el, dy) => {   // ada elemen yang masih bisa di-scroll (mis. daftar "Perjalanan") di bawah kursor?
+  for (let n = el; n && n !== track; n = n.parentElement) {
+    const cs = getComputedStyle(n);
+    if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && n.scrollHeight > n.clientHeight + 1) {
+      if (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0) return true;
+    }
+  }
+  return false;
+};
 track.addEventListener('wheel', e => {
   if (overlayOpen()) return;
-  const now = performance.now(); if (now - wheelLast > 160) wheelFresh = true; wheelLast = now;   // jeda >160 ms = gestur baru
+  const now = performance.now(); if (now - wheelLast > 160) wheelFresh = true; wheelLast = now;
   const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && canScrollInside(e.target, e.deltaY)) { wheelFresh = false; return; }   // biarkan daftar yang scroll
   e.preventDefault();
   if (wheelLock || !wheelFresh || Math.abs(d) < 12) return;
   wheelFresh = false; wheelLock = true; goPanel(idx + (d > 0 ? 1 : -1)); setTimeout(() => { wheelLock = false; }, 700);
 }, { passive: false });
+
+// let wheelLock = false, wheelLast = 0, wheelFresh = true;   
+// track.addEventListener('wheel', e => {
+//   if (overlayOpen()) return;
+//   const now = performance.now(); if (now - wheelLast > 160) wheelFresh = true; wheelLast = now;   // jeda >160 ms = gestur baru
+//   const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+//   e.preventDefault();
+//   if (wheelLock || !wheelFresh || Math.abs(d) < 12) return;
+//   wheelFresh = false; wheelLock = true; goPanel(idx + (d > 0 ? 1 : -1)); setTimeout(() => { wheelLock = false; }, 700);
+// }, { passive: false });
 addEventListener('keydown', e => {
   if (overlayOpen() || $('pageLoader')) return;
   if (e.key === 'ArrowRight') goPanel(idx + 1); else if (e.key === 'ArrowLeft') goPanel(idx - 1);

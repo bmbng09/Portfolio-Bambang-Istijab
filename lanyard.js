@@ -17,15 +17,15 @@ function injectCSS() {
   if (cssDone) return; cssDone = true;
   const st = document.createElement('style');
   st.textContent = `
-.lan-layer{--lb:#233f73;--le:#12264b;position:fixed;inset:0;z-index:125;pointer-events:none;opacity:0;transition:opacity .5s ease-out}
-.lan-layer--intro,[data-theme=dark] .lan-layer{--lb:#2f5fa8;--le:#1a3569}
+.lan-layer{--lb:#1c3260;--le:#0d1a38;position:fixed;inset:0;z-index:125;pointer-events:none;opacity:0;transition:opacity .5s ease-out}
+.lan-layer--intro,[data-theme=dark] .lan-layer{--lb:#29488a;--le:#152a52}
 .lan-layer--hero{z-index:40;transition-duration:.45s}
 .lan-layer.on{opacity:1}
 .lan-layer:not(.on) .lan-card{pointer-events:none}
 .lan-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lan-edge{fill:none;stroke:var(--le);stroke-linejoin:round;stroke-linecap:butt}
 .lan-band{fill:none;stroke:var(--lb);stroke-linejoin:round;stroke-linecap:butt}
-.lan-sheen{fill:none;stroke:rgba(255,255,255,.15);stroke-linejoin:round;stroke-linecap:butt}
+.lan-sheen{fill:none;stroke:rgba(255,255,255,.1);stroke-linejoin:round;stroke-linecap:butt}
 .lan-stitch{fill:none;stroke:rgba(255,255,255,.5);stroke-linecap:butt}
 .lan-tp{fill:none;stroke:none}
 .lan-txt{fill:rgba(255,255,255,.9);font-weight:700;letter-spacing:.14em;white-space:pre;font-family:inherit;pointer-events:none}
@@ -62,7 +62,7 @@ export function cardInner(bottomHTML = '') {
   return '<div class="lan-top"><svg width="12" height="12" viewBox="0 0 48 48" fill="#cf8047"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>Portofolio<em>2026</em></div>' +
     '<div class="lan-photo" role="img" aria-label="Foto Bambang Istijab"></div>' +
     '<div class="lan-name">Bambang Istijab</div><div class="lan-role">Pengembang Web &amp; Desain Grafis</div>' +
-    '<ul class="lan-meta"><li><b>S1</b> Informatika · Univ. Pertamina</li><li><b>IT &amp; Media</b> · SMP YUPPENTEK 1 Legok</li></ul>' +
+    '<ul class="lan-meta"><li><b>S1</b> Ilmu Komputer · Univ. Pertamina</li><li><b>IT &amp; Media</b> · SMP YUPPENTEK 1 Legok</li></ul>' +
     '<div class="lan-bar"></div>' + bottomHTML;
 }
 
@@ -108,7 +108,7 @@ export function createLanyard(o) {
   }
   function step(h) {
     for (const p of pts) { p.ox = p.x; p.oy = p.y; }
-    pts[0].x = cur.mx; pts[0].y = cur.my; let e = 0; const dm = Math.pow(damp60, h * 60);   // redaman berbasis waktu: sama di semua laju frame
+    pts[0].x = cur.mx; pts[0].y = cur.my; let e = 0; const dm = Math.pow(damp60 * (energy < .1 ? .972 : 1), h * 60);   // redaman berbasis waktu (sama di semua laju frame) + gesekan halus di ujung ayunan, supaya cepat tenang seperti tali sungguhan
     for (let i = 1; i < pts.length; i++) {
       const p = pts[i]; if (dragging && p === cc) continue;
       const vx = (p.x - p.px) * dm, vy = (p.y - p.py) * dm; p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + G * h * h; e = Math.max(e, Math.abs(vx), Math.abs(vy));
@@ -163,14 +163,14 @@ export function createLanyard(o) {
 
   /* ----- loop ----- */
   function frame(now) {
-    rafId = 0; if (destroyed) return;
+    rafId = 0; if (destroyed || !running) return;   // penjaga: frame basi setelah dijeda tidak boleh menjadwalkan ulang
     if (document.hidden || (o.pauseOnGallery && document.body.classList.contains('gl-on'))) { running = false; return; }
     const dt = Math.min((now - lastT) / 1000, .05); lastT = now;
     ema += (dt - ema) * .08; if (!lowFx && ema > .026) { if (++slow > 45) { lowFx = true; lastW = -1; } } else slow = 0;   // frame lambat -> mode hemat
     acc += dt; const h = lowFx ? 1 / 60 : 1 / 120; let n = 0; while (acc >= h && n < 8) { step(h); acc -= h; n++; } alpha = clamp(acc / h, 0, 1);
     render(dt);
     if (o.onFrame) o.onFrame(now, dt);
-    if (o.sleep && energy < .012 && !dragging && Math.abs(lenK - 1) < .01) { if (++still > 90) { running = false; return; } } else still = 0;
+    if (o.sleep && energy < .04 && !dragging && Math.abs(lenK - 1) < .01) { if (++still > 60) { running = false; return; } } else still = 0;   // diam -> berhenti menghitung (hemat baterai)
     rafId = requestAnimationFrame(frame);
   }
   function wake() { if (running || destroyed) return; running = true; lastT = performance.now(); acc = 0; still = 0; rafId = requestAnimationFrame(frame); }
@@ -195,7 +195,7 @@ export function createLanyard(o) {
 
   const api = {
     layer, card, pts, clipP, cc,
-    get cur() { return cur; }, get lenK() { return lenK; }, get lowFx() { return lowFx; }, get dragging() { return !!dragging; },
+    get cur() { return cur; }, get lenK() { return lenK; }, get lowFx() { return lowFx; }, get energy() { return energy; }, get dragging() { return !!dragging; },
     wake, pause, drop, resetPose,
     relayout(reset) { cur = Object.assign({}, o.params()); lastW = -1; if (reset !== undefined && reset !== false) resetPose(typeof reset === 'number' ? reset : 0); wake(); },
     show(lean) { api.relayout(typeof lean === 'number' ? lean : 0); requestAnimationFrame(() => layer.classList.add('on')); },

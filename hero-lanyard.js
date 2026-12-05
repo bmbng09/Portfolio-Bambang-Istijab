@@ -24,7 +24,7 @@ function init() {
   };
   const make = () => {
     L = createLanyard({
-      id: 'lanHero', layerClass: 'lan-layer--hero', params, stretch: 3.2, sleep: true, pauseOnGallery: true, damp: .993, noDrag: '.lan-btn',
+      id: 'lanHero', layerClass: 'lan-layer--hero', params, stretch: 3.2, sleep: true, pauseOnGallery: true, damp: .99, noDrag: '.lan-btn',
       cardHTML: cardInner('<button class="lan-btn" type="button">Ajak ngobrol</button>'),
     });
     L.card.querySelector('.lan-btn').addEventListener('click', () => { if (window.openModal) window.openModal(); });

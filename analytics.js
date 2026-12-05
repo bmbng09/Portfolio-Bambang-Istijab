@@ -4,7 +4,7 @@
    Kosong = mati total (tidak ada request apa pun).
    Yang dicatat: kunjungan halaman, karya yang dibuka, tombol Bagikan, unduh CV, klik kontak.
    ============================================================ */
-const GC_CODE = '';
+const GC_CODE = 'https://bambang.goatcounter.com/';
 
 const dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1';
 let optOut = false; try { optOut = localStorage.getItem('bi-notrack') === '1'; } catch (e) { /* abaikan */ }
