@@ -374,7 +374,7 @@ async function init() {
     gp.position.set(x, gy, z); gp.lookAt(RM * Math.sin(sl.th), gy, RM * Math.cos(sl.th)); sc.add(gp);
     if (GLOSS) { const mg = new THREE.Group(); mg.add(box.clone(), img.clone()); mg.position.set(x, -gy, z); mg.lookAt(RM * Math.sin(sl.th), -gy, RM * Math.cos(sl.th)); mg.scale.y = -1; sc.add(mg); }   // pantulan di lantai
     const src = mainSrc(it); if (src) pend.push({ i, src, w, h, img, st: 0 });
-    if (i % 2 === 1) await yieldTurn();
+    if (i % 3 === 2) await yieldTurn();
   }
 
   await yieldTurn();
@@ -785,7 +785,7 @@ async function init() {
   if (rd) {
     try { sc.updateMatrixWorld(true); if (rd.compileAsync) await rd.compileAsync(sc, cam); else rd.compile(sc, cam); } catch (err) { /* abaikan */ }
     const maps = new Set(); sc.traverse(o => { if (o.material && o.material.map) maps.add(o.material.map); });
-    let k = 0; for (const m of maps) { try { rd.initTexture(m); } catch (err) { /* abaikan */ } if (++k % 2 === 0) await yieldTurn(); }
+    let k = 0; for (const m of maps) { try { rd.initTexture(m); } catch (err) { /* abaikan */ } if (++k % 4 === 0) await yieldTurn(); }
   }
   return {
     open(onClose, focus, detail) {

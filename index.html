@@ -10,14 +10,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="id_ID" />
 <meta property="og:site_name" content="Bambang Istijab" />
-<meta property="og:title" content="Bambang Istijab — Web & Graphic Design" />
+<meta property="og:title" content="Bambang Istijab - Web & Graphic Design" />
 <meta property="og:description" content="Portofolio Bambang Istijab: galeri karya desain, web, dan riset — dari ide sampai rilis." />
 <meta property="og:url" content="https://portfolio-bambang-istijab.vercel.app/" />
 <meta property="og:image" content="https://portfolio-bambang-istijab.vercel.app/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Bambang Istijab — Web & Graphic Design" />
+<meta name="twitter:title" content="Bambang Istijab - Web & Graphic Design" />
 <meta name="twitter:description" content="Portofolio Bambang Istijab: galeri karya desain, web, dan riset — dari ide sampai rilis." />
 <meta name="twitter:image" content="https://portfolio-bambang-istijab.vercel.app/og-image.jpg" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bambang Istijab","url":"https://portfolio-bambang-istijab.vercel.app/","image":"https://portfolio-bambang-istijab.vercel.app/og-image.jpg","jobTitle":"Pengembang Web & Desain Grafis","alumniOf":{"@type":"CollegeOrUniversity","name":"Universitas Pertamina"},"worksFor":{"@type":"Organization","name":"SMP YUPPENTEK 1 Legok"},"sameAs":["https://www.instagram.com/bmbng.i_/","https://linkedin.com/in/bambang-istijab/","https://github.com/bmbng09/","https://medium.com/@bmbngist"]}</script>
@@ -360,6 +360,565 @@ html[data-theme=dark]{color-scheme:dark}
 }
 
 
+/* ===== Interactive Journey ===== */
+
+.journey-list {
+  gap: .85rem !important;
+}
+
+.journey-list li {
+  padding-right: .3rem;
+}
+
+.journey-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: .15rem 1.5rem .15rem 0;
+  text-align: left;
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color .25s, transform .25s;
+}
+
+.journey-trigger b {
+  display: block;
+  font-weight: 600;
+}
+
+.journey-arrow {
+  position: absolute;
+  right: .1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b15f2c;
+  opacity: .5;
+  transition: opacity .25s, transform .25s;
+}
+
+.journey-trigger:hover {
+  color: #b15f2c;
+}
+
+.journey-trigger:hover .journey-arrow {
+  opacity: 1;
+  transform: translate(3px, -50%);
+}
+
+/* ===== Journey Detail Modal ===== */
+
+.journey-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 112;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(10,10,10,.48);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity .35s, visibility .35s;
+}
+
+.journey-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.journey-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: min(100%, 68rem);
+  max-height: 88dvh;
+  overflow: auto;
+  padding: .85rem;
+  border-radius: 1.8rem;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 25px 80px rgba(0,0,0,.2);
+  transform: translateY(24px) scale(.98);
+  transition: transform .45s cubic-bezier(.22,1,.36,1);
+}
+
+.journey-modal.open .journey-panel {
+  transform: translateY(0) scale(1);
+}
+
+.journey-visual {
+  min-height: 27rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #f1f1f1;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  padding: .65rem;
+}
+
+.journey-cover {
+  flex: 1;
+  min-height: 15rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: .9rem;
+  background: #111;
+  color: #fff;
+}
+
+
+/* ===== Adaptive Journey Images ===== */
+
+.journey-cover {
+  position: relative;
+  flex: 1;
+  min-height: 15rem;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: .9rem;
+  background: #e9e9e9;
+  color: #777;
+  cursor: zoom-in;
+}
+
+.journey-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.journey-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.journey-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: .65rem;
+  background: #dedede;
+  cursor: zoom-in;
+  border: 1px solid rgba(0,0,0,.06);
+}
+
+.journey-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: transform .3s ease;
+}
+
+.journey-thumb:hover img {
+  transform: scale(1.06);
+}
+
+/* Dark mode */
+[data-theme=dark] .journey-cover,
+[data-theme=dark] .journey-thumb {
+  background: #292d35;
+  border-color: rgba(255,255,255,.1);
+}
+
+/* Responsive */
+@media(max-width:699px) {
+  .journey-visual {
+    height: auto;
+    min-height: 0;
+  }
+
+  .journey-cover {
+    min-height: 12rem;
+    aspect-ratio: 4 / 3;
+  }
+
+  .journey-thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+/* ===== Journey Image Lightbox ===== */
+
+.journey-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 4rem;
+  background: rgba(0,0,0,.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+.journey-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.journey-lightbox-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: .8rem;
+}
+
+.journey-lightbox-content img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100% - 2rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: .5rem;
+  box-shadow: 0 15px 60px rgba(0,0,0,.4);
+  animation: journeyZoom .3s ease;
+}
+
+.journey-lightbox-content span {
+  color: rgba(255,255,255,.65);
+  font-size: .8rem;
+  text-align: center;
+}
+
+@keyframes journeyZoom {
+  from {
+    opacity: 0;
+    transform: scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.journey-lightbox-close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  width: 2.8rem;
+  height: 2.8rem;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 2rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  cursor: pointer;
+}
+
+.journey-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.8rem;
+  height: 2.8rem;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 2rem;
+  border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.journey-lightbox-nav:hover {
+  background: rgba(255,255,255,.25);
+}
+
+.journey-lightbox-nav.prev {
+  left: 1rem;
+}
+
+.journey-lightbox-nav.next {
+  right: 1rem;
+}
+
+.journey-lightbox-counter {
+  position: absolute;
+  bottom: 1.2rem;
+  color: rgba(255,255,255,.65);
+  font-size: .75rem;
+  letter-spacing: .08em;
+}
+
+@media(max-width:600px) {
+  .journey-lightbox {
+    padding: 3.5rem 1rem;
+  }
+
+  .journey-lightbox-content img {
+    max-width: 100%;
+    max-height: 75dvh;
+  }
+
+  .journey-lightbox-nav {
+    width: 2.3rem;
+    height: 2.3rem;
+    font-size: 1.5rem;
+  }
+
+  .journey-lightbox-nav.prev {
+    left: .3rem;
+  }
+
+  .journey-lightbox-nav.next {
+    right: .3rem;
+  }
+
+  .journey-lightbox-close {
+    top: .6rem;
+    right: .7rem;
+  }
+}
+
+
+.journey-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+}
+
+.journey-thumb {
+  display: block;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: .65rem;
+  background: #ddd;
+}
+
+.journey-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.journey-info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem .8rem .3rem;
+  min-width: 0;
+}
+
+.journey-close {
+  position: absolute;
+  right: .4rem;
+  top: .1rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: #555;
+  transition: background .2s;
+}
+
+.journey-close:hover {
+  background: #eee;
+}
+
+.journey-label {
+  margin: .3rem 0 .8rem;
+  font-size: .7rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.journey-title {
+  max-width: 22ch;
+  padding-right: 1rem;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+
+.journey-period {
+  margin-top: .65rem;
+  font-size: .8rem;
+  color: #999;
+}
+
+.journey-description {
+  margin-top: 1.2rem;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: #666;
+}
+
+.journey-section-title {
+  margin: 1.5rem 0 .7rem;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #999;
+}
+
+.journey-documents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.journey-documents a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem .85rem;
+  border: 1px solid #e6e5e2;
+  border-radius: 999px;
+  font-size: .75rem;
+  transition: background .2s;
+}
+
+.journey-documents a:hover {
+  background: #f1f1f1;
+}
+
+.journey-empty {
+  color: #aaa;
+  font-size: .8rem;
+  padding: .7rem 0;
+}
+
+.journey-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.journey-navigation button {
+  padding: .6rem .9rem;
+  border: 1px solid #e6e5e2;
+  border-radius: 999px;
+  font-size: .75rem;
+  transition: background .2s;
+}
+
+.journey-navigation button:hover {
+  background: #f1f1f1;
+}
+
+.journey-counter {
+  font-size: .75rem;
+  color: #999;
+}
+
+/* Dark mode */
+
+[data-theme=dark] .journey-panel {
+  background: #14171d;
+  color: #f1f1ef;
+}
+
+[data-theme=dark] .journey-visual {
+  background: #20232b;
+}
+
+[data-theme=dark] .journey-close {
+  color: #ddd;
+}
+
+[data-theme=dark] .journey-close:hover,
+[data-theme=dark] .journey-navigation button:hover,
+[data-theme=dark] .journey-documents a:hover {
+  background: rgba(255,255,255,.1);
+}
+
+[data-theme=dark] .journey-description,
+[data-theme=dark] .journey-period {
+  color: rgba(255,255,255,.6);
+}
+
+[data-theme=dark] .journey-navigation {
+  border-color: rgba(255,255,255,.12);
+}
+
+[data-theme=dark] .journey-navigation button,
+[data-theme=dark] .journey-documents a {
+  border-color: rgba(255,255,255,.16);
+  color: #f1f1ef;
+}
+
+/* Responsive */
+
+@media(max-width:699px) {
+  .journey-modal {
+    padding: .6rem;
+    align-items: flex-end;
+  }
+
+  .journey-panel {
+    grid-template-columns: 1fr;
+    gap: .7rem;
+    max-height: 92dvh;
+    border-radius: 1.4rem;
+    padding: .65rem;
+  }
+
+  .journey-visual {
+    min-height: 0;
+    height: 14rem;
+  }
+
+  .journey-cover {
+    min-height: 0;
+  }
+
+  .journey-thumbs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .journey-info {
+    padding: .6rem .65rem;
+  }
+
+  .journey-title {
+    font-size: 1.5rem;
+  }
+
+  .journey-description {
+    margin-top: .8rem;
+  }
+}
+
+
 </style>
 </head>
 <body>
@@ -518,12 +1077,69 @@ html[data-theme=dark]{color-scheme:dark}
         </div>
         <!-- <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Apps Script</span><span>Canva</span></div> -->
         <!-- Mau menambah tahun? Tulis di <small>, mis. <small>2022 – 2026 · Pendidikan</small> -->
-        <details class="glass timeline" id="timeline"><summary>Perjalanan</summary><ol>
+        <!-- <details class="glass timeline" id="timeline"><summary>Perjalanan</summary><ol>
           <li><small>Pendidikan</small><b>S1 Ilmu Komputer</b>Universitas Pertamina</li>
           <li><small>Pengalaman</small><b>IT &amp; Media</b>SMP YUPPENTEK 1 Legok — mengelola IT dan media sekolah</li>
+          <li><small>Pengalaman</small><b>IT &amp; Media</b>PERBARINDO — mengelola IT dan media sekolah</li>
           <li><small>Karya</small><b>2 website sekolah</b>Sistem presensi dan puluhan desain grafis</li>
           <li><small>Riset</small><b>Penelitian &amp; data</b>Lihat zona Riset &amp; Data di galeri</li>
-        </ol></details>
+        </ol></details> -->
+
+        <details class="glass timeline" id="timeline">
+          <summary>Perjalanan</summary>
+          <ol class="journey-list">
+
+            <!-- PENDIDIKAN -->
+            <li>
+              <small>Pendidikan</small>
+              <button class="journey-trigger" data-journey="pertamina">
+                <b>S1 Ilmu Komputer</b>
+                Universitas Pertamina · Agustus 2026
+                <span class="journey-arrow">↗</span>
+              </button>
+            </li>
+
+            <!-- PENGALAMAN -->
+            <li>
+              <small>Pengalaman · Januari 2025 – Sekarang</small>
+              <button class="journey-trigger" data-journey="yuppentek">
+                <b>Wakil Kepala Bidang Kesiswaan, IT &amp; Media Sekolah</b>
+                SMP YUPPENTEK 1 Legok
+                <span class="journey-arrow">↗</span>
+              </button>
+            </li>
+
+            <li>
+              <small>Pengalaman · September 2025 – Januari 2026</small>
+              <button class="journey-trigger" data-journey="perbarindo">
+                <b>Tim SMKI</b>
+                PERBARINDO
+                <span class="journey-arrow">↗</span>
+              </button>
+            </li>
+
+            <!-- ORGANISASI -->
+            <li>
+              <small>Organisasi · Januari 2025 – Januari 2026</small>
+              <button class="journey-trigger" data-journey="HMIK">
+                <b>Ketua Himpunan Mahasiswa Ilmu Komputer</b>
+                Universitas Pertamina
+                <span class="journey-arrow">↗</span>
+              </button>
+            </li>
+
+            <li>
+              <small>Organisasi · 2024</small>
+              <button class="journey-trigger" data-journey="cite">
+                <b>Wakil Ketua Pelaksana</b>
+                Computer and IT Event · Universitas Pertamina
+                <span class="journey-arrow">↗</span>
+              </button>
+            </li>
+
+          </ol>
+        </details>
+
       </div>
     </section>
 
@@ -647,6 +1263,102 @@ html[data-theme=dark]{color-scheme:dark}
     </div>
   </div>
 </div>
+
+
+<!-- Journey Detail Modal -->
+<div class="journey-modal" id="journeyModal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="journeyTitle">
+
+  <div class="journey-panel">
+
+    <!-- Area foto dan dokumentasi -->
+    <div class="journey-visual">
+
+      <div class="journey-cover" id="journeyCover">
+        <span>Dokumentasi perjalanan</span>
+      </div>
+
+      <div class="journey-thumbs" id="journeyThumbs"></div>
+
+    </div>
+
+    <!-- Informasi detail -->
+    <div class="journey-info">
+
+      <button class="journey-close"
+              onclick="closeJourney()"
+              aria-label="Tutup">&times;</button>
+
+      <span class="journey-label" id="journeyLabel">
+        PENDIDIKAN
+      </span>
+
+      <h2 class="journey-title" id="journeyTitle">
+        Detail Perjalanan
+      </h2>
+
+      <p class="journey-period" id="journeyPeriod"></p>
+
+      <p class="journey-description" id="journeyDescription"></p>
+
+      <div>
+        <h3 class="journey-section-title">
+          Dokumentasi &amp; Sertifikat
+        </h3>
+
+        <div class="journey-documents" id="journeyDocuments"></div>
+      </div>
+
+      <div class="journey-navigation">
+
+        <button onclick="changeJourney(-1)">
+          ‹ Sebelumnya
+        </button>
+
+        <span class="journey-counter" id="journeyCounter">
+          01 / 06
+        </span>
+
+        <button onclick="changeJourney(1)">
+          Berikutnya ›
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- Journey Image Lightbox -->
+<div class="journey-lightbox" id="journeyLightbox"
+     role="dialog" aria-modal="true"
+     aria-label="Pratinjau foto dokumentasi">
+
+  <button class="journey-lightbox-close"
+          id="journeyLightboxClose"
+          aria-label="Tutup foto">&times;</button>
+
+  <button class="journey-lightbox-nav prev"
+          id="journeyLightboxPrev"
+          aria-label="Foto sebelumnya">‹</button>
+
+  <div class="journey-lightbox-content">
+    <img id="journeyLightboxImage" src="" alt="Dokumentasi perjalanan">
+    <span id="journeyLightboxCaption"></span>
+  </div>
+
+  <button class="journey-lightbox-nav next"
+          id="journeyLightboxNext"
+          aria-label="Foto berikutnya">›</button>
+
+  <span class="journey-lightbox-counter"
+        id="journeyLightboxCounter"></span>
+
+</div>
+
+
 
 <script type="module" src="./hero-fx.js"></script>
 <script type="module" src="./dandan.js"></script>
@@ -830,6 +1542,605 @@ window.closeModal = function() {
   document.removeEventListener('keydown', modalEsc);
 };
 $('requestModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+
+/* =====================================
+   INTERACTIVE PROFESSIONAL JOURNEY
+===================================== */
+
+const journeyData = [
+
+  {
+    id: 'pertamina',
+    category: 'Pendidikan',
+    title: 'S1 Ilmu Komputer',
+    institution: 'Universitas Pertamina',
+    period: '',
+    description:
+      'Menempuh pendidikan tinggi di bidang Ilmu Komputer dengan fokus pada pengembangan kemampuan teknologi, pemrograman, sistem informasi, pengolahan data, dan pemecahan masalah berbasis teknologi.',
+    images: 
+    [
+    'assets/journey/13.jpeg',
+    'assets/journey/14.jpeg',
+    'assets/journey/15.jpeg'
+    ],
+    documents:
+    [    
+      {
+      name: 'Draft Publikasi',
+      url: 'assets/journey/publikasi.pdf'
+      }
+    ] 
+  },
+
+  {
+    id: 'yuppentek',
+    category: 'Pengalaman',
+    title: 'Wakil Kepala Bidang Kesiswaan, IT & Media Sekolah',
+    institution: 'SMP YUPPENTEK 1 Legok',
+    period: 'Januari 2025 – Sekarang',
+    description:
+      'Menjalankan tanggung jawab di bidang kesiswaan sekaligus mengelola kebutuhan IT dan media sekolah. Terlibat dalam pengembangan website sekolah, sistem digital, pengelolaan media informasi, dokumentasi kegiatan, serta produksi desain grafis dan konten visual sekolah.',
+    images:
+    [
+    'assets/journey/19.jpeg',
+    'assets/journey/16.png',
+    'assets/journey/17.png',
+    'assets/journey/18.jpeg'
+    ],
+    documents: []
+  },
+
+  {
+    id: 'perbarindo',
+    category: 'Pengalaman',
+    title: 'Tim SMKI',
+    institution: 'PERBARINDO',
+    period: 'September 2025 – Januari 2026',
+    description:
+      'Pengalaman profesional sebagai bagian dari tim SMKI di lingkungan PERBARINDO.',
+    images: 
+    [
+    'assets/journey/21.png',
+    'assets/journey/22.png',
+    'assets/journey/23.png'
+    ],
+    documents: 
+    [    
+      {
+      name: 'Sertifikat Awareness Training',
+      url: 'assets/journey/awarenes.PNG'
+      },
+      {
+      name: 'Sertifikat Magang',
+      url: 'assets/journey/magang.PNG'
+      },
+      {
+      name: 'Laporan Perancangan Aplikasi Sistem Pengaduan Kendala',
+      url: 'assets/journey/laporan.pdf'
+      }
+    ]
+  },
+
+  {
+    id: 'HMIK',
+    category: 'Organisasi',
+    title: 'Ketua Himpunan Mahasiswa Ilmu Komputer',
+    institution: 'Universitas Pertamina',
+    period: 'Januari 2025 – Januari 2026',
+    description:
+      'Memimpin organisasi mahasiswa Ilmu Komputer, mengoordinasikan pengurus, menjalankan program kerja, membangun kolaborasi, serta mengembangkan kegiatan dan lingkungan organisasi mahasiswa.',
+    images: 
+    [
+    'assets/journey/1.jpeg',
+    'assets/journey/2.jpeg',
+    'assets/journey/3.jpeg',
+    'assets/journey/4.jpg',
+    'assets/journey/6.jpeg'
+    ],
+    documents: 
+    [    
+      {
+      name: 'Sertifikat Kepengurusan',
+      url: 'assets/journey/ketum.pdf'
+      }
+    ] 
+  },
+
+  {
+    id: 'cite',
+    category: 'Organisasi',
+    title: 'Wakil Ketua Pelaksana Computer and IT Event',
+    institution: 'Universitas Pertamina',
+    period: '2024',
+    description:
+      'Terlibat dalam kepanitiaan Computer and IT Event Universitas Pertamina sebagai Wakil Ketua Pelaksana, dengan tanggung jawab mendukung koordinasi tim dan pelaksanaan kegiatan.',
+    images:
+    [
+    'assets/journey/11.png',
+    'assets/journey/10.jpeg',
+    'assets/journey/9.jpeg'
+    ],
+    documents:
+    [    
+      {
+      name: 'Sertifikat Kepengurusan',
+      url: 'assets/journey/cu.pdf'
+      }
+    ] 
+  }
+
+];
+
+
+/* =====================================
+   UPDATE PROFESSIONAL JOURNEY DESCRIPTIONS
+   Mempertahankan images dan documents
+===================================== */
+
+const journeyDescriptions = {
+
+  pertamina: `
+Menempuh pendidikan Sarjana Ilmu Komputer di Universitas Pertamina
+dengan fokus pengembangan kompetensi di bidang pemrograman,
+web development, Data Science, dan Machine Learning.
+
+Selama masa perkuliahan, terlibat dalam berbagai proyek akademik
+dan praktis yang mengintegrasikan pemanfaatan teknologi untuk
+menyelesaikan permasalahan nyata.
+
+Pada tugas akhir, melakukan penelitian berjudul
+"Analisis Komparatif Teknik Prompting pada Large Language Model
+untuk Studi Literatur Ilmiah: Studi Evaluasi Multi-Aspek".
+
+Penelitian ini mengevaluasi lima teknik prompting, yaitu Zero-Shot,
+One-Shot, Chain-of-Thought, Role, dan Hybrid Prompting untuk
+mendukung pencarian literatur ilmiah bidang Ilmu Komputer.
+
+Proses penelitian mencakup perancangan eksperimen, pengolahan data,
+evaluasi kualitas output menggunakan pendekatan LLM-as-a-Judge,
+pengukuran konsistensi menggunakan BLEU, ROUGE-L, dan BERTScore,
+serta pengujian statistik.
+
+Lulus pada Agustus 2026.
+`,
+
+  smkn12: `
+Menempuh pendidikan vokasi pada kompetensi keahlian
+Rekayasa Perangkat Lunak (RPL) di SMKN 12 Kabupaten Tangerang.
+
+Pendidikan ini menjadi fondasi awal dalam mengenal dunia
+teknologi informasi, khususnya bidang pengembangan perangkat lunak,
+pemrograman, logika komputasi, serta proses perancangan aplikasi.
+
+Melalui pendidikan kejuruan ini, membangun dasar pemahaman
+mengenai bagaimana sebuah perangkat lunak dirancang,
+dikembangkan, dan digunakan untuk memenuhi kebutuhan pengguna.
+
+Bekal pendidikan tersebut menjadi dasar untuk melanjutkan
+pengembangan kompetensi di bidang Ilmu Komputer dan teknologi digital.
+`,
+
+  yuppentek: `
+Menjalankan peran sebagai Wakil Kepala Bidang Kesiswaan sekaligus
+terlibat dalam pengelolaan IT dan Media Sekolah di SMP YUPPENTEK 1 Legok.
+
+Pada bidang IT dan media, bertanggung jawab mengembangkan,
+mengelola, dan memelihara kebutuhan teknologi serta media digital
+sekolah untuk mendukung penyampaian informasi dan publikasi.
+
+Mengembangkan website sekolah menggunakan HTML, CSS, dan
+JavaScript, termasuk perancangan antarmuka, pengembangan halaman,
+fitur informasi, pengelolaan berita, pengumuman, dan dokumentasi
+kegiatan sekolah.
+
+Melakukan deployment, maintenance, troubleshooting, serta
+pengembangan fitur website secara berkelanjutan sesuai kebutuhan.
+
+Selain pengembangan website, turut merancang berbagai kebutuhan
+desain grafis, poster kegiatan, materi publikasi, dan konten visual
+dengan memperhatikan konsistensi identitas visual sekolah.
+
+Terlibat dalam digitalisasi informasi dan dokumentasi sekolah,
+serta berkoordinasi dengan pimpinan, guru, dan tenaga kependidikan
+untuk mengidentifikasi kebutuhan dan menerapkan solusi teknologi.
+
+Pada bidang kesiswaan, menjalankan tanggung jawab dalam
+pengelolaan kegiatan peserta didik, pembinaan organisasi siswa,
+serta mendukung pelaksanaan program dan aktivitas kesiswaan sekolah.
+`,
+
+  perbarindo: `
+Bergabung sebagai bagian dari Tim Sistem Manajemen Keamanan
+Informasi (SMKI) di PERBARINDO, dengan keterlibatan dalam
+mendukung proses pemeriksaan, verifikasi dokumen, pengelolaan
+administrasi, serta pengembangan sistem pendukung kegiatan SMKI.
+
+Berperan dalam pemeriksaan dan pengelolaan dokumen BPR/BPRS,
+meliputi Document Control, Laporan Kepatuhan, dan Laporan
+Pemeriksaan.
+
+Mendukung proses audit dan verifikasi temuan SMKI dengan
+melakukan pengecekan kesesuaian dokumen terhadap kondisi
+aktual di lapangan.
+
+Turut berkoordinasi dengan BPR/BPRS dalam proses pengumpulan
+dokumen, pemenuhan checklist pemeriksaan, serta tindak lanjut
+penyelesaian temuan.
+
+Selain kegiatan pemeriksaan, terlibat dalam penyusunan dan
+pembaruan dokumen pendukung implementasi SMKI, seperti SOP,
+flowchart, timeline kegiatan, panduan pengisian, dan materi
+sosialisasi.
+
+Pada sisi pengembangan teknologi, mengembangkan sistem
+pengaduan berbasis web menggunakan Laravel untuk mendukung
+pengelolaan pengaduan SIP dan Sharing Bandwidth agar proses
+pencatatan dan pengelolaannya lebih terstruktur.
+
+Pengalaman ini memperluas pemahaman mengenai tata kelola
+keamanan informasi, pengelolaan dokumen, proses audit,
+koordinasi lintas organisasi, serta penerapan teknologi
+untuk mendukung kebutuhan operasional.
+`,
+
+  HMIK: `
+Mengemban tanggung jawab sebagai Ketua Himpunan Mahasiswa
+Ilmu Komputer (HMIK) Universitas Pertamina dengan peran utama
+memimpin, mengarahkan, dan mengoordinasikan seluruh aktivitas
+organisasi berdasarkan visi dan misi yang telah ditetapkan.
+
+Bertanggung jawab dalam menyusun, mengawal, serta mengevaluasi
+program kerja yang berorientasi pada pengembangan akademik,
+peningkatan keterampilan teknologi, dan kontribusi sosial anggota.
+
+Menjadi perwakilan mahasiswa Ilmu Komputer dalam berbagai
+forum internal maupun eksternal, sekaligus menjembatani
+komunikasi antara mahasiswa, dosen, dan pihak program studi.
+
+Mengelola koordinasi pengurus lintas divisi, memastikan
+setiap program kerja berjalan sesuai tanggung jawab,
+serta membangun budaya organisasi yang kolaboratif,
+inovatif, dan inklusif.
+
+Selain itu, menjalin hubungan dan kolaborasi dengan komunitas
+teknologi, organisasi kemahasiswaan, serta institusi mitra
+untuk memperluas kesempatan pengembangan anggota.
+
+Pengalaman ini membentuk kemampuan kepemimpinan,
+manajemen organisasi, komunikasi, koordinasi tim,
+pengambilan keputusan, dan pengelolaan program kerja.
+`,
+
+  cite: `
+Terlibat sebagai Wakil Ketua Pelaksana Computer and IT Event
+(CITE UP) Universitas Pertamina, sebuah kegiatan perlombaan
+yang diselenggarakan oleh mahasiswa Program Studi Ilmu Komputer
+dengan fokus pada bidang Teknologi Informasi.
+
+Bertugas mendampingi Ketua Pelaksana dalam menyusun rencana
+kerja, menentukan jadwal, serta menetapkan target pelaksanaan
+kegiatan agar seluruh rangkaian acara dapat berjalan sesuai
+perencanaan.
+
+Turut menjadi mitra diskusi dalam proses pengambilan keputusan,
+memberikan pertimbangan terhadap berbagai kebutuhan pelaksanaan,
+serta mengambil alih tanggung jawab Ketua Pelaksana ketika
+berhalangan menjalankan tugas.
+
+Mengawasi pelaksanaan tugas seluruh panitia dan memastikan
+setiap anggota bekerja sesuai pembagian tanggung jawab.
+
+Selain itu, mengoordinasikan komunikasi dan kolaborasi
+antarbagian, termasuk divisi dekorasi, publikasi, dan dokumentasi
+untuk mendukung kelancaran penyelenggaraan acara.
+
+Pengalaman ini memberikan pembelajaran dalam manajemen acara,
+kepemimpinan tim, koordinasi lintas divisi, komunikasi,
+serta pengambilan keputusan dalam pelaksanaan kegiatan.
+`
+};
+
+// Update deskripsi tanpa mengubah foto dan dokumen
+journeyData.forEach(item => {
+  if (journeyDescriptions[item.id]) {
+    item.description = journeyDescriptions[item.id].trim();
+  }
+});
+
+console.log('Journey descriptions successfully updated.');
+
+
+let activeJourney = 0;
+
+const journeyModal = $('journeyModal');
+
+function renderJourney(index) {
+
+  activeJourney = (index + journeyData.length) % journeyData.length;
+
+  const item = journeyData[activeJourney];
+
+  $('journeyLabel').textContent =
+    item.category.toUpperCase() + ' · ' + item.institution;
+
+  $('journeyTitle').textContent = item.title;
+  $('journeyPeriod').textContent = item.period;
+  $('journeyDescription').textContent = item.description;
+
+  $('journeyCounter').textContent =
+    String(activeJourney + 1).padStart(2, '0') +
+    ' / ' +
+    String(journeyData.length).padStart(2, '0');
+
+  // Foto utama
+  const cover = $('journeyCover');
+  cover.innerHTML = '';
+
+  if (item.images.length) {
+
+    const img = document.createElement('img');
+    img.src = item.images[0];
+    img.alt = item.title;
+    cover.appendChild(img);
+
+  } else {
+
+    cover.textContent = 'Dokumentasi belum ditambahkan';
+
+  }
+
+
+  // Thumbnail foto - tanpa membuka tab baru
+  const thumbs = $('journeyThumbs');
+  thumbs.innerHTML = '';
+
+  item.images.forEach((src, i) => {
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'journey-thumb';
+    button.setAttribute('aria-label', 'Lihat foto ' + (i + 1));
+
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = item.title + ' - Dokumentasi ' + (i + 1);
+    img.loading = 'lazy';
+
+    button.appendChild(img);
+
+    button.addEventListener('click', () => {
+      openJourneyLightbox(i);
+    });
+
+    thumbs.appendChild(button);
+
+  });
+
+  // Sertifikat dan dokumen
+  const documents = $('journeyDocuments');
+  documents.innerHTML = '';
+
+  if (item.documents.length) {
+
+    item.documents.forEach(doc => {
+
+      const link = document.createElement('a');
+      link.href = doc.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = '↗ ' + doc.name;
+
+      documents.appendChild(link);
+
+    });
+
+  } else {
+
+    documents.innerHTML =
+      '<span class="journey-empty">Dokumen akan ditambahkan.</span>';
+
+  }
+
+}
+
+
+/* =====================================
+   JOURNEY IMAGE LIGHTBOX
+===================================== */
+
+let journeyPhotoIndex = 0;
+
+const journeyLightbox = $('journeyLightbox');
+
+function renderJourneyLightbox() {
+
+  const item = journeyData[activeJourney];
+  const images = item.images;
+
+  if (!images.length) return;
+
+  const src = images[journeyPhotoIndex];
+
+  const img = $('journeyLightboxImage');
+
+  img.src = src;
+  img.alt = item.title + ' - Dokumentasi ' +
+            (journeyPhotoIndex + 1);
+
+  $('journeyLightboxCaption').textContent =
+    item.title;
+
+  $('journeyLightboxCounter').textContent =
+    String(journeyPhotoIndex + 1).padStart(2, '0') +
+    ' / ' +
+    String(images.length).padStart(2, '0');
+
+  // Sembunyikan navigasi jika hanya ada satu foto
+  const showNavigation = images.length > 1;
+
+  $('journeyLightboxPrev').style.display =
+    showNavigation ? 'grid' : 'none';
+
+  $('journeyLightboxNext').style.display =
+    showNavigation ? 'grid' : 'none';
+
+}
+
+function openJourneyLightbox(index) {
+
+  const item = journeyData[activeJourney];
+
+  if (!item.images.length) return;
+
+  journeyPhotoIndex = index;
+
+  renderJourneyLightbox();
+
+  journeyLightbox.classList.add('open');
+
+}
+
+function closeJourneyLightbox() {
+
+  journeyLightbox.classList.remove('open');
+
+}
+
+function changeJourneyPhoto(direction) {
+
+  const images = journeyData[activeJourney].images;
+
+  journeyPhotoIndex =
+    (journeyPhotoIndex + direction + images.length) %
+    images.length;
+
+  renderJourneyLightbox();
+
+}
+
+// Navigasi foto
+$('journeyLightboxPrev').addEventListener('click', () => {
+  changeJourneyPhoto(-1);
+});
+
+$('journeyLightboxNext').addEventListener('click', () => {
+  changeJourneyPhoto(1);
+});
+
+// Tutup popup
+$('journeyLightboxClose').addEventListener('click', () => {
+  closeJourneyLightbox();
+});
+
+// Klik area gelap untuk menutup
+journeyLightbox.addEventListener('click', e => {
+
+  if (e.target === journeyLightbox) {
+    closeJourneyLightbox();
+  }
+
+});
+
+// Klik gambar tidak menutup popup
+$('journeyLightboxImage').addEventListener('click', e => {
+  e.stopPropagation();
+});
+
+// Keyboard navigation
+function journeyLightboxKeyboard(e) {
+
+  if (!journeyLightbox.classList.contains('open')) return;
+
+  if (e.key === 'ArrowRight') {
+    changeJourneyPhoto(1);
+  }
+
+  if (e.key === 'ArrowLeft') {
+    changeJourneyPhoto(-1);
+  }
+
+}
+document.addEventListener('keydown', journeyLightboxKeyboard);
+
+// Foto utama juga bisa diperbesar
+$('journeyCover').addEventListener('click', () => {
+
+  const item = journeyData[activeJourney];
+
+  if (item.images.length) {
+    openJourneyLightbox(0);
+  }
+
+});
+
+
+window.openJourney = function(id) {
+
+  const index = journeyData.findIndex(item => item.id === id);
+
+  if (index < 0) return;
+
+  renderJourney(index);
+
+  journeyModal.classList.add('open');
+  stopScroll();
+
+  document.addEventListener('keydown', journeyEsc);
+
+};
+
+window.closeJourney = function() {
+
+  journeyModal.classList.remove('open');
+
+  if (!document.querySelector(
+    '.modal-backdrop.open, .nav-menu.open, .gl.open'
+  )) {
+    startScroll();
+  }
+
+  document.removeEventListener('keydown', journeyEsc);
+
+};
+
+window.changeJourney = function(direction) {
+
+  renderJourney(activeJourney + direction);
+
+};
+
+const journeyEsc = e => {
+
+  if (e.key === 'Escape') {
+
+    if (journeyLightbox.classList.contains('open')) {
+      closeJourneyLightbox();
+    } else {
+      closeJourney();
+    }
+
+  }
+
+};
+
+journeyModal.addEventListener('click', e => {
+
+  if (e.target === journeyModal) closeJourney();
+
+});
+
+// Hubungkan seluruh item timeline dengan modal
+document.querySelectorAll('[data-journey]').forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    openJourney(button.dataset.journey);
+
+  });
+
+});
+
 
 /* ---------- Efek foto: kena kursor berubah ---------- */
 function initLiquidReveal(opts) {
