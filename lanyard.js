@@ -28,7 +28,7 @@ function injectCSS() {
 .lan-sheen{fill:none;stroke:rgba(255,255,255,.1);stroke-linejoin:round;stroke-linecap:butt}
 .lan-stitch{fill:none;stroke:rgba(255,255,255,.5);stroke-linecap:butt}
 .lan-tp{fill:none;stroke:none}
-.lan-txt{fill:rgba(255,255,255,.9);font-weight:700;letter-spacing:.14em;white-space:pre;font-family:inherit;pointer-events:none}
+.lan-txt{fill:rgba(255,255,255,.9);font-weight:700;letter-spacing:.14em;white-space:pre;font-family:inherit;pointer-events:none;text-rendering:optimizeSpeed}
 .lan-card{position:absolute;left:0;top:0;width:${CW}px;height:${CH}px;transform-origin:50% 0;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .lan-card::before{content:'';position:absolute;inset:-14px}
 .lan-card.grab{cursor:grabbing}
@@ -38,7 +38,7 @@ function injectCSS() {
 .lan-in::before{content:'';position:absolute;left:50%;top:5px;width:20px;height:6px;margin-left:-10px;border-radius:3px;background:#2b2b2b;box-shadow:inset 0 1px 2px rgba(0,0,0,.65)}
 .lan-top{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(17,17,17,.55)}
 .lan-top svg{flex-shrink:0}.lan-top em{margin-left:auto;font-style:normal}
-.lan-photo{height:126px;margin-top:10px;border-radius:14px;background:#171717 url(gambarly.png) -112px 2px/420px auto no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.lan-photo{height:126px;margin-top:10px;border-radius:14px;background:#171717 url(foto3.png) -112px 2px/420px auto no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
 .lan-name{margin-top:10px;font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .lan-role{margin-top:4px;font-size:11.5px;color:rgba(17,17,17,.62);line-height:1.25}
 .lan-meta{margin:8px 0 0;padding:0;list-style:none;font-size:10.5px;line-height:1.5;color:rgba(17,17,17,.78)}
@@ -62,11 +62,11 @@ export function cardInner(bottomHTML = '') {
   return '<div class="lan-top"><svg width="12" height="12" viewBox="0 0 48 48" fill="#cf8047"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>Portofolio<em>2026</em></div>' +
     '<div class="lan-photo" role="img" aria-label="Foto Bambang Istijab"></div>' +
     '<div class="lan-name">Bambang Istijab</div><div class="lan-role">Pengembang Web &amp; Desain Grafis</div>' +
-    '<ul class="lan-meta"><li><b>S1</b> Ilmu Komputer · Univ. Pertamina</li><li><b>IT &amp; Media</b> · SMP YUPPENTEK 1 Legok</li></ul>' +
+    '<ul class="lan-meta"><li><b>S1</b> Informatika · Univ. Pertamina</li><li><b>IT &amp; Media</b> · SMP YUPPENTEK 1 Legok</li></ul>' +
     '<div class="lan-bar"></div>' + bottomHTML;
 }
 
-const TXT = 'BAMBANG ISTIJAB  •  PORTOFOLIO  •  '.repeat(3) + 'BAMBANG ISTIJAB  •  ';
+const TXT = 'BAMBANG ISTIJAB  •  PORTOFOLIO  •  '.repeat(2) + 'BAMBANG ISTIJAB  •  ';
 const HOOK = '<svg class="lan-hw" viewBox="0 0 20 28" width="20" height="28" aria-hidden="true"><g transform="translate(-18 -24)"><circle cx="28" cy="29" r="4.2" fill="none" stroke="url(#lanMV)" stroke-width="2.2"/><path d="M28 33.4c-7 1.2-8.2 11-0.6 16.2.4.3.9.3 1.2 0C36.2 44.4 35 34.6 28 33.4Z" fill="none" stroke="url(#lanMV)" stroke-width="2.4" stroke-linejoin="round"/><path d="M24.4 37.6l1.8 1.4" stroke="#6a6a6a" stroke-width="1.2" stroke-linecap="round"/></g></svg>';
 const CRIMP = '<svg class="lan-cr" viewBox="0 0 56 31" width="56" height="31" aria-hidden="true"><rect x="2" y="0.8" width="52" height="17" rx="3.5" fill="url(#lanMH)" stroke="#6b6b6b" stroke-width=".8"/><path d="M2.5 6.3h51M2.5 12.3h51" stroke="rgba(0,0,0,.2)" stroke-width=".8"/><rect x="24" y="17" width="8" height="10" rx="2" fill="url(#lanMV)" stroke="#767676" stroke-width=".7"/></svg>';
 
@@ -166,7 +166,7 @@ export function createLanyard(o) {
     rafId = 0; if (destroyed || !running) return;   // penjaga: frame basi setelah dijeda tidak boleh menjadwalkan ulang
     if (document.hidden || (o.pauseOnGallery && document.body.classList.contains('gl-on'))) { running = false; return; }
     const dt = Math.min((now - lastT) / 1000, .05); lastT = now;
-    ema += (dt - ema) * .08; if (!lowFx && ema > .026) { if (++slow > 45) { lowFx = true; lastW = -1; } } else slow = 0;   // frame lambat -> mode hemat
+    ema += (dt - ema) * .08; if (!lowFx && ema > .022) { if (++slow > 60) { lowFx = true; lastW = -1; } } else slow = 0;   // frame lambat -> mode hemat
     acc += dt; const h = lowFx ? 1 / 60 : 1 / 120; let n = 0; while (acc >= h && n < 8) { step(h); acc -= h; n++; } alpha = clamp(acc / h, 0, 1);
     render(dt);
     if (o.onFrame) o.onFrame(now, dt);

@@ -81,8 +81,7 @@ function initIntro() {
   const heroImg = imgReady($('heroBaseImg'));
   stage(1, document.fonts ? document.fonts.ready : null);
   stage(3, heroImg);
-  stage(2, window.__loadGal ? window.__loadGal() : null);
-  stage(2, heroImg.then(() => (window.__prepGallery ? window.__prepGallery() : null)));
+  stage(2, window.__preloadGal ? window.__preloadGal() : null);   // hanya mengunduh berkas galeri; menjalankannya menunggu intro selesai
 
   function updateProgress(now) {
     let sw = 0, sd = 0; stages.forEach(s => { sw += s.w; sd += s.w * s.d; });
