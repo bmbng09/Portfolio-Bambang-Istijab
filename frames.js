@@ -140,14 +140,14 @@ export const ITEMS = [
 { t: 'NutriScan Anak', c: 'Web', y: 2026, s: 'l',  imgs: ['40.png', '41.png','42.png','43.png','44.png','45.png'], link: 'https://nutri-scan-anak.vercel.app/', tools: ['Python 3.12', 'scikit-learn', 'K-Means (k-means++)', 'StandardScaler', 'WHO LMS Box-Cox', 'NumPy', 'Pandas', 'Chart.js 4.4', 'HTML/CSS/JS', 'Vercel'], d: 'Sistem penilaian status gizi anak untuk program Makan Bergizi Gratis (MBG) yang membantu SPPG mengklasifikasikan gizi anak dan memilih menu yang tepat tanpa harus menunggu ahli gizi. Dataset 2.500 record anak usia 6-216 bulan dibangun dari tabel LMS resmi WHO (MGRS 2006 dan Growth Reference 2007), dengan distribusi status gizi mengacu pada prevalensi SSGI 2022. Setiap data memiliki 13 fitur klinis: usia, berat, tinggi, IMT, Z-score BB/U, TB/U, BB/TB, serta kebutuhan energi, protein, karbohidrat, lemak, zat besi, dan kalsium berdasarkan AKG 2019. Model K-Means dengan inisialisasi k-means++ (n_init=25, max_iter=500) dipilih pada k=5 setelah evaluasi k=2-10 menggunakan Elbow, Silhouette (0,3238), Davies-Bouldin, dan Calinski-Harabasz. Hasilnya lima kelompok: Gizi Buruk, Kurang, Baik, Lebih, dan Obesitas. Pengguna memasukkan jenis kelamin, usia, berat, dan tinggi badan, lalu sistem menghitung Z-score WHO, memprediksi kelompok gizi lewat jarak ke centroid, dan menampilkan kebutuhan gizi harian, saran intervensi, serta menu MBG lengkap dengan kandungan gizi per hidangan. Dilengkapi dashboard analitik berupa distribusi cluster, kurva elbow-silhouette, dan rata-rata kebutuhan energi per kelompok.' },
 
 {
-  t: 'Memperingati Maulid Nabi Muhammad SAW',
-  c: 'Peringatan',
+  t: 'YUPP 1 ACADEMY - LMS dan Ujian Online SMP YUPPENTEK 1 Legok',
+  c: 'Web',
   y: 2026,
-  s: 'p',
-  img: '25.png',
-  link: '',
-  tools: ['Canva', 'AI Image Generation'],
-  d: 'Memperingati Maulid Nabi Muhammad SAW sebagai momentum untuk meneladani akhlak, perjuangan, dan ajaran Rasulullah. Semoga Maulid Nabi membawa kedamaian, kebahagiaan, serta keberkahan bagi kita semua.'
+  s: 'l',
+  imgs: ['60.png', '61.png','63.png'],
+  link: 'https://script.google.com/macros/s/AKfycbz2rGMA0N_bSmHlZK2mvUQBEWE_v-hjFG_mplyMVyGpqXPi4KkH2C68pjyiDkxtdgsIUw/exec',
+  tools: ['Google Apps Script', 'Google Sheets', 'Google Drive', 'HTML', 'CSS', 'JavaScript'],
+  d: 'YUPP 1 ACADEMY adalah sistem pembelajaran (LMS) sekaligus ujian online untuk SMP YUPPENTEK 1 Legok, dibangun sebagai Google Apps Script Web App dengan Google Sheets sebagai basis data dan Google Drive untuk penyimpanan berkas. Tiga peran pengguna: Super Admin, Guru, dan Siswa, dengan hak akses diperiksa di sisi server pada setiap permintaan. Fitur utama: materi dan tugas, bank soal (pilihan ganda, pilihan ganda kompleks, benar/salah, isian, esai) dengan impor Excel, ujian online dengan jawaban tersimpan otomatis dan batas waktu dari server, penilaian dan rekap nilai, pengumuman, serta audit log dan backup. Keamanan: password di-hash (PBKDF2 dengan salt dan pepper), wajib ganti password saat login pertama, pembatasan percobaan login, token bertanda tangan, dan kunci jawaban tidak pernah dikirim ke browser siswa. Dirancang untuk sekitar 266 siswa dan 18 guru dengan penggunaan serentak di lab komputer sekolah.'
 },
 {
   t: 'Selamat Hari Guru Nasional 2026: Pengabdian Tanpa Batas',
