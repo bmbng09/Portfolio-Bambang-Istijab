@@ -223,6 +223,11 @@ img{display:block}
 .work__d{display:none;padding:0 .35rem .15rem;font-size:.72rem;line-height:1.4;color:rgba(17,17,17,.62)}
 @media(min-width:700px){.work__d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 [data-theme=dark] .work__d{color:rgba(241,241,239,.65)}
+/* Modal kontak: topik yang bisa diajak ngobrol */
+.openfor{margin:0 0 1rem}
+.openfor__t{display:flex;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#777;font-weight:600;margin-bottom:.6rem}
+.openfor__l{display:flex;gap:.5rem;flex-wrap:wrap}
+[data-theme=dark] .openfor__t{color:rgba(255,255,255,.55)}
 
 /* Nav menu */
 .nav-menu{position:fixed;inset:0;z-index:115;display:flex;flex-direction:column;background:#0a0a0a;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
@@ -1067,8 +1072,8 @@ html[data-theme=dark]{color-scheme:dark}
           <div class="glass stat">
             <b>284</b>
             <span>
-              <strong>PENGGUNA SISTEM</strong>
-              <small>18 guru + 266 siswa</small>
+              <strong>AKUN TERDAFTAR</strong>
+              <small>266 siswa + 18 guru</small>
             </span>
           </div>
 
@@ -1161,7 +1166,7 @@ html[data-theme=dark]{color-scheme:dark}
       <div class="hero__left" style="grid-column:auto">
         <div class="hero__eyebrow"><span class="dot"></span>Karya pilihan</div>
         <h2 class="panel__h2" style="max-width:13ch">Empat karya, empat cerita.</h2>
-        <p class="panel__p">Klik salah satu untuk melihat masalahnya, hasilnya, dan manfaatnya di galeri.</p>
+        <p class="panel__p">Klik salah satu untuk langsung masuk ke karyanya di galeri.</p>
       </div>
       <div class="works" id="works"></div>
     </section>
@@ -1234,9 +1239,18 @@ html[data-theme=dark]{color-scheme:dark}
     </button>
     <div id="modalFormState">
       <div class="modal__header">
-        <div class="modal__eyebrow"><span class="dot"></span> Find Me Elsewhere</div>
+        <div class="modal__eyebrow"><span class="dot"></span> Terbuka untuk kolaborasi</div>
         <h2 class="modal__title">Let's connect and stay in touch.</h2>
-        <p class="social__intro">Temukan saya di berbagai platform, lihat karya, ikuti perjalanan, atau hubungi saya melalui media sosial berikut.</p>
+        <p class="social__intro">Saya terbuka untuk empat hal di bawah ini. Pilih yang paling dekat dengan kebutuhanmu, lalu ceritakan lewat WhatsApp, itu cara tercepat menghubungi saya.</p>
+      </div>
+      <div class="openfor">
+        <div class="openfor__t"><span class="dot"></span> Terbuka untuk</div>
+        <div class="openfor__l">
+          <a class="quick__btn" data-track="kontak-topik-sistem" href="https://wa.me/6288289532896?text=Halo%20Bambang%2C%20saya%20ingin%20ngobrol%20soal%20pembuatan%20sistem%20untuk%20sekolah/instansi%3A%20" target="_blank" rel="noopener noreferrer">Sistem untuk sekolah &amp; instansi</a>
+          <a class="quick__btn" data-track="kontak-topik-riset" href="https://wa.me/6288289532896?text=Halo%20Bambang%2C%20saya%20ingin%20ngobrol%20soal%20kolaborasi%20riset%3A%20" target="_blank" rel="noopener noreferrer">Kolaborasi riset</a>
+          <a class="quick__btn" data-track="kontak-topik-kerja" href="https://wa.me/6288289532896?text=Halo%20Bambang%2C%20saya%20ingin%20ngobrol%20soal%20peluang%20kerja%20penuh%20waktu%3A%20" target="_blank" rel="noopener noreferrer">Kerja penuh waktu</a>
+          <a class="quick__btn" data-track="kontak-topik-desain" href="https://wa.me/6288289532896?text=Halo%20Bambang%2C%20saya%20ingin%20ngobrol%20soal%20pekerjaan%20desain%3A%20" target="_blank" rel="noopener noreferrer">Freelance desain</a>
+        </div>
       </div>
       <div class="quick">
         <a class="quick__btn quick__btn--wa" href="https://wa.me/6288289532896?text=Halo%20Bambang%2C%20saya%20lihat%20portofolio%20kamu%20dan%20ingin%20ngobrol%20soal%20" target="_blank" rel="noopener noreferrer">Kirim WhatsApp</a>
@@ -1374,9 +1388,7 @@ html[data-theme=dark]{color-scheme:dark}
 
 
 <script type="module" src="./hero-fx.js"></script>
-<script type="module" src="./dandan.js"></script>
 <script type="module" src="./hero-lanyard.js"></script>
-<script data-goatcounter="https://bambang.goatcounter.com/count"async src="//gc.zgo.at/count.js"></script>
 
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
@@ -1471,12 +1483,12 @@ window.openGalleri = async function(focus, detail) {
 /* ---------- Karya pilihan (otomatis ambil dari frames.js) ---------- */
 const imgOf = it => it ? (it.img || ((it.imgs || []).map(x => typeof x === 'string' ? x : x.src).find(s => s && !/\.(mp4|webm|mov|m4v)(\?|$)/i.test(s))) || '') : '';
 const FEATURED = [
+  { k: 'poster spmb', label: 'Poster SPMB', tag: 'Poster', line: 'Poster penerimaan murid baru tahun pelajaran 2027/2028' },
+  { k: 'world chocolate', label: 'World Chocolate Day', tag: 'Poster', pos: '50% 24%', line: 'Poster bertema World Chocolate Day dengan cincin cokelat sebagai pusat komposisi' },
   { k: 'website presensi', label: 'Sistem Presensi', tag: 'Web' },
-  { k: 'yupp 1 academy', label: 'LMS & Ujian Online', tag: 'Web' },
-  { k: 'sipantau', label: 'SiPantau', tag: 'Kesehatan' },
-  { k: 'comparative analysis', label: 'Riset Skripsi', tag: 'Riset' }
-].map(f => { const it = ITEMS.find(x => (x.t || '').toLowerCase().includes(f.k)); return { ...f, img: imgOf(it), focus: it ? it.t : f.k, sub: it ? it.c + ' · ' + it.y : f.tag, line: (it && it.impact && it.impact.ringkas) || '' }; });
-$('works').innerHTML = FEATURED.map((f, i) => `<button class="work" data-i="${i}"><div class="work__img"${f.img ? '' : ' style="background:linear-gradient(135deg,#cf8047,#7a3a12)"'}>${f.img ? `<img src="${f.img}" alt="${f.label}" loading="lazy">` : ''}<span class="work__tag">${f.tag}</span></div><div class="work__t">${f.label}</div>${f.line ? `<div class="work__d">${f.line}</div>` : ''}<div class="work__m"><span>${f.sub}</span><span>Buka ↗</span></div></button>`).join('');
+  { k: 'yupp 1 academy', label: 'LMS & Ujian Online', tag: 'Web' }
+].map(f => { const it = ITEMS.find(x => (x.t || '').toLowerCase().includes(f.k)); return { ...f, img: imgOf(it), focus: it ? it.t : f.k, sub: it ? it.c + ' · ' + it.y : f.tag, line: (it && it.impact && it.impact.ringkas) || f.line || '' }; });
+$('works').innerHTML = FEATURED.map((f, i) => `<button class="work" data-i="${i}"><div class="work__img"${f.img ? '' : ' style="background:linear-gradient(135deg,#cf8047,#7a3a12)"'}>${f.img ? `<img src="${f.img}" alt="${f.label}" loading="lazy"${f.pos ? ` style="object-position:${f.pos}"` : ''}>` : ''}<span class="work__tag">${f.tag}</span></div><div class="work__t">${f.label}</div>${f.line ? `<div class="work__d">${f.line}</div>` : ''}<div class="work__m"><span>${f.sub}</span><span>Buka ↗</span></div></button>`).join('');
 $('works').addEventListener('click', e => { const b = e.target.closest('.work'); if (b) openGalleri(FEATURED[+b.dataset.i].focus); });
 
 /* ---------- Jam ---------- */
@@ -1533,7 +1545,8 @@ renderCard(1);
 /* ---------- Menu ---------- */
 const navItems = [
   { label: 'Beranda', run: () => goPanel(0) }, { label: 'Tentang', run: () => goPanel(1) }, { label: 'Karya', run: () => goPanel(2) },
-  { label: 'Galeri', run: () => openGalleri() }, { label: 'Kontak', run: () => openModal() }
+  { label: 'Galeri', run: () => openGalleri() }, { label: 'Studi Kasus', run: () => { location.href = 'studi-kasus-yupp.html'; } },
+  { label: 'Riset', run: () => { location.href = 'riset.html'; } }, { label: 'Kontak', run: () => openModal() }
 ];
 navItems.forEach((it, i) => {
   const li = document.createElement('li'), b = document.createElement('button');

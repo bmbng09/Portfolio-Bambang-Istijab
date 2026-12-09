@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(localStorage.getItem('bi-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<title>Studi Kasus: YUPP 1 Academy (LMS dan Ujian Online) | Bambang Istijab</title>
+<meta name="description" content="Studi kasus YUPP 1 Academy: LMS dan ujian online SMP YUPPENTEK 1 Legok yang dibangun sendirian dengan Google Apps Script dan Google Sheets, lengkap dengan keputusan teknis dan hasilnya.">
+<link rel="canonical" href="https://portfolio-bambang-istijab.vercel.app/studi-kasus-yupp.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Studi Kasus: YUPP 1 Academy (LMS dan Ujian Online) | Bambang Istijab">
+<meta property="og:description" content="Studi kasus YUPP 1 Academy: LMS dan ujian online SMP YUPPENTEK 1 Legok yang dibangun sendirian dengan Google Apps Script dan Google Sheets, lengkap dengan keputusan teknis dan hasilnya.">
+<meta property="og:url" content="https://portfolio-bambang-istijab.vercel.app/studi-kasus-yupp.html">
+<meta property="og:image" content="https://portfolio-bambang-istijab.vercel.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="halaman.css">
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="back" href="./">&larr; Beranda</a>
+  <nav class="top__nav" aria-label="Halaman lain">
+    <a href="studi-kasus-yupp.html" aria-current="page">Studi kasus</a>
+    <a href="riset.html">Riset</a>
+  </nav>
+  <button class="theme" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">&#9680;</button>
+</div></header>
+<main>
+  <article>
+  <span class="eyebrow">Studi kasus &middot; sistem sekolah</span>
+  <h1>YUPP 1 Academy: dari proses serba manual menjadi LMS dan ujian online, dibangun sendirian</h1>
+  <p class="lead">Sistem belajar dan ujian online untuk SMP YUPPENTEK 1 Legok. Saya membangunnya sendiri di atas Google Apps Script dan Google Sheets, supaya admin yang bukan berlatar belakang IT tetap bisa mengelolanya.</p>
+  <p><span class="badge badge--ok">Ujian online pertama: 7&ndash;11 Desember 2026</span></p>
+  <div class="chips"><span class="chip">Google Apps Script</span><span class="chip">Google Sheets</span><span class="chip">HtmlService</span><span class="chip">3 peran: Super Admin, Guru, Siswa</span></div>
+  <div class="kpis">
+    <div class="kpi"><b>286</b><span>akun aktif (266 siswa, 18 guru, akun pengelola)</span></div>
+    <div class="kpi"><b>&asymp;90</b><span>aksi API dengan hak akses per peran</span></div>
+    <div class="kpi"><b>1</b><span>pembuat; dibangun sendirian</span></div>
+    <div class="kpi"><b>17 Jul 2026</b><span>awal tahun ajaran baru, titik mulai kebutuhan</span></div>
+  </div>
+
+  <section id="masalah">
+    <h2>Masalahnya</h2>
+    <p>Pencatatan, pendataan, dan proses belajar di sekolah awalnya serba manual. Saat tahun ajaran baru (semester ganjil) dimulai pada 17 Juli 2026, kebutuhan akan satu sistem yang rapi menjadi jelas. Tantangan tambahannya: data akan dikelola admin sekolah yang tidak berlatar belakang IT, jadi sistemnya harus mudah dioperasikan, bukan hanya berfungsi.</p>
+    <ul class="tl">
+      <li><b>17 Juli 2026</b>Tahun ajaran baru dimulai; kebutuhan sistem muncul dari proses yang serba manual.</li>
+      <li><b>8 Desember 2026</b>Dashboard Super Admin menunjukkan 286 akun aktif (266 siswa dan 18 guru).</li>
+      <li><b>7&ndash;11 Desember 2026</b>Ujian online pertama di YUPP 1 Academy.</li>
+    </ul>
+  </section>
+
+  <section id="pilihan">
+    <h2>Kenapa Apps Script dan Sheets?</h2>
+    <p>Alasan utamanya sederhana: supaya admin yang mengelola data merasa mudah, karena mereka bukan orang IT. Alasan kedua, ini cara saya meningkatkan kemampuan sendiri sambil membangun sesuatu yang benar-benar dipakai.</p>
+  </section>
+
+  <section id="keputusan">
+    <h2>Keputusan teknis yang membentuk sistemnya</h2>
+    <p>Ringkasan ini saya baca langsung dari kode router API (<code>Code.gs</code>), jadi setiap baris punya bukti di kode.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Keputusan</th><th>Yang dilakukan kode</th><th>Kenapa penting</th></tr></thead>
+      <tbody><tr><td><b>Satu pintu API</b></td><td>Browser hanya memanggil satu fungsi, <code>api(token, action, payload)</code>. Semua aksi (sekitar 90) lewat satu tabel rute yang mencatat peran mana yang boleh memanggilnya.</td><td>Satu tempat untuk memeriksa siapa boleh melakukan apa, alih-alih tersebar di puluhan fungsi.</td></tr><tr><td><b>Hak akses dicek di server</b></td><td>Peran dari browser tidak dipercaya. Akses yang ditolak dicatat sebagai <code>AKSES_DITOLAK</code> di audit log. Contoh: memulai dan mengirim ujian hanya untuk Siswa, membuka ulang ujian hanya untuk Super Admin.</td><td>Siswa tidak bisa memanggil aksi guru walau mengutak-atik tampilan di browser.</td></tr><tr><td><b>Wajib ganti password</b></td><td>Selama akun masih berstatus wajib ganti password, hanya tiga aksi yang diizinkan: ganti password, keluar, dan lihat profil.</td><td>Password awal tidak berumur panjang.</td></tr><tr><td><b>Error yang aman dan terlacak</b></td><td>Error yang diperkirakan dikirim sebagai pesan jelas. Error tak terduga dicatat dengan kode referensi (<code>ERR-…</code>); pengguna hanya melihat pesan umum beserta kodenya.</td><td>Detail teknis tidak bocor ke pengguna, tetapi kejadiannya tetap bisa dilacak lewat kode.</td></tr><tr><td><b>Permintaan lambat dicatat</b></td><td>Aksi yang berjalan lebih dari 8 detik ditandai <code>LAMBAT</code> beserta nama aksinya.</td><td>Mudah menemukan aksi yang perlu dioptimalkan.</td></tr><tr><td><b>State dibersihkan tiap permintaan</b></td><td><code>Router.reset()</code> mengosongkan cache dan memo di awal setiap permintaan.</td><td>Data dari permintaan sebelumnya tidak ikut terbawa.</td></tr><tr><td><b>Pengaturan bisa diubah admin, dengan batas</b></td><td>Admin mengubah pengaturan lewat layar Pengaturan, misalnya masa sesi (1&ndash;6 jam), batas gagal login (3&ndash;20 kali), dan interval simpan otomatis ujian (15&ndash;180 detik). Nilai di luar rentang ditolak.</td><td>Admin non-IT bisa menyetel sistem tanpa menyentuh kode dan tanpa risiko nilai yang ngawur.</td></tr><tr><td><b>Backup dan pemulihan dari aplikasi</b></td><td>Super Admin dapat menjalankan backup, melihat daftarnya, dan memulihkan data; jumlah backup yang disimpan dapat diatur (1&ndash;60). Log aktivitas juga mencatat backup oleh sistem.</td><td>Keselamatan data tidak bergantung pada ingatan admin.</td></tr></tbody></table></div>
+  </section>
+
+  <section id="tampilan">
+    <h2>Tampilannya</h2>
+    <div class="cols">
+      <figure><img src="60.png" width="2880" height="1520" loading="lazy" decoding="async" alt="Halaman masuk YUPP 1 Academy dengan isian username dan password serta ringkasan fitur: materi dan tugas, ujian tersimpan otomatis, nilai dan perkembangan"><figcaption>Halaman masuk.</figcaption></figure>
+      <figure><img src="61.png" width="2852" height="1526" loading="lazy" decoding="async" alt="Dashboard Super Admin: 266 siswa aktif, 18 guru aktif, 286 akun aktif, grafik aktivitas 14 hari, dan log aktivitas terbaru"><figcaption>Dashboard Super Admin (8 Desember 2026).</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="kendala">
+    <h2>Kendala yang saya hadapi</h2>
+    <p>Bug paling berat yang saya temui adalah data yang tidak ketarik, yaitu data dari Sheets yang tidak muncul di layar. Karena dibangun sendirian, cukup banyak error yang muncul sepanjang pengerjaan dan saya perbaiki satu per satu. Mekanisme pencatatan di tabel di atas (kode referensi error, penanda permintaan lambat, audit log) berguna untuk menelusuri masalah seperti ini.</p>
+  </section>
+
+  <section id="ai">
+    <h2>Bagaimana saya memakai AI</h2>
+    <p>Saya memakai Claude dan GPT. Kebutuhan sistem dan sebagian arsitekturnya saya yang menentukan; AI membantu menuliskan dan merapikan kode. Setiap hasilnya saya uji dengan memakainya langsung sebelum dipakai di sekolah.</p>
+    <p>Jadi sistem ini dibangun dengan bantuan AI, dan saya tidak menyembunyikannya. Bagian yang tetap tanggung jawab saya: memahami kebutuhan sekolah, menentukan aturan tiap peran, dan memastikan sistemnya benar-benar berjalan untuk guru dan siswa.</p>
+  </section>
+
+  <section id="hasil">
+    <h2>Hasil sejauh ini, dan yang belum terukur</h2>
+    <ul class="list">
+      <li>286 akun aktif terdaftar: 266 siswa, 18 guru, dan akun pengelola.</li>
+      <li>Ujian online pertama berlangsung pada 7&ndash;11 Desember 2026.</li>
+    </ul>
+    <div class="callout"><p>Yang <b>belum</b> saya ukur secara formal: waktu yang dihemat dibanding cara manual dan kepuasan pengguna. Sistem ini baru menjalani ujian pertamanya, jadi dua hal itu sebaiknya diukur setelah ujian selesai.</p></div>
+    <div class="btns">
+      <a class="btn btn--p" href="https://sites.google.com/view/lmsyupp1lgk/lms-smp-yuppentek-1-legok" target="_blank" rel="noopener" data-track="studi-buka-yupp">Buka YUPP 1 Academy</a>
+      <a class="btn" href="./" data-track="studi-ke-galeri">Lihat karya lain</a>
+    </div>
+  </section>
+  </article>
+</main>
+<footer>
+  <div class="cta">
+    <h2>Butuh sistem serupa untuk sekolah atau instansi?</h2>
+    <p>Ceritakan proses yang sekarang masih manual di tempat Anda, lalu kita lihat apa yang bisa dibuat.</p>
+    <div class="btns"><a class="btn" href="https://wa.me/6288289532896?text=Halo%20Bambang%2C%20saya%20baca%20studi%20kasus%20YUPP%201%20Academy%20dan%20ingin%20ngobrol%20soal%20pembuatan%20sistem%20untuk%20" target="_blank" rel="noopener noreferrer" data-track="kontak-studi">Ngobrol lewat WhatsApp &rarr;</a></div>
+  </div>
+  <p class="foot">&copy; 2026 Bambang Istijab. <a href="./">Kembali ke portfolio</a></p>
+</footer>
+<script>
+document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement,d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';try{localStorage.setItem('bi-theme',d?'light':'dark')}catch(e){}});
+</script>
+<script type="module" src="./analytics.js"></script>
+</body>
+</html>

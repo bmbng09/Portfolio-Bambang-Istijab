@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(localStorage.getItem('bi-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<title>Riset: Perbandingan Teknik Prompting LLM untuk Studi Literatur | Bambang Istijab</title>
+<meta name="description" content="Perbandingan lima teknik prompting pada Claude Sonnet 4.6 untuk mencari paper Ilmu Komputer dengan pertanyaan berbahasa Indonesia: 1.250 sesi, dua LLM juri, dan uji statistik.">
+<link rel="canonical" href="https://portfolio-bambang-istijab.vercel.app/riset.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Riset: Perbandingan Teknik Prompting LLM untuk Studi Literatur | Bambang Istijab">
+<meta property="og:description" content="Perbandingan lima teknik prompting pada Claude Sonnet 4.6 untuk mencari paper Ilmu Komputer dengan pertanyaan berbahasa Indonesia: 1.250 sesi, dua LLM juri, dan uji statistik.">
+<meta property="og:url" content="https://portfolio-bambang-istijab.vercel.app/riset.html">
+<meta property="og:image" content="https://portfolio-bambang-istijab.vercel.app/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="halaman.css">
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="back" href="./">&larr; Beranda</a>
+  <nav class="top__nav" aria-label="Halaman lain">
+    <a href="studi-kasus-yupp.html">Studi kasus</a>
+    <a href="riset.html" aria-current="page">Riset</a>
+  </nav>
+  <button class="theme" id="themeBtn" type="button" aria-label="Ganti tema terang atau gelap">&#9680;</button>
+</div></header>
+<main>
+  <article>
+  <span class="eyebrow">Riset S1 &middot; Ilmu Komputer &middot; Universitas Pertamina</span>
+  <h1>Teknik prompting mana yang paling baik untuk mencari literatur ilmiah?</h1>
+  <p class="lead">Saya menguji lima teknik prompting pada Claude Sonnet 4.6 dengan 50 pertanyaan riset berbahasa Indonesia di enam subbidang Ilmu Komputer, lalu menilai hasilnya dari dua sisi: kualitas dan konsistensi.</p>
+  <p><span class="badge">Draft publikasi &middot; dalam proses submit</span></p>
+  <p class="small muted" style="margin-top:.6rem;max-width:none"><i>A Comparative Analysis of Prompting Techniques on Large Language Model for Scientific Literature Study: A Multi-Aspect Evaluation Study</i></p>
+  <p class="authors">Bambang Istijab<sup>1</sup>, Ariana Yunita<sup>1,2</sup>*, Irdina Wanda Syahputri<sup>3</sup>, Widodo<sup>4</sup>, Eko Kuswardono Budiardjo<sup>3</sup></p>
+  <p class="aff"><sup>1</sup>Departemen Ilmu Komputer, Universitas Pertamina &middot; <sup>2</sup>Center for Data Science and Automation (CDSCAN), Universitas Pertamina &middot; <sup>3</sup>Fakultas Ilmu Komputer, Universitas Indonesia &middot; <sup>4</sup>Pendidikan Informatika, Universitas Negeri Jakarta &middot; *penulis korespondensi</p>
+  <div class="kpis">
+    <div class="kpi"><b>1.250</b><span>sesi percobaan (50 &times; 5 &times; 5)</span></div>
+    <div class="kpi"><b>50</b><span>pertanyaan riset berbahasa Indonesia</span></div>
+    <div class="kpi"><b>6</b><span>subbidang Ilmu Komputer</span></div>
+    <div class="kpi"><b>5</b><span>teknik prompting yang dibandingkan</span></div>
+  </div>
+
+  <section id="masalah">
+    <h2>Masalah yang ingin dijawab</h2>
+    <p>Menyusun literature review memakan waktu, dan model bahasa besar (LLM) makin sering dipakai untuk membantunya. Tetapi mutu jawaban LLM sangat bergantung pada cara kita bertanya (prompt), dan belum ada perbandingan sistematis beberapa teknik prompting untuk mencari paper Ilmu Komputer dengan pertanyaan berbahasa Indonesia. Tiga pertanyaan riset yang saya jawab:</p>
+    <ul class="list">
+      <li><b>RQ1.</b> Bagaimana kelima teknik dibandingkan dari sisi kualitas jawaban dan konsistensi keluaran?</li>
+      <li><b>RQ2.</b> Apakah perbedaannya signifikan secara statistik setelah koreksi perbandingan ganda?</li>
+      <li><b>RQ3.</b> Apakah teknik dengan kualitas tertinggi juga yang paling konsisten?</li>
+    </ul>
+  </section>
+
+  <section id="metode">
+    <h2>Cara mengujinya</h2>
+    <ol class="list">
+      <li>Menyusun 50 pertanyaan riset (5&ndash;15 kata) di enam subbidang, lalu memeriksanya satu per satu.</li>
+      <li>Menulis lima template prompt yang hanya berbeda pada tiga komponen: peran, contoh, dan langkah penalaran. Struktur keluarannya sama: lima paper (judul, penulis, tahun, tautan, ringkasan, alasan relevansi) dan satu <i>research gap</i>.</li>
+      <li>Menjalankan setiap kombinasi pertanyaan dan teknik sebanyak lima kali di Claude.ai (18&ndash;26 Mei 2026), masing-masing di percakapan baru.</li>
+      <li>Menilai kualitas dengan dua LLM juri (GPT-5.5 dan Gemini 3.6 Flash) pada lima dimensi; mengukur konsistensi dengan BLEU, ROUGE-L, dan BERTScore pada 2.500 pasangan hasil; lalu menguji signifikansi dengan Friedman dan Wilcoxon (koreksi Bonferroni).</li>
+    </ol>
+    <div class="tw"><table>
+      <thead><tr><th>Teknik</th><th>Peran</th><th>Contoh</th><th>Penalaran</th></tr></thead>
+      <tbody>
+        <tr><td>Zero-Shot</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td class="no">&mdash;</td></tr>
+        <tr><td>One-Shot</td><td class="no">&mdash;</td><td>1 contoh</td><td class="no">&mdash;</td></tr>
+        <tr><td>Chain-of-Thought (CoT)</td><td class="no">&mdash;</td><td class="no">&mdash;</td><td>4 langkah</td></tr>
+        <tr><td>Role</td><td>Asisten peneliti</td><td class="no">&mdash;</td><td class="no">&mdash;</td></tr>
+        <tr><td>Hybrid</td><td>Asisten peneliti</td><td class="no">&mdash;</td><td>3 langkah</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="kualitas">
+    <h2>Temuan 1: Role Prompting menghasilkan kualitas tertinggi</h2>
+    <p>Skor rata-rata lima dimensi (skala 1&ndash;5, rata-rata dua juri). Batang digambar pada skala penuh 0&ndash;5 supaya tidak melebih-lebihkan selisihnya.</p>
+    <div class="card"><div class="bars" role="img" aria-label="Skor kualitas rata-rata: Role 4,712; One-Shot 4,618; Chain-of-Thought 4,582; Zero-Shot 4,576; Hybrid 4,512"><div class="bar is-top"><span class="bar__l">Role</span><span class="bar__t"><i style="--w:94.2%"></i></span><span class="bar__v">4,712</span></div><div class="bar"><span class="bar__l">One-Shot</span><span class="bar__t"><i style="--w:92.4%"></i></span><span class="bar__v">4,618</span></div><div class="bar"><span class="bar__l">Chain-of-Thought</span><span class="bar__t"><i style="--w:91.6%"></i></span><span class="bar__v">4,582</span></div><div class="bar"><span class="bar__l">Zero-Shot</span><span class="bar__t"><i style="--w:91.5%"></i></span><span class="bar__v">4,576</span></div><div class="bar"><span class="bar__l">Hybrid</span><span class="bar__t"><i style="--w:90.2%"></i></span><span class="bar__v">4,512</span></div></div></div>
+    <p class="small muted" style="margin-top:.6rem">Selisih antar teknik kecil (4,51&ndash;4,71) karena nilai menumpuk di dekat batas atas skala (<i>ceiling effect</i>). Peringkat rata-rata Friedman juga menempatkan Role di puncak:</p>
+    <div class="card"><div class="bars"><div class="bar is-top"><span class="bar__l">Role</span><span class="bar__t"><i style="--w:74.2%"></i></span><span class="bar__v">3,71</span></div><div class="bar"><span class="bar__l">One-Shot</span><span class="bar__t"><i style="--w:58.6%"></i></span><span class="bar__v">2,93</span></div><div class="bar"><span class="bar__l">Zero-Shot</span><span class="bar__t"><i style="--w:57.8%"></i></span><span class="bar__v">2,89</span></div><div class="bar"><span class="bar__l">Chain-of-Thought</span><span class="bar__t"><i style="--w:55.4%"></i></span><span class="bar__v">2,77</span></div><div class="bar"><span class="bar__l">Hybrid</span><span class="bar__t"><i style="--w:54.0%"></i></span><span class="bar__v">2,70</span></div></div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Teknik</th><th class="num">Relevansi paper</th><th class="num">Akurasi info</th><th class="num">Mutu ringkasan</th><th class="num">Mutu <i>gap</i></th><th class="num">Konsistensi</th><th class="num">Rata-rata</th></tr></thead>
+      <tbody><tr class=hl><td>Role</td><td class="num">4,94</td><td class="num">4,35</td><td class="num">4,93</td><td class="num">4,97</td><td class="num">4,37</td><td class="num"><b>4,712</b></td></tr><tr><td>One-Shot</td><td class="num">4,91</td><td class="num">4,33</td><td class="num">4,96</td><td class="num">5,00</td><td class="num">3,89</td><td class="num"><b>4,618</b></td></tr><tr><td>Chain-of-Thought</td><td class="num">4,95</td><td class="num">4,14</td><td class="num">4,91</td><td class="num">4,97</td><td class="num">3,94</td><td class="num"><b>4,582</b></td></tr><tr><td>Zero-Shot</td><td class="num">4,91</td><td class="num">4,03</td><td class="num">4,90</td><td class="num">4,87</td><td class="num">4,17</td><td class="num"><b>4,576</b></td></tr><tr><td>Hybrid</td><td class="num">4,64</td><td class="num">4,08</td><td class="num">4,65</td><td class="num">4,83</td><td class="num">4,36</td><td class="num"><b>4,512</b></td></tr></tbody></table></div>
+    <p class="small muted">Akurasi informasi adalah dimensi dengan skor terendah di semua teknik (4,03&ndash;4,35). Sumber: Tabel 5 naskah.</p>
+  </section>
+
+  <section id="konsistensi">
+    <h2>Temuan 2: Hybrid Prompting paling konsisten antar-percobaan</h2>
+    <p>Konsistensi diukur dari kemiripan lima hasil yang dihasilkan prompt yang sama (BLEU untuk kata, ROUGE-L untuk struktur, BERTScore untuk makna; skala 0&ndash;1).</p>
+    <div class="tw"><table>
+      <thead><tr><th>Teknik</th><th class="num">BLEU</th><th class="num">ROUGE-L</th><th class="num">BERTScore</th></tr></thead>
+      <tbody><tr class=hl><td>Hybrid</td><td class="num"><span class="mini top"><i style="--w:55.6%"></i></span>0,5564</td><td class="num"><span class="mini top"><i style="--w:67.6%"></i></span>0,6763</td><td class="num"><span class="mini top"><i style="--w:92.3%"></i></span>0,9228</td></tr><tr><td>Role</td><td class="num"><span class="mini"><i style="--w:46.5%"></i></span>0,4646</td><td class="num"><span class="mini"><i style="--w:60.2%"></i></span>0,6024</td><td class="num"><span class="mini"><i style="--w:89.7%"></i></span>0,8970</td></tr><tr><td>Chain-of-Thought</td><td class="num"><span class="mini"><i style="--w:45.0%"></i></span>0,4495</td><td class="num"><span class="mini"><i style="--w:58.2%"></i></span>0,5821</td><td class="num"><span class="mini"><i style="--w:89.5%"></i></span>0,8953</td></tr><tr><td>Zero-Shot</td><td class="num"><span class="mini"><i style="--w:37.9%"></i></span>0,3791</td><td class="num"><span class="mini"><i style="--w:57.4%"></i></span>0,5743</td><td class="num"><span class="mini"><i style="--w:85.6%"></i></span>0,8564</td></tr><tr><td>One-Shot</td><td class="num"><span class="mini"><i style="--w:29.6%"></i></span>0,2957</td><td class="num"><span class="mini"><i style="--w:43.4%"></i></span>0,4340</td><td class="num"><span class="mini"><i style="--w:85.9%"></i></span>0,8585</td></tr></tbody></table></div>
+    <p class="small muted">Sumber: Tabel 9 naskah, rata-rata 2.500 pasangan hasil.</p>
+  </section>
+
+  <section id="berbeda">
+    <h2>Temuan 3: kualitas dan konsistensi adalah dua hal yang berbeda</h2>
+    <p>Teknik yang paling konsisten (Hybrid) justru berkualitas terendah, sedangkan yang berkualitas tertinggi (Role) berada di peringkat dua untuk konsistensi. Jadi hasil yang sering sama belum tentu hasil yang bagus.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Teknik</th><th class="num">Peringkat kualitas</th><th class="num">Peringkat konsistensi (rata-rata 3 metrik)</th></tr></thead>
+      <tbody><tr class=hl><td>Role</td><td class="num">1</td><td class="num">2,00</td></tr><tr><td>One-Shot</td><td class="num">2</td><td class="num">4,67</td></tr><tr><td>Chain-of-Thought</td><td class="num">3</td><td class="num">3,00</td></tr><tr><td>Zero-Shot</td><td class="num">4</td><td class="num">4,33</td></tr><tr class=hl><td>Hybrid</td><td class="num">5</td><td class="num">1,00</td></tr></tbody></table></div>
+    <p class="small muted">Sumber: Tabel 11 naskah. Peringkat 1 = terbaik.</p>
+  </section>
+
+  <section id="bukti">
+    <h2>Seberapa kuat buktinya?</h2>
+    <p>Uji Friedman menunjukkan ada perbedaan signifikan antar teknik pada semua dimensi. Namun saat dibandingkan berpasangan dengan koreksi Bonferroni (ambang 0,005), hanya <b>dua</b> perbandingan yang bertahan, keduanya melibatkan Role.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Perbandingan</th><th class="num">p-value</th><th>Signifikan setelah Bonferroni</th><th class="num">Ukuran efek r</th></tr></thead>
+      <tbody><tr><td>Zero-Shot vs One-Shot</td><td class="num">0,5041</td><td><span class="no">Tidak</span></td><td class="num">0,095</td></tr><tr><td>Zero-Shot vs CoT</td><td class="num">0,9535</td><td><span class="no">Tidak</span></td><td class="num">0,008</td></tr><tr><td>Zero-Shot vs Role</td><td class="num">0,0092</td><td><span class="no">Hanya pada α = 0,05</span></td><td class="num">0,368</td></tr><tr><td>Zero-Shot vs Hybrid</td><td class="num">0,3725</td><td><span class="no">Tidak</span></td><td class="num">0,126</td></tr><tr><td>One-Shot vs CoT</td><td class="num">0,2963</td><td><span class="no">Tidak</span></td><td class="num">0,148</td></tr><tr><td>One-Shot vs Role</td><td class="num">0,0146</td><td><span class="no">Hanya pada α = 0,05</span></td><td class="num">0,345</td></tr><tr><td>One-Shot vs Hybrid</td><td class="num">0,0706</td><td><span class="no">Tidak</span></td><td class="num">0,256</td></tr><tr class=hl><td>CoT vs Role</td><td class="num">0,00128</td><td><span class="yes">Ya</span></td><td class="num">0,455</td></tr><tr><td>CoT vs Hybrid</td><td class="num">0,3527</td><td><span class="no">Tidak</span></td><td class="num">0,131</td></tr><tr class=hl><td>Role vs Hybrid</td><td class="num">0,00048</td><td><span class="yes">Ya</span></td><td class="num">0,494</td></tr></tbody></table></div>
+    <p class="small muted">Sumber: Tabel 14 naskah (Wilcoxon signed-rank, N = 50). Ukuran efek r = 0,455 dan 0,494 tergolong sedang.</p>
+  </section>
+
+  <section id="rekomendasi">
+    <h2>Apa artinya untuk pemakai</h2>
+    <ul class="list">
+      <li><b>Mengejar kualitas:</b> pakai Role Prompting, terutama untuk AI/ML dan Software Engineering, dua subbidang tempat perbedaannya signifikan.</li>
+      <li><b>Mengejar hasil yang konsisten</b> (misalnya untuk validasi atau percobaan berulang): Hybrid Prompting.</li>
+      <li><b>Hemat token:</b> Zero-Shot tidak berbeda signifikan (setelah koreksi Bonferroni) dari teknik lain yang lebih rumit, padahal prompt dan keluarannya lebih pendek.</li>
+      <li><b>Apa pun tekniknya,</b> referensi dari LLM tetap harus diverifikasi ke Semantic Scholar, Crossref, atau Google Scholar sebelum dikutip.</li>
+    </ul>
+    <div class="tw"><table>
+      <thead><tr><th>Subbidang</th><th>Teknik terbaik (skor rata-rata)</th><th class="num">Friedman p</th><th>Keyakinan</th></tr></thead>
+      <tbody><tr><td>Artificial Intelligence &amp; Machine Learning</td><td><b>Role</b></td><td class="num">0,0224</td><td><span class=yes>Tinggi (signifikan)</span></td></tr><tr><td>Software Engineering</td><td><b>Role</b></td><td class="num">0,0271</td><td><span class=yes>Tinggi (signifikan)</span></td></tr><tr><td>Jaringan &amp; Keamanan Siber</td><td><b>Role</b></td><td class="num">0,0693</td><td><span class=no>Deskriptif</span></td></tr><tr><td>Internet of Things</td><td><b>Chain-of-Thought</b></td><td class="num">0,1546</td><td><span class=no>Deskriptif</span></td></tr><tr><td>Komputasi Terdistribusi &amp; Cloud</td><td><b>Chain-of-Thought</b></td><td class="num">0,7890</td><td><span class=no>Deskriptif</span></td></tr><tr><td>Sistem Informasi</td><td><b>Zero-Shot</b></td><td class="num">0,1612</td><td><span class=no>Deskriptif</span></td></tr></tbody></table></div>
+    <p class="small muted">Sumber: Tabel 6, 15, dan 18 naskah. Tiap subbidang hanya berisi 7&ndash;12 pertanyaan, jadi baris &ldquo;Deskriptif&rdquo; adalah kecenderungan, bukan kesimpulan.</p>
+  </section>
+
+  <section id="batasan">
+    <h2>Batasan yang perlu diketahui</h2>
+    <div class="callout">
+      <ul class="list" style="margin-bottom:0">
+        <li><b>Pencarian web otomatis aktif</b> pada 148 dari 1.250 sesi (11,8%), terutama pada One-Shot (23,6%) dan Zero-Shot (20,0%). Ini bisa memengaruhi dimensi akurasi informasi. Percobaan lewat Claude.ai, bukan API, sehingga fitur itu tidak bisa dimatikan.</li>
+        <li><b>Akurasi referensi tidak diverifikasi</b> ke database ilmiah; skor akurasi mencerminkan kewajaran yang tampak, bukan kebenaran yang terbukti.</li>
+        <li><b>Hanya hasil percobaan pertama</b> yang dinilai untuk empat dimensi kualitas (konsistensi memakai kelima hasil).</li>
+        <li><b>Kesepakatan dua juri</b> baik secara keseluruhan (&kappa;w = 0,627) tetapi rendah untuk mutu ringkasan (0,136) dan mutu <i>gap</i> (0,198).</li>
+        <li>Role Prompting meminta satu elemen tambahan (penilaian tingkat pengaruh paper), 50 pertanyaan dikurasi satu orang, dan penelitian ini hanya menguji satu model.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="akses">
+    <h2>Naskah, kode, dan data</h2>
+    <div class="btns">
+      <a class="btn btn--p" href="assets/journey/publikasi.pdf" target="_blank" rel="noopener" data-track="riset-naskah">Baca naskah (draft PDF)</a>
+      <a class="btn" href="assets/riset/UjiStatistik_Friedman_Wilcoxon.py" target="_blank" rel="noopener" data-track="riset-kode">Kode uji statistik (.py)</a>
+    </div>
+    <p class="small muted" style="margin-top:1rem">Skrip uji statistik (Friedman, Wilcoxon, Bonferroni) tersedia di atas; di skrip, label &ldquo;Few-Shot&rdquo; sama dengan &ldquo;One-Shot&rdquo; di naskah. Dataset dan skrip konsistensi (BLEU, ROUGE-L, BERTScore) tersedia atas permintaan, sesuai pernyataan ketersediaan di naskah. Naskah ini masih berupa draft dan dapat berubah selama proses submit.</p>
+    <h3>Cara mengutip</h3>
+    <p class="cite">Istijab, B., Yunita, A., Syahputri, I. W., Widodo, &amp; Budiardjo, E. K. (2026). <i>A Comparative Analysis of Prompting Techniques on Large Language Model for Scientific Literature Study: A Multi-Aspect Evaluation Study</i>. Draft, dalam proses submit.</p>
+  </section>
+  </article>
+</main>
+<footer>
+  <div class="cta">
+    <h2>Tertarik berdiskusi atau berkolaborasi riset?</h2>
+    <p>Saya terbuka untuk kolaborasi riset, masukan terhadap metodenya, atau pertanyaan tentang naskah ini.</p>
+    <div class="btns"><a class="btn" href="https://wa.me/6288289532896?text=Halo%20Bambang%2C%20saya%20baca%20halaman%20risetmu%20tentang%20teknik%20prompting%20dan%20ingin%20berdiskusi%20soal%20" target="_blank" rel="noopener noreferrer" data-track="kontak-riset">Ngobrol lewat WhatsApp &rarr;</a></div>
+  </div>
+  <p class="foot">&copy; 2026 Bambang Istijab. <a href="./">Kembali ke portfolio</a></p>
+</footer>
+<script>
+document.getElementById('themeBtn').addEventListener('click',function(){var r=document.documentElement,d=r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark';try{localStorage.setItem('bi-theme',d?'light':'dark')}catch(e){}});
+</script>
+<script type="module" src="./analytics.js"></script>
+</body>
+</html>
