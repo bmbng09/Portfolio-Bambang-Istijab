@@ -180,6 +180,16 @@ const CSS = `
 .gl-pn{width:100%;max-height:90dvh;border-radius:26px 26px 0 0;transform:translateY(100%);opacity:1;transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .gl-md.open .gl-pn{transform:none;transition-delay:0s}
 .gl-grab{display:block;position:absolute;top:6px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:rgba(17,17,17,.2);z-index:3;pointer-events:none}}
+/* blok dampak karya: masalah / solusi / hasil / manfaat */
+.gl-imp{display:flex;flex-direction:column;gap:11px;margin:2px 0 6px;padding:14px;border-radius:16px;background:rgba(177,95,44,.06);border:1px solid rgba(177,95,44,.18)}
+.gl-st{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#7a3a12;background:rgba(177,95,44,.14);border-radius:9999px;padding:4px 10px}
+.gl-st::before{content:'';width:6px;height:6px;border-radius:50%;background:#b15f2c}
+.gl-ir{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:baseline;font-size:14px;line-height:1.55;color:rgba(17,17,17,.82)}
+.gl-ir>b{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#b15f2c}
+.gl-ir ul{margin:0;padding:0 0 0 16px;list-style:disc;display:flex;flex-direction:column;gap:4px}
+.gl-q{margin:0;border-left:2px solid #b15f2c;padding:2px 0 2px 12px;font-size:13.5px;line-height:1.55;color:rgba(17,17,17,.75)}
+.gl-q small{display:block;margin-top:4px;font-size:11.5px;color:rgba(17,17,17,.5)}
+@media(max-width:640px){.gl-ir{grid-template-columns:1fr;gap:2px}}
 `;
 
 function lines(g, text, maxW) {
@@ -217,6 +227,14 @@ function plaque(it) {
 
 /* Satu karya banyak gambar: img = gambar di tembok; imgs = slide di panel (opsional)
    imgs: ['a.png', 'b.png']  atau  [{ src: 'a.png', cap: 'Poster final' }, { src: 'b.png', cap: 'Mockup' }] */
+/* Blok dampak karya (dari field `impact` di frames.js). Karya tanpa `impact` tampil seperti biasa. */
+const impactHtml = it => {
+  const m = it.impact; if (!m) return '';
+  const row = (k, v) => v ? `<div class="gl-ir"><b>${k}</b><div>${v}</div></div>` : '';
+  const hasil = m.hasil && m.hasil.length ? `<div class="gl-ir"><b>Hasil</b><ul>${m.hasil.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
+  const q = m.masukan ? `<blockquote class="gl-q">${m.masukan.teks}<small>${m.masukan.oleh}</small></blockquote>` : '';
+  return `<div class="gl-imp">${m.status ? `<span class="gl-st">${m.status}</span>` : ''}${row('Masalah', m.masalah)}${row('Solusi', m.solusi)}${hasil}${row('Manfaat', m.manfaat)}${q}</div><div class="gl-lb">Detail teknis</div>`;
+};
 const slidesOf = it => Array.isArray(it.imgs) && it.imgs.length ? it.imgs.map(x => typeof x === 'string' ? { src: x } : x) : (it.img ? [{ src: it.img }] : []);
 const isVid = s => !!s && (!!s.video || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(s.src || ''));
 const mainSrc = it => it.img || ((slidesOf(it).find(x => !isVid(x))) || {}).src || '';
@@ -482,7 +500,7 @@ async function init() {
   function fill(i) {
     const it = ITEMS[i], sl = slidesOf(it); if (!sl.length) sl.push({ src: it._thumb });
     const pv = `<div class="gl-pv"><div class="gl-m">${mediaHtml(sl[0], it.t)}</div>${sl.length > 1 ? `<button class="gl-sl l" aria-label="Gambar sebelumnya">‹</button><button class="gl-sl r" aria-label="Gambar berikutnya">›</button><div class="gl-dots">${sl.map((_, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</div>` : ''}<span class="gl-scap"></span></div>`;
-    pn.innerHTML = `<div class="gl-grab"></div><button class="gl-x" aria-label="Tutup">✕</button>${pv}<div class="gl-in"><div class="gl-meta">${it.c} · ${it.y}</div><h2>${it.t}</h2><p>${it.d}</p><div class="gl-lb">Tools</div><div class="gl-tags">${it.tools.map(t => `<span>${t}</span>`).join('')}</div><div class="gl-act">${it.link ? `<a class="p" href="${it.link}" target="_blank" rel="noopener">Buka proyek</a>` : ''}<button class="o gl-share" type="button">Bagikan</button><button class="o gl-close">Tutup</button></div><div class="gl-nav"><button data-n="-1">‹ Sebelumnya</button><span>${i + 1} / ${ITEMS.length}</span><button data-n="1">Berikutnya ›</button></div></div>`;
+    pn.innerHTML = `<div class="gl-grab"></div><button class="gl-x" aria-label="Tutup">✕</button>${pv}<div class="gl-in"><div class="gl-meta">${it.c} · ${it.y}</div><h2>${it.t}</h2>${impactHtml(it)}<p>${it.d}</p><div class="gl-lb">Tools</div><div class="gl-tags">${it.tools.map(t => `<span>${t}</span>`).join('')}</div><div class="gl-act">${it.link ? `<a class="p" href="${it.link}" target="_blank" rel="noopener">Buka proyek</a>` : ''}<button class="o gl-share" type="button">Bagikan</button><button class="o gl-close">Tutup</button></div><div class="gl-nav"><button data-n="-1">‹ Sebelumnya</button><span>${i + 1} / ${ITEMS.length}</span><button data-n="1">Berikutnya ›</button></div></div>`;
     pn.querySelector('.gl-x').onclick = closeD; pn.querySelector('.gl-close').onclick = closeD;
     pn.querySelectorAll('[data-n]').forEach(b => b.onclick = () => step(+b.dataset.n));
     let si = 0; const mEl = pn.querySelector('.gl-m'), scap = pn.querySelector('.gl-scap'), dots = pn.querySelectorAll('.gl-dots i');

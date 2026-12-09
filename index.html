@@ -211,6 +211,19 @@ img{display:block}
 @media(max-height:600px){.hero__partners,.hero__rating{display:none}}
 @media(max-height:480px){.hero-card,.hero__watermark{display:none}.hero__h1{font-size:1.75rem}.panel{padding-top:4.5rem;gap:1rem}.hero__left{gap:1rem}.header__inner{padding:1rem 2rem}}
 
+
+/* HP: saat "Perjalanan" dibuka, sembunyikan paragraf, tautan karya, dan stats supaya isi tidak meluber ke atas */
+@media(max-width:699px){
+  .panel--about:has(#timeline[open]) .panel__p,
+  .panel--about:has(#timeline[open]) .hero__more,
+  .panel--about:has(#timeline[open]) .stats{display:none}
+  .panel--about:has(#timeline[open]) .timeline ol{max-height:45dvh}
+}
+/* Karya pilihan: baris ringkas dampak (desktop saja; di HP detail lengkap ada di galeri) */
+.work__d{display:none;padding:0 .35rem .15rem;font-size:.72rem;line-height:1.4;color:rgba(17,17,17,.62)}
+@media(min-width:700px){.work__d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+[data-theme=dark] .work__d{color:rgba(241,241,239,.65)}
+
 /* Nav menu */
 .nav-menu{position:fixed;inset:0;z-index:115;display:flex;flex-direction:column;background:#0a0a0a;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
 .nav-menu.open{opacity:1;pointer-events:auto}
@@ -1052,26 +1065,26 @@ html[data-theme=dark]{color-scheme:dark}
       <div class="hero__right">
         <div class="stats">
           <div class="glass stat">
-            <b>2+</b>
+            <b>284</b>
             <span>
-              <strong>DIGITAL PRODUCTS</strong>
-              <small>Website & Sistem Digital</small>
+              <strong>PENGGUNA SISTEM</strong>
+              <small>18 guru + 266 siswa</small>
             </span>
           </div>
 
           <div class="glass stat">
-            <b>AI × Code</b>
+            <b>25</b>
             <span>
-              <strong>VIBE CODING</strong>
-              <small>AI-Assisted Development</small>
+              <strong>DESAIN TERPUBLIKASI</strong>
+              <small>IG sekolah, spanduk, dll.</small>
             </span>
           </div>
 
           <div class="glass stat">
-            <b>10+</b>
+            <b>5+</b>
             <span>
-              <strong>VISUAL PROJECTS</strong>
-              <small>Desain & Konten Visual</small>
+              <strong>SISTEM DIGITAL</strong>
+              <small>Sekolah & kesehatan</small>
             </span>
           </div>
         </div>
@@ -1148,7 +1161,7 @@ html[data-theme=dark]{color-scheme:dark}
       <div class="hero__left" style="grid-column:auto">
         <div class="hero__eyebrow"><span class="dot"></span>Karya pilihan</div>
         <h2 class="panel__h2" style="max-width:13ch">Empat karya, empat cerita.</h2>
-        <p class="panel__p">Klik salah satu untuk langsung masuk ke karyanya di galeri.</p>
+        <p class="panel__p">Klik salah satu untuk melihat masalahnya, hasilnya, dan manfaatnya di galeri.</p>
       </div>
       <div class="works" id="works"></div>
     </section>
@@ -1458,12 +1471,12 @@ window.openGalleri = async function(focus, detail) {
 /* ---------- Karya pilihan (otomatis ambil dari frames.js) ---------- */
 const imgOf = it => it ? (it.img || ((it.imgs || []).map(x => typeof x === 'string' ? x : x.src).find(s => s && !/\.(mp4|webm|mov|m4v)(\?|$)/i.test(s))) || '') : '';
 const FEATURED = [
-  { k: 'website smp', label: 'Website Sekolah', tag: 'Web' },
-  { k: 'presensi', label: 'Sistem Presensi', tag: 'Web' },
-  { k: 'bulan bahasa', label: 'Poster Bulan Bahasa', tag: 'Poster' },
-  { k: 'spmb', label: 'Poster SPMB', tag: 'Poster' }
-].map(f => { const it = ITEMS.find(x => (x.t || '').toLowerCase().includes(f.k)); return { ...f, img: imgOf(it), focus: it ? it.t : f.k, sub: it ? it.c + ' · ' + it.y : f.tag }; });
-$('works').innerHTML = FEATURED.map((f, i) => `<button class="work" data-i="${i}"><div class="work__img"${f.img ? '' : ' style="background:linear-gradient(135deg,#cf8047,#7a3a12)"'}>${f.img ? `<img src="${f.img}" alt="${f.label}" loading="lazy">` : ''}<span class="work__tag">${f.tag}</span></div><div class="work__t">${f.label}</div><div class="work__m"><span>${f.sub}</span><span>Buka ↗</span></div></button>`).join('');
+  { k: 'website presensi', label: 'Sistem Presensi', tag: 'Web' },
+  { k: 'yupp 1 academy', label: 'LMS & Ujian Online', tag: 'Web' },
+  { k: 'sipantau', label: 'SiPantau', tag: 'Kesehatan' },
+  { k: 'comparative analysis', label: 'Riset Skripsi', tag: 'Riset' }
+].map(f => { const it = ITEMS.find(x => (x.t || '').toLowerCase().includes(f.k)); return { ...f, img: imgOf(it), focus: it ? it.t : f.k, sub: it ? it.c + ' · ' + it.y : f.tag, line: (it && it.impact && it.impact.ringkas) || '' }; });
+$('works').innerHTML = FEATURED.map((f, i) => `<button class="work" data-i="${i}"><div class="work__img"${f.img ? '' : ' style="background:linear-gradient(135deg,#cf8047,#7a3a12)"'}>${f.img ? `<img src="${f.img}" alt="${f.label}" loading="lazy">` : ''}<span class="work__tag">${f.tag}</span></div><div class="work__t">${f.label}</div>${f.line ? `<div class="work__d">${f.line}</div>` : ''}<div class="work__m"><span>${f.sub}</span><span>Buka ↗</span></div></button>`).join('');
 $('works').addEventListener('click', e => { const b = e.target.closest('.work'); if (b) openGalleri(FEATURED[+b.dataset.i].focus); });
 
 /* ---------- Jam ---------- */
@@ -1701,6 +1714,10 @@ Proses penelitian mencakup perancangan eksperimen, pengolahan data,
 evaluasi kualitas output menggunakan pendekatan LLM-as-a-Judge,
 pengukuran konsistensi menggunakan BLEU, ROUGE-L, dan BERTScore,
 serta pengujian statistik.
+
+Temuan utama: Role Prompting menghasilkan kualitas
+tertinggi, sedangkan Hybrid Prompting paling konsisten.
+Naskah publikasinya sedang dalam proses submit.
 
 Lulus pada Agustus 2026.
 `,
